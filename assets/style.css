@@ -1,0 +1,945 @@
+
+/* Design tokens */
+:root {
+    --rc-primary: #192c27;
+    --rc-primary-hover: #30483e;
+    --rc-accent: #d8ffab;
+    --rc-background: #f5f7f4;
+    --rc-surface: #ffffff;
+    --rc-text: #192c27;
+    --rc-muted: #68776f;
+    --rc-border: #dce4df;
+}
+
+/* Global foundation */
+* {
+    box-sizing: border-box;
+}
+
+.stApp {
+    background: var(--rc-background);
+    color: var(--rc-text);
+}
+
+.block-container {
+    width: 100%;
+    max-width: 1400px;
+    padding: 3rem 2rem 1.5rem !important;
+    margin-inline: auto;
+}
+
+h1, h2, h3 {
+    letter-spacing: -0.035em;
+}
+
+p {
+    line-height: 1.65;
+}
+
+/* Hide Streamlit default controls */
+[data-testid="stAppDeployButton"],
+[data-testid="stMainMenu"],
+[data-testid="stStatusWidget"],
+#MainMenu {
+    display: none !important;
+}
+
+/* Streamlit header */
+[data-testid="stHeader"] {
+    background: transparent !important;
+}
+
+/* Hide Streamlit footer */
+footer {
+    display: none !important;
+}
+
+/* Authentication page spacing */
+.stApp:has(.st-key-auth_layout) .block-container {
+    padding-top: 1.5rem !important;
+}
+
+.stApp:has(.st-key-auth_layout) [data-testid="stHeader"] {
+    display: none !important;
+}
+
+/* Authentication layout */
+.st-key-auth_layout {
+    width: 100%;
+    max-width: 1280px;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.st-key-auth_layout [data-testid="stHorizontalBlock"] {
+    align-items: center;
+    gap: 2rem;
+}
+
+.st-key-auth_layout [data-testid="stColumn"] {
+    min-width: 0 !important;
+}
+
+.st-key-auth_form_panel {
+    width: 100%;
+    max-width: 430px;
+    margin-inline: auto;
+    padding: 12px 0;
+}
+
+/* Header */
+.rc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--rc-primary);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.4px;
+}
+
+.rc-logo span {
+    color: #76a44c;
+    margin-left: -10px;
+}
+
+.rc-logo-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    background: var(--rc-primary);
+    color: var(--rc-accent);
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.rc-header-label {
+    font-size: 10px;
+    font-weight: 650;
+    color: var(--rc-muted);
+    letter-spacing: 1.8px;
+}
+
+/* Form typography */
+.rc-form-heading {
+    margin-bottom: 18px;
+}
+
+.rc-eyebrow {
+    color: #557568;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 14px;
+}
+
+.rc-form-title {
+    color: var(--rc-primary);
+    font-size: clamp(32px, 3.4vw, 46px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.rc-form-subtitle {
+    color: var(--rc-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Streamlit forms */
+.st-key-auth_layout [data-testid="stForm"] {
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+.st-key-auth_layout [data-testid="stWidgetLabel"] p {
+    color: #263b32;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.st-key-auth_layout .stTextInput input {
+    min-height: 48px;
+    font-size: 15px;
+    padding-inline: 14px;
+    color: var(--rc-text);
+}
+
+.st-key-auth_layout [data-baseweb="input"] {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: 11px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.st-key-auth_layout [data-baseweb="input"]:focus-within {
+    border-color: #557568;
+    box-shadow: 0 0 0 3px rgba(85, 117, 104, 0.10);
+}
+
+/* Global buttons */
+.stFormSubmitButton button,
+.stButton button {
+    min-height: 46px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* Primary authentication buttons */
+.st-key-auth_layout .stFormSubmitButton button {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 6px;
+    color: #ffffff;
+    background: var(--rc-primary);
+    border: 1px solid var(--rc-primary);
+}
+
+.st-key-auth_layout .stFormSubmitButton button:hover {
+    background: var(--rc-primary-hover);
+    border-color: var(--rc-primary-hover);
+    color: #ffffff;
+}
+
+/* Secondary authentication buttons */
+.st-key-auth_layout .stButton button {
+    width: 100%;
+    min-height: 46px;
+    background: #ffffff;
+    color: var(--rc-primary);
+    border: 1px solid var(--rc-border);
+}
+
+.st-key-auth_layout .stButton button:hover {
+    background: #eaf0e8;
+    border-color: #9aac9f;
+    color: var(--rc-primary);
+}
+
+/* Keyboard accessibility */
+.stButton button:focus-visible,
+.stFormSubmitButton button:focus-visible {
+    outline: 3px solid #76a44c;
+    outline-offset: 3px;
+}
+
+.rc-switch-label {
+    text-align: center;
+    font-size: 13px;
+    color: var(--rc-muted);
+    margin-top: 10px;
+}
+
+/* Career showcase */
+.rc-showcase {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 560px;
+    padding: 32px;
+    background: var(--rc-primary);
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Showcase decoration */
+.rc-decoration {
+    position: absolute;
+    z-index: -1;
+    width: 340px;
+    height: 340px;
+    top: -160px;
+    right: -160px;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 255, 171, 0.12);
+    box-shadow:
+        0 0 0 40px rgba(216, 255, 171, 0.025),
+        0 0 0 80px rgba(216, 255, 171, 0.02);
+    pointer-events: none;
+}
+
+.rc-showcase-label {
+    color: var(--rc-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.rc-showcase-title {
+    color: #ffffff;
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -1.8px;
+    overflow-wrap: anywhere;
+}
+
+.rc-showcase-title span {
+    color: var(--rc-accent);
+}
+
+.rc-showcase-description {
+    color: #b3c4bb;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+/* Resume intelligence card */
+.rc-analysis-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: #263d33;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.rc-analysis-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.rc-analysis-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: var(--rc-accent);
+    color: var(--rc-primary);
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.rc-analysis-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.rc-analysis-caption {
+    color: #b3c4bb;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.rc-analysis-body {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-width: 0;
+}
+
+/* Circular ATS score */
+.rc-score-ring {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    padding: 8px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #d8ffab 0% 86%,
+        #42594c 86% 100%
+    );
+}
+
+.rc-score-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #263d33;
+}
+
+.rc-score-center strong {
+    color: #ffffff;
+    font-size: 34px;
+    line-height: 1.1;
+    font-weight: 750;
+}
+
+.rc-score-center small {
+    color: #b3c4bb;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 6px;
+}
+
+/* Skill progress bars */
+.rc-skill-bars {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-bar-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    color: #d4dfd8;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.rc-bar-track {
+    height: 5px;
+    background: #42594c;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 13px;
+}
+
+.rc-bar-track:last-child {
+    margin-bottom: 0;
+}
+
+.rc-bar-track div {
+    height: 100%;
+    background: var(--rc-accent);
+    border-radius: 20px;
+}
+
+/* Feature grid */
+.rc-feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.rc-feature {
+    min-width: 0;
+    padding: 17px;
+    background: #263d33;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.rc-feature:hover {
+    transform: translateY(-2px);
+    border-color: rgba(216, 255, 171, 0.4);
+}
+
+.rc-feature-icon {
+    color: var(--rc-accent);
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.rc-feature strong {
+    display: block;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.rc-feature small {
+    display: block;
+    color: #b3c4bb;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.rc-showcase-footer {
+    color: #92aa9c;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    margin-top: 25px;
+}
+
+/* Application footer */
+.rc-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid var(--rc-border);
+    padding-top: 14px;
+    margin-top: 12px;
+    color: var(--rc-muted);
+    font-size: 11px;
+}
+
+/* Dashboard foundation */
+.st-key-dashboard_workspace {
+    width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+.rc-dashboard-top {
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+
+/* Dashboard compatibility */
+.dashboard-hero {
+    background: linear-gradient(
+        120deg,
+        #e8f1e4,
+        #ffffff
+    );
+    border: 1px solid var(--rc-border);
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 18px;
+}
+
+.auth-eyebrow {
+    color: #557568;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 12px;
+}
+
+.auth-title {
+    color: var(--rc-primary);
+    font-size: clamp(28px, 3vw, 36px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+    margin-bottom: 10px;
+}
+
+.auth-subtitle {
+    color: var(--rc-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Dashboard module cards */
+.module-card {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    min-height: 175px;
+    padding: 24px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-3px);
+    border-color: #9aac9f;
+    box-shadow: 0 8px 24px rgba(25, 44, 39, 0.07);
+}
+
+.module-number {
+    color: #557568;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.module-title {
+    color: var(--rc-primary);
+    font-size: 18px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.module-description {
+    color: var(--rc-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.status-tag {
+    display: inline-block;
+    background: #eaf0e8;
+    color: #557568;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+/* Dashboard metrics */
+[data-testid="stMetric"] {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: 14px;
+    padding: 18px;
+}
+
+/* Sidebar foundation */
+[data-testid="stSidebar"] {
+    background: var(--rc-primary);
+    border-right: none;
+}
+
+[data-testid="stSidebarContent"] {
+    padding-top: 0 !important;
+}
+
+[data-testid="stSidebarHeader"] {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 8px !important;
+    padding-bottom: 16px !important;
+}
+
+/* Compact sidebar branding */
+[data-testid="stSidebar"] .rc-sidebar-brand {
+    padding: 0 0 16px !important;
+    margin: 0 !important;
+}
+
+[data-testid="stSidebar"] .rc-sidebar-logo {
+    width: 38px;
+    height: 38px;
+}
+
+[data-testid="stSidebar"] .rc-sidebar-name {
+    font-size: 24px;
+}
+
+/* Sidebar navigation headings */
+[data-testid="stSidebar"] .rc-nav-label {
+    margin: 10px 0 4px !important;
+    font-size: 10px;
+}
+
+/* Compact sidebar navigation */
+[data-testid="stSidebar"] .stButton button {
+    min-height: 38px !important;
+    padding: 8px 12px !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    border-radius: 8px;
+}
+
+[data-testid="stSidebar"] .stButton button p {
+    width: 100%;
+    text-align: left !important;
+    font-size: 13px !important;
+}
+
+/* Sidebar navigation spacing */
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.25rem !important;
+}
+
+[data-testid="stSidebar"] hr {
+    margin: 12px 0 !important;
+}
+
+/* Large desktop */
+@media (min-width: 1440px) {
+
+    .block-container {
+        padding-inline: 2.5rem !important;
+    }
+
+    .rc-showcase {
+        padding: 38px;
+    }
+
+    .st-key-auth_form_panel {
+        padding: 12px 0;
+    }
+}
+
+/* Laptop screens */
+@media (min-width: 1025px) and (max-width: 1439px) {
+
+    .block-container {
+        padding-inline: 2rem !important;
+    }
+
+    .rc-showcase {
+        padding: 30px;
+    }
+
+    .rc-showcase-title {
+        font-size: 38px;
+    }
+
+    .rc-analysis-body {
+        gap: 16px;
+    }
+
+    .rc-score-ring {
+        width: 100px;
+        height: 100px;
+    }
+
+    .rc-analysis-card {
+        padding: 18px;
+    }
+}
+
+/* Tablets */
+@media (max-width: 1024px) {
+
+    .block-container {
+        padding: 3rem 1.5rem 1.5rem !important;
+    }
+
+    .stApp:has(.st-key-auth_layout) .block-container {
+        padding-top: 1.25rem !important;
+    }
+
+    .st-key-auth_layout [data-testid="stHorizontalBlock"] {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+    }
+
+    .st-key-auth_layout [data-testid="stColumn"] {
+        width: 100% !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    .st-key-auth_form_panel {
+        max-width: 480px;
+        padding: 10px 0;
+    }
+
+    .rc-showcase {
+        min-height: auto;
+        max-width: 680px;
+        margin-inline: auto;
+        padding: 28px;
+    }
+
+    .rc-showcase-title {
+        font-size: 36px;
+    }
+
+    .dashboard-hero {
+        padding: 24px;
+    }
+
+    .module-card {
+        padding: 20px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+
+    .block-container {
+        padding: 3rem 1rem 1rem !important;
+    }
+
+    .stApp:has(.st-key-auth_layout) .block-container {
+        padding-top: 1rem !important;
+    }
+
+    .rc-header {
+        padding-bottom: 12px;
+        margin-bottom: 0;
+    }
+
+    .rc-logo {
+        font-size: 24px;
+    }
+
+    .rc-logo-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .rc-header-label {
+        display: none;
+    }
+
+    .st-key-auth_layout [data-testid="stHorizontalBlock"] {
+        gap: 1rem;
+    }
+
+    .st-key-auth_form_panel {
+        width: 100%;
+        max-width: 100%;
+        padding: 5px 0;
+    }
+
+    .rc-form-heading {
+        margin-bottom: 12px;
+    }
+
+    .rc-eyebrow {
+        font-size: 10px;
+        margin-bottom: 10px;
+    }
+
+    .rc-form-title {
+        font-size: 30px;
+        letter-spacing: -1px;
+    }
+
+    .rc-form-subtitle {
+        font-size: 13px;
+    }
+
+    .st-key-auth_layout .stTextInput input {
+        min-height: 48px;
+        font-size: 16px;
+    }
+
+    .st-key-auth_layout .stButton button,
+    .st-key-auth_layout .stFormSubmitButton button {
+        min-height: 48px;
+        width: 100%;
+    }
+
+    .rc-showcase {
+        min-height: auto;
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .rc-showcase-label {
+        font-size: 9px;
+        margin-bottom: 12px;
+    }
+
+    .rc-showcase-title {
+        font-size: 27px;
+        letter-spacing: -1px;
+    }
+
+    .rc-showcase-description {
+        margin-bottom: 0;
+        font-size: 13px;
+    }
+
+    .rc-analysis-card,
+    .rc-feature-grid,
+    .rc-showcase-footer {
+        display: none;
+    }
+
+    .rc-footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+    .dashboard-hero {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .module-card {
+        padding: 18px;
+        min-height: auto;
+        border-radius: 14px;
+    }
+
+    .module-title {
+        font-size: 17px;
+    }
+
+    .module-description {
+        font-size: 13px;
+    }
+
+    .rc-dashboard-top {
+        margin-bottom: 4px;
+    }
+}
+
+/* Small mobile screens */
+@media (max-width: 360px) {
+
+    .block-container {
+        padding-inline: 12px !important;
+    }
+
+    .rc-form-title {
+        font-size: 28px;
+    }
+
+    .rc-showcase-title {
+        font-size: 25px;
+    }
+
+    .rc-showcase {
+        padding: 20px;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .rc-feature,
+    .module-card,
+    .stButton button,
+    .stFormSubmitButton button {
+        transition: none;
+    }
+
+    .rc-feature:hover,
+    .module-card:hover {
+        transform: none;
+    }
+}
+
+/* Password requirements */
+.rc-password-rules {
+    background: #edf4e8;
+    border: 1px solid #dce4df;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #557568;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.rc-password-heading {
+    color: #192c27;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}

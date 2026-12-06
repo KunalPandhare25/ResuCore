@@ -1,0 +1,930 @@
+
+/* Dashboard workspace */
+.st-key-dashboard_workspace {
+    width: 100%;
+    max-width: 1440px;
+    min-width: 0;
+    margin-inline: auto;
+}
+
+/* Dashboard spacing */
+.stApp:has(.st-key-dashboard_workspace) .block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 1.5rem !important;
+    padding-inline: 2rem !important;
+}
+
+/* Sidebar foundation */
+[data-testid="stSidebar"] {
+    background: #192c27;
+    border-right: none;
+}
+
+[data-testid="stSidebarContent"] {
+    padding-top: 0 !important;
+}
+
+[data-testid="stSidebarHeader"] {
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+}
+
+[data-testid="stSidebarUserContent"] {
+    padding-top: 8px !important;
+    padding-bottom: 16px !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #dce8e0;
+    overflow-wrap: anywhere;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #42594c;
+    margin: 12px 0 !important;
+}
+
+[data-testid="stSidebar"] svg {
+    color: #dce8e0;
+}
+
+/* Sidebar navigation spacing */
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+    gap: 0.25rem !important;
+}
+
+/* Sidebar buttons */
+[data-testid="stSidebar"] .stButton button {
+    width: 100%;
+    min-height: 40px !important;
+    padding: 8px 12px !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    border-radius: 9px;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+[data-testid="stSidebar"] .stButton button p {
+    width: 100%;
+    text-align: left !important;
+    font-size: 13px !important;
+    line-height: 1.5;
+}
+
+/* Inactive navigation buttons */
+[data-testid="stSidebar"] button[kind="secondary"] {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #dce8e0;
+}
+
+[data-testid="stSidebar"] button[kind="secondary"] p {
+    color: #dce8e0;
+    font-weight: 500;
+}
+
+[data-testid="stSidebar"] button[kind="secondary"]:hover {
+    background: #30483e;
+    border-color: #42594c;
+    color: #ffffff;
+}
+
+/* Active navigation button */
+[data-testid="stSidebar"] button[kind="primary"] {
+    background: #d8ffab;
+    border: 1px solid #d8ffab;
+    color: #192c27;
+}
+
+[data-testid="stSidebar"] button[kind="primary"] p {
+    color: #192c27;
+    font-weight: 700;
+}
+
+[data-testid="stSidebar"] button[kind="primary"]:hover {
+    background: #c9ee9e;
+    border-color: #c9ee9e;
+}
+
+/* Sidebar branding */
+.rc-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 0 16px !important;
+    margin: 0 !important;
+}
+
+.rc-sidebar-logo {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #d8ffab;
+    color: #192c27;
+    font-size: 22px;
+    font-weight: 800;
+    border-radius: 11px;
+}
+
+.rc-sidebar-name {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.rc-sidebar-caption {
+    color: #a2b8a9;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.rc-nav-label {
+    color: #a2b8a9;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 1.8px;
+    margin: 10px 0 4px !important;
+}
+
+/* Sidebar toggle */
+[data-testid="stSidebarCollapsedControl"] button,
+[data-testid="stSidebarCollapseButton"] button {
+    border-radius: 9px;
+}
+
+/* Dashboard top bar */
+.rc-dashboard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+}
+
+.rc-breadcrumb {
+    color: #68776f;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 1.2px;
+    overflow-wrap: anywhere;
+}
+
+.rc-user-avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border: 1px solid #dce4df;
+    border-radius: 50%;
+    background: #e1ebdd;
+    color: #192c27;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 750;
+}
+
+/* Dashboard welcome banner */
+.rc-dash-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    background: #192c27;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.rc-dash-decoration {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -110px;
+    top: -150px;
+    border: 1px solid rgba(216, 255, 171, 0.2);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 45px rgba(216, 255, 171, 0.04),
+        0 0 0 90px rgba(216, 255, 171, 0.03);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.rc-dash-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    color: #d8ffab;
+    margin-bottom: 12px;
+}
+
+.rc-dash-title {
+    color: #ffffff;
+    font-size: clamp(28px, 3.5vw, 42px);
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.rc-dash-description {
+    color: #b3c4bb;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 580px;
+}
+
+/* Main workspace buttons */
+.st-key-dashboard_workspace .stButton button[kind="primary"] {
+    background: #192c27;
+    color: #ffffff;
+    border: 1px solid #192c27;
+    border-radius: 10px;
+    min-height: 44px;
+    font-weight: 600;
+}
+
+.st-key-dashboard_workspace .stButton button[kind="primary"]:hover {
+    background: #30483e;
+    border-color: #30483e;
+    color: #ffffff;
+}
+
+/* Dashboard metric layout */
+.st-key-dashboard_metrics {
+    width: 100%;
+    min-width: 0;
+}
+
+.st-key-dashboard_metrics [data-testid="stHorizontalBlock"] {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.st-key-dashboard_metrics [data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Dashboard metric cards */
+.rc-metric-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 140px;
+    background: #ffffff;
+    border: 1px solid #dce4df;
+    border-radius: 15px;
+    padding: 18px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.rc-metric-card:hover {
+    border-color: #9aac9f;
+    box-shadow: 0 5px 18px rgba(25, 44, 39, 0.05);
+}
+
+.rc-metric-icon {
+    color: #355347;
+    background: #edf4e8;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.rc-metric-label {
+    color: #68776f;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rc-metric-value {
+    color: #192c27;
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.rc-metric-caption {
+    color: #68776f;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Section headings */
+.rc-section-heading {
+    margin-top: 12px;
+    margin-bottom: 4px;
+}
+
+.rc-section-heading h2 {
+    color: #192c27;
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    line-height: 1.3;
+    padding: 0;
+    margin: 0 0 6px;
+}
+
+.rc-section-heading p {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Toolkit layout */
+.st-key-dashboard_toolkit {
+    width: 100%;
+    min-width: 0;
+}
+
+.st-key-dashboard_toolkit [data-testid="stHorizontalBlock"] {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.st-key-dashboard_toolkit [data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Toolkit containers */
+.st-key-dashboard_toolkit [class*="st-key-tool_"] {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #dce4df;
+    border-radius: 16px;
+    padding: 18px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                transform 0.2s ease;
+}
+
+.st-key-dashboard_toolkit [class*="st-key-tool_"]:hover {
+    border-color: #9aac9f;
+    box-shadow: 0 8px 24px rgba(25, 44, 39, 0.06);
+    transform: translateY(-2px);
+}
+
+/* Toolkit card content */
+.rc-tool-card {
+    min-height: 145px;
+    min-width: 0;
+}
+
+.rc-tool-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.rc-tool-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #edf4e8;
+    color: #355347;
+    font-size: 24px;
+}
+
+.rc-tool-number {
+    color: #68776f;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.rc-tool-title {
+    color: #192c27;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.rc-tool-description {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Toolkit buttons */
+.st-key-dashboard_toolkit .stButton button {
+    width: 100%;
+    min-height: 42px;
+    background: #f5f7f4;
+    border: 1px solid #dce4df;
+    border-radius: 9px;
+    color: #192c27;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.st-key-dashboard_toolkit .stButton button:hover {
+    background: #d8ffab;
+    border-color: #b7d692;
+    color: #192c27;
+}
+
+/* Module workspace */
+.rc-workspace-heading {
+    width: 100%;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #dce4df;
+    border-radius: 20px;
+    padding: 28px;
+    margin-bottom: 10px;
+}
+
+.rc-workspace-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: #d8ffab;
+    color: #192c27;
+    font-size: 28px;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.rc-workspace-title {
+    color: #192c27;
+    font-size: clamp(27px, 3vw, 40px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1.4px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.rc-workspace-description {
+    color: #68776f;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 680px;
+    overflow-wrap: anywhere;
+}
+
+/* Empty states */
+.rc-empty-state {
+    width: 100%;
+    background: #ffffff;
+    border: 1px dashed #c5d2c6;
+    border-radius: 18px;
+    text-align: center;
+    padding: 32px 24px;
+}
+
+.rc-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #edf4e8;
+    color: #355347;
+    font-size: 27px;
+    margin: 0 auto 14px;
+}
+
+.rc-empty-state h3 {
+    color: #192c27;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.rc-empty-state p {
+    color: #68776f;
+    font-size: 13px;
+    max-width: 420px;
+    line-height: 1.7;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+/* Profile card */
+.rc-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid #dce4df;
+    border-radius: 20px;
+    background: #ffffff;
+}
+
+.rc-profile-card > div {
+    min-width: 0;
+}
+
+.rc-profile-avatar {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #192c27;
+    color: #d8ffab;
+    font-size: 30px;
+    font-weight: 750;
+    border-radius: 18px;
+}
+
+.rc-profile-name {
+    color: #192c27;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.rc-profile-email {
+    color: #68776f;
+    font-size: 13px;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.rc-profile-status {
+    display: inline-block;
+    background: #edf4e8;
+    color: #355347;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Dashboard footer */
+.rc-dashboard-footer {
+    text-align: center;
+    color: #68776f;
+    font-size: 11px;
+    border-top: 1px solid #dce4df;
+    padding: 18px 0 8px;
+    margin-top: 18px;
+}
+
+/* Large desktop */
+@media (min-width: 1600px) {
+
+    .stApp:has(.st-key-dashboard_workspace) .block-container {
+        padding-inline: 2.5rem !important;
+    }
+
+    .rc-dash-hero {
+        padding: 36px;
+    }
+
+    .rc-metric-card {
+        padding: 22px;
+    }
+
+    .st-key-dashboard_toolkit [class*="st-key-tool_"] {
+        padding: 22px;
+    }
+}
+
+/* Laptop screens */
+@media (min-width: 1101px) and (max-width: 1439px) {
+
+    .stApp:has(.st-key-dashboard_workspace) .block-container {
+        padding-inline: 1.75rem !important;
+    }
+
+    .rc-dash-hero {
+        padding: 28px;
+    }
+
+    .rc-metric-card {
+        padding: 16px;
+    }
+
+    .rc-tool-title {
+        font-size: 16px;
+    }
+
+    .rc-tool-description {
+        font-size: 12px;
+    }
+}
+
+/* Tablets and smaller laptops */
+@media (max-width: 1100px) {
+
+    .stApp:has(.st-key-dashboard_workspace) .block-container {
+        padding-top: 3rem !important;
+        padding-inline: 1.5rem !important;
+    }
+
+    .st-key-dashboard_metrics [data-testid="stHorizontalBlock"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .st-key-dashboard_toolkit [data-testid="stHorizontalBlock"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .rc-dash-hero {
+        padding: 26px;
+    }
+
+    .rc-dash-title {
+        font-size: 34px;
+    }
+
+    .rc-metric-card {
+        min-height: 135px;
+        padding: 16px;
+    }
+
+    .rc-tool-card {
+        min-height: 135px;
+    }
+
+    .rc-workspace-heading {
+        padding: 26px;
+    }
+
+    .rc-profile-card {
+        padding: 24px;
+    }
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+
+    .stApp:has(.st-key-dashboard_workspace) .block-container {
+        width: 100%;
+        padding: 3rem 1rem 1rem !important;
+    }
+
+    .rc-dashboard-top {
+        margin-bottom: 4px !important;
+    }
+
+    .rc-breadcrumb {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+    }
+
+    .rc-user-avatar {
+        width: 34px;
+        height: 34px;
+        font-size: 14px;
+    }
+
+    .rc-dash-hero {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .rc-dash-decoration {
+        width: 220px;
+        height: 220px;
+        top: -100px;
+        right: -100px;
+    }
+
+    .rc-dash-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        margin-bottom: 10px;
+    }
+
+    .rc-dash-title {
+        font-size: 28px;
+        letter-spacing: -1px;
+    }
+
+    .rc-dash-description {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .st-key-dashboard_workspace .stButton button {
+        min-height: 46px;
+    }
+
+    .st-key-dashboard_workspace .stButton button[kind="primary"] {
+        width: 100%;
+    }
+
+    .st-key-dashboard_metrics [data-testid="stHorizontalBlock"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rc-metric-card {
+        padding: 14px;
+        min-height: 130px;
+        border-radius: 13px;
+    }
+
+    .rc-metric-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .rc-metric-label {
+        font-size: 11px;
+    }
+
+    .rc-metric-value {
+        font-size: 26px;
+    }
+
+    .rc-metric-caption {
+        font-size: 10px;
+    }
+
+    .rc-section-heading {
+        margin-top: 10px;
+    }
+
+    .rc-section-heading h2 {
+        font-size: 22px;
+    }
+
+    .rc-section-heading p {
+        font-size: 12px;
+    }
+
+    .st-key-dashboard_toolkit [data-testid="stHorizontalBlock"] {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .st-key-dashboard_toolkit [class*="st-key-tool_"] {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .rc-tool-card {
+        min-height: auto;
+    }
+
+    .rc-tool-top {
+        margin-bottom: 12px;
+    }
+
+    .rc-tool-title {
+        font-size: 17px;
+    }
+
+    .rc-tool-description {
+        font-size: 13px;
+    }
+
+    .rc-workspace-heading {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .rc-workspace-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 24px;
+    }
+
+    .rc-workspace-title {
+        font-size: 28px;
+    }
+
+    .rc-workspace-description {
+        font-size: 13px;
+    }
+
+    .rc-empty-state {
+        padding: 28px 18px;
+        border-radius: 14px;
+    }
+
+    .rc-empty-state h3 {
+        font-size: 18px;
+    }
+
+    .rc-empty-state p {
+        font-size: 12px;
+    }
+
+    .rc-profile-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .rc-profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 26px;
+    }
+
+    .rc-profile-name {
+        font-size: 22px;
+    }
+
+    .rc-dashboard-footer {
+        font-size: 10px;
+        padding-top: 16px;
+    }
+
+    [data-testid="stSidebar"] .stButton button {
+        min-height: 44px !important;
+    }
+}
+
+/* Small mobile devices */
+@media (max-width: 360px) {
+
+    .stApp:has(.st-key-dashboard_workspace) .block-container {
+        padding-inline: 12px !important;
+    }
+
+    .rc-dash-hero {
+        padding: 18px;
+    }
+
+    .rc-dash-title {
+        font-size: 25px;
+    }
+
+    .rc-metric-card {
+        padding: 11px;
+    }
+
+    .rc-metric-label {
+        font-size: 10px;
+    }
+
+    .rc-metric-value {
+        font-size: 24px;
+    }
+
+    .rc-tool-title {
+        font-size: 16px;
+    }
+}
+
+/* Keyboard accessibility */
+.st-key-dashboard_workspace .stButton button:focus-visible,
+[data-testid="stSidebar"] .stButton button:focus-visible {
+    outline: 3px solid #76a44c;
+    outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .rc-metric-card,
+    .st-key-dashboard_toolkit [class*="st-key-tool_"],
+    .st-key-dashboard_toolkit .stButton button,
+    [data-testid="stSidebar"] .stButton button {
+        transition: none;
+    }
+
+    .st-key-dashboard_toolkit [class*="st-key-tool_"]:hover {
+        transform: none;
+    }
+}
