@@ -2,7 +2,7 @@ import streamlit as st
 from html import escape
 
 from components.navigation import navigate_to
-
+from components.resume_history_ui import render_resume_history
 
 # Module configuration
 MODULES = {
@@ -177,7 +177,7 @@ def render_module_page(page):
     )
 
 
-# User profile
+# User profile and resume history
 def render_profile():
 
     user = st.session_state.get("user")
@@ -185,22 +185,31 @@ def render_profile():
     if not user:
         st.stop()
 
-    full_name = escape(user["full_name"])
-    email = escape(user["email"])
-
-    initial = escape(
-        user["full_name"].strip()[0].upper()
+    full_name = escape(
+        user["full_name"]
     )
 
-    st.caption("ACCOUNT / PROFILE")
+    email = escape(
+        user["email"]
+    )
+
+    name = user["full_name"].strip()
+
+    initial = escape(
+        name[0].upper() if name else "U"
+    )
+
+    st.caption("ACCOUNT / PROFILE & HISTORY")
 
     st.html(f"""
         <div class="rc-profile-card">
+
             <div class="rc-profile-avatar">
                 {initial}
             </div>
 
             <div>
+
                 <div class="rc-profile-name">
                     {full_name}
                 </div>
@@ -212,27 +221,38 @@ def render_profile():
                 <div class="rc-profile-status">
                     ResuCore member
                 </div>
+
             </div>
+
         </div>
     """)
 
-    st.subheader("Account information")
+    history_tab, account_tab = st.tabs([
+        "Resume history",
+        "Account information"
+    ])
 
-    st.text_input(
-        "Full name",
-        value=user["full_name"],
-        disabled=True
-    )
+    with history_tab:
 
-    st.text_input(
-        "Email address",
-        value=user["email"],
-        disabled=True
-    )
+        render_resume_history()
 
-    st.subheader("Analysis history")
+    with account_tab:
 
-    st.info(
-        "Your saved analysis history will appear here "
-        "after we implement the resume analysis modules."
-    )
+        st.subheader("Account information")
+
+        st.text_input(
+            "Full name",
+            value=user["full_name"],
+            disabled=True
+        )
+
+        st.text_input(
+            "Email address",
+            value=user["email"],
+            disabled=True
+        )
+
+        st.caption(
+            "Account editing will be available "
+            "in a future update."
+        )

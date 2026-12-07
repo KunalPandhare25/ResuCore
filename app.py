@@ -1,3 +1,4 @@
+
 import streamlit as st
 from pathlib import Path
 
@@ -25,13 +26,23 @@ def load_css(filename):
     css_path = BASE_DIR / "assets" / filename
 
     if not css_path.is_file():
-        st.error(f"Stylesheet not found: {filename}")
+
+        st.error(
+            f"Stylesheet not found: {filename}"
+        )
+
         st.stop()
 
-    css = css_path.read_text(encoding="utf-8")
+    css = css_path.read_text(
+        encoding="utf-8"
+    )
 
     if not css.strip():
-        st.error(f"Stylesheet is empty: {filename}")
+
+        st.error(
+            f"Stylesheet is empty: {filename}"
+        )
+
         st.stop()
 
     st.html(f"<style>{css}</style>")
@@ -84,6 +95,12 @@ def main():
     else:
 
         load_css("dashboard.css")
+
+        load_css("resume.css")
+
+        load_css("profile.css")
+
+        load_css("history.css")
 
         render_dashboard()
 

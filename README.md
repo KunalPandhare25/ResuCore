@@ -118,3 +118,70 @@ Kunal Pandhare
 ## Project Purpose
 
 ResuCore is being developed as a practical career intelligence project focused on real-world problem solving, modular software architecture, AI integration and modern application development.
+
+
+
+## Phase 2 — Resume Parsing and NLP
+
+ResuCore includes a modular resume processing engine
+that converts unstructured resume documents into
+structured professional profiles.
+
+### Resume Processing Features
+
+- PDF and DOCX resume uploads
+- File type and size validation
+- PDF text extraction using PyMuPDF
+- DOCX paragraph and table extraction
+- Unicode text normalization
+- Contact information extraction using regex
+- Resume section identification
+- spaCy-based NLP processing
+- Categorized skill recognition
+- Technical and soft skill identification
+- Candidate name and headline identification
+- Education and qualification extraction
+- Experience and internship grouping
+- Project and technology identification
+- Certification and language extraction
+- Profile information coverage
+- Structured JSON report export
+
+### Resume History and Persistence
+
+- MySQL-based analysis storage
+- User-specific resume history
+- SHA-256-based duplicate prevention
+- Previously saved analysis retrieval
+- Resume history search
+- Saved analysis deletion with confirmation
+- Dynamic dashboard statistics
+- Recent resume activity
+
+### Additional Technologies
+
+| Technology | Purpose |
+|---|---|
+| PyMuPDF | PDF document parsing |
+| python-docx | Word document parsing |
+| spaCy | Natural language processing |
+| Regular Expressions | Pattern extraction |
+| SHA-256 | Document fingerprinting |
+| JSON | Structured analysis storage |
+| pytest | Automated testing |
+
+### Privacy
+
+Resume analysis is saved only when the authenticated
+user explicitly chooses to save it. Saved analysis
+records are associated with their owner's account.
+
+### Current Limitations
+
+The resume intelligence engine uses rule-based NLP
+and heuristic information extraction. Extracted
+information may require manual verification.
+
+Profile information coverage is not an ATS score.
+ATS evaluation and semantic job matching will be
+implemented in the next development phase.

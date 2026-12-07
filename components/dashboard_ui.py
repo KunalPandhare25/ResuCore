@@ -5,6 +5,13 @@ from components.navigation import render_navigation, navigate_to
 
 from components.workspace_ui import MODULES, render_module_page, render_profile
 
+from modules.resume_analyzer import render_resume_analyzer
+
+from services.resume_history_service import (
+    fetch_statistics,
+    fetch_history
+)
+
 
 # Dashboard header
 def render_dashboard_header(user):
@@ -54,14 +61,64 @@ def render_dashboard_header(user):
     )
 
 
-# Dashboard metrics
+# Dynamic dashboard metrics
 def render_metrics():
 
+    user = st.session_state.get("user")
+
+    response = fetch_statistics(
+        user["user_id"]
+    )
+
+    if response["success"]:
+
+        stats = response["statistics"]
+
+        total_resumes = stats["total_resumes"]
+
+        latest_skills = (
+            stats["latest_skills"]
+            if total_resumes else "—"
+        )
+
+        coverage = (
+            f"{stats['latest_coverage']:g}%"
+            if total_resumes else "—"
+        )
+
+    else:
+
+        total_resumes = "—"
+        latest_skills = "—"
+        coverage = "—"
+
+        st.warning(response["message"])
+
     metrics = [
-        ("◫", "ATS Score", "—", "No analysis yet"),
-        ("◎", "Job Match", "—", "No job selected"),
-        ("◈", "Skills Identified", "—", "Awaiting analysis"),
-        ("☷", "Interviews", "—", "Not started"),
+        (
+            "◫",
+            "Saved resumes",
+            total_resumes,
+            "Your saved analyses"
+        ),
+        (
+            "◎",
+            "ATS Score",
+            "—",
+            "Coming in Phase 3"
+        ),
+        (
+            "◈",
+            "Skills identified",
+            latest_skills,
+            "Latest saved resume"
+        ),
+        (
+            "◇",
+            "Profile coverage",
+            coverage,
+            "Latest information coverage"
+        )
     ]
 
     with st.container(key="dashboard_metrics"):
@@ -76,6 +133,7 @@ def render_metrics():
 
                 st.html(f"""
                     <div class="rc-metric-card">
+
                         <div class="rc-metric-icon">
                             {icon}
                         </div>
@@ -91,10 +149,10 @@ def render_metrics():
                         <div class="rc-metric-caption">
                             {description}
                         </div>
+
                     </div>
                 """)
-
-
+                
 # Career toolkit
 def render_toolkit():
 
@@ -159,39 +217,108 @@ def render_toolkit():
                         )
 
 
-# Recent activity
+# Dynamic recent resume activity
 def render_activity():
 
     st.html("""
         <div class="rc-section-heading">
+
             <h2>Recent activity</h2>
+
             <p>
                 Keep track of your career progress.
-            </p>
-        </div>
-
-        <div class="rc-empty-state">
-
-            <div class="rc-empty-icon">◷</div>
-
-            <h3>Your journey starts here.</h3>
-
-            <p>
-                Resume analysis, job matches and
-                interview sessions will appear here
-                when those modules are available.
             </p>
 
         </div>
     """)
 
-    st.button(
-        "Get started ↗",
-        key="activity_start",
-        on_click=navigate_to,
-        args=("resume_analyzer",),
+    user = st.session_state.get("user")
+
+    response = fetch_history(
+        user["user_id"]
     )
 
+    if not response["success"]:
+
+        st.warning(response["message"])
+        return
+
+    records = response["records"][:3]
+
+    if not records:
+
+        st.html("""
+            <div class="rc-empty-state">
+
+                <div class="rc-empty-icon">
+                    ◷
+                </div>
+
+                <h3>
+                    Your journey starts here.
+                </h3>
+
+                <p>
+                    Analyze and save your first
+                    resume to see your activity.
+                </p>
+
+            </div>
+        """)
+
+        st.button(
+            "Get started ↗",
+            key="activity_start",
+            on_click=navigate_to,
+            args=("resume_analyzer",)
+        )
+
+        return
+
+    for record in records:
+
+        filename = escape(
+            record["file_name"]
+        )
+
+        updated_at = record["updated_at"]
+
+        date = (
+            updated_at.strftime("%d %b %Y")
+            if hasattr(updated_at, "strftime")
+            else str(updated_at)
+        )
+
+        st.html(f"""
+            <div class="rc-recent-resume">
+
+                <div class="rc-history-icon">
+                    ◫
+                </div>
+
+                <div class="rc-recent-resume-info">
+
+                    <div class="rc-recent-resume-name">
+                        {filename}
+                    </div>
+
+                    <div class="rc-recent-resume-meta">
+                        Resume analysis ·
+                        {record["total_skills"]} skills ·
+                        {escape(date)}
+                    </div>
+
+                </div>
+
+            </div>
+        """)
+
+    st.button(
+        "View all resume history ↗",
+        key="dashboard_open_history",
+        on_click=navigate_to,
+        args=("profile",)
+    )
 
 # Main dashboard content
 def render_overview(user):
@@ -224,10 +351,17 @@ def render_dashboard():
     with st.container(key="dashboard_workspace"):
 
         if current_page == "dashboard":
+
             render_overview(user)
 
         elif current_page == "profile":
+
             render_profile()
 
+        elif current_page == "resume_analyzer":
+
+            render_resume_analyzer()
+
         else:
+
             render_module_page(current_page)

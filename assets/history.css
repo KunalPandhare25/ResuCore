@@ -1,0 +1,416 @@
+
+/* Resume history banner */
+.rc-history-hero {
+    background: var(--rc-primary);
+    border-radius: 20px;
+    padding: 28px;
+    margin: 12px 0;
+}
+
+.rc-history-label {
+    color: var(--rc-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 14px;
+}
+
+.rc-history-title {
+    color: #ffffff;
+    font-size: clamp(28px, 3vw, 38px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.rc-history-description {
+    color: #b3c4bb;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+
+/* History metrics */
+.st-key-history_metrics
+[data-testid="stHorizontalBlock"] {
+    display: grid !important;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.st-key-history_metrics
+[data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.st-key-history_metrics
+[data-testid="stMetric"] {
+    background: #ffffff;
+    border: 1px solid var(--rc-border);
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 108px;
+}
+
+/* Save resume panel */
+.st-key-save_resume_panel {
+    background: #ffffff;
+    border: 1px solid var(--rc-border);
+    border-radius: 16px;
+    padding: 20px;
+}
+
+/* Resume history cards */
+[class*="st-key-history_card_"] {
+    background: #ffffff;
+    border: 1px solid var(--rc-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 4px;
+    min-width: 0;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+[class*="st-key-history_card_"]:hover {
+    border-color: #9aac9f;
+    box-shadow:
+        0 6px 20px rgba(25, 44, 39, 0.05);
+}
+
+/* Card header */
+.rc-history-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    margin-bottom: 12px;
+}
+
+.rc-history-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #edf4e8;
+    color: #355347;
+    border-radius: 12px;
+    font-size: 25px;
+}
+
+.rc-history-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-history-filename {
+    color: var(--rc-primary);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.rc-history-meta {
+    color: var(--rc-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 5px;
+}
+
+.rc-history-date {
+    color: var(--rc-muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.rc-history-coverage {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.rc-history-coverage strong {
+    display: block;
+    color: #355347;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.rc-history-coverage small {
+    display: block;
+    color: var(--rc-muted);
+    font-size: 10px;
+}
+
+/* History buttons */
+[class*="st-key-history_card_"]
+.stButton button {
+    min-height: 42px;
+    border-radius: 9px;
+}
+
+/* Delete button */
+[class*="st-key-history_card_"]
+button[kind="secondary"] {
+    background: #ffffff;
+    border: 1px solid #e5cccc;
+    color: #a34d4d;
+}
+
+[class*="st-key-history_card_"]
+button[kind="secondary"]:hover {
+    background: #fdf0f0;
+    border-color: #c98a8a;
+    color: #943b3b;
+}
+
+/* Recent dashboard activity */
+.rc-recent-resume {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #ffffff;
+    border: 1px solid var(--rc-border);
+    padding: 16px;
+    border-radius: 13px;
+    margin-bottom: 8px;
+}
+
+.rc-recent-resume-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-recent-resume-name {
+    color: var(--rc-primary);
+    font-size: 14px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.rc-recent-resume-meta {
+    color: var(--rc-muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* Tablet layout */
+@media (max-width: 1100px) {
+
+    .rc-history-hero {
+        padding: 24px;
+    }
+
+    .st-key-history_metrics
+    [data-testid="stHorizontalBlock"] {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-history-hero {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .rc-history-title {
+        font-size: 27px;
+    }
+
+    .rc-history-description {
+        font-size: 13px;
+    }
+
+    .st-key-history_metrics
+    [data-testid="stHorizontalBlock"] {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .st-key-history_metrics
+    [data-testid="stMetric"] {
+        min-height: 85px;
+        padding: 12px;
+    }
+
+    .st-key-save_resume_panel {
+        padding: 16px;
+    }
+
+    [class*="st-key-history_card_"] {
+        padding: 14px;
+        border-radius: 13px;
+    }
+
+    .rc-history-card-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .rc-history-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 21px;
+    }
+
+    .rc-history-filename {
+        font-size: 13px;
+    }
+
+    .rc-history-meta {
+        font-size: 11px;
+    }
+
+    .rc-history-coverage {
+        width: 100%;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: #edf4e8;
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+
+    .rc-history-coverage strong {
+        font-size: 18px;
+    }
+
+    .rc-recent-resume {
+        padding: 12px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    [class*="st-key-history_card_"] {
+        transition: none;
+    }
+}
+
+
+/* Delete confirmation popup */
+[data-testid="stDialog"] [role="dialog"] {
+    background: #ffffff;
+    border: 1px solid #e4e9e2;
+    border-radius: 18px;
+    max-width: 420px;
+    box-shadow: 0 20px 60px rgba(25, 44, 39, 0.15);
+}
+
+/* Popup content */
+.rc-delete-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Description */
+.rc-delete-description {
+    color: #68776f;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Resume file card */
+.rc-delete-file {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f5f7f4;
+    border: 1px solid #e4e9e2;
+    border-radius: 10px;
+    padding: 14px;
+}
+
+.rc-delete-file-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 38px;
+    flex-shrink: 0;
+    color: #557568;
+    font-size: 24px;
+}
+
+.rc-delete-file-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-delete-file-name {
+    color: #192c27;
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.rc-delete-file-caption {
+    color: #68776f;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* Warning message */
+.rc-delete-warning {
+    color: #b42318;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* Action buttons */
+.st-key-delete_modal_actions {
+    border-top: 1px solid #e4e9e2;
+    padding-top: 12px;
+}
+
+.st-key-delete_modal_actions button {
+    min-height: 42px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Cancel button */
+.st-key-delete_modal_actions button[kind="secondary"] {
+    background: #ffffff !important;
+    border: 1px solid #dce5dc !important;
+    color: #192c27 !important;
+}
+
+.st-key-delete_modal_actions button[kind="secondary"]:hover {
+    background: #f5f7f4 !important;
+}
+
+/* Delete button */
+.st-key-delete_modal_actions button[kind="primary"] {
+    background: #b42318 !important;
+    border-color: #b42318 !important;
+    color: #ffffff !important;
+}
+
+.st-key-delete_modal_actions button[kind="primary"]:hover {
+    background: #912018 !important;
+    border-color: #912018 !important;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    [data-testid="stDialog"] [role="dialog"] {
+        max-width: calc(100vw - 32px);
+        border-radius: 14px;
+    }
+
+    .rc-delete-file {
+        padding: 10px;
+    }
+}
