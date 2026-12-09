@@ -1,0 +1,353 @@
+
+/* Job matcher hero */
+.rc-match-hero {
+    background: #192c27;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 8px 0 12px;
+}
+
+.rc-match-eyebrow {
+    color: #d8ffab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 16px;
+}
+
+.rc-match-title {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 750;
+    letter-spacing: -1.4px;
+    line-height: 1.2;
+}
+
+.rc-match-description {
+    color: #b3c4bb;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 12px;
+    max-width: 650px;
+}
+
+/* Job matching form */
+.st-key-job_match_form_panel {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.st-key-job_match_form_panel
+[data-testid="stForm"] {
+    border: none;
+    padding: 0;
+}
+
+.st-key-job_match_form_panel textarea {
+    font-size: 14px;
+    line-height: 1.7;
+    border-radius: 10px;
+}
+
+.st-key-job_match_form_panel
+[data-testid="stFormSubmitButton"] button {
+    min-height: 46px;
+    border-radius: 10px;
+}
+
+/* Matching result hero */
+.rc-match-result-hero {
+    background: #192c27;
+    border-radius: 20px;
+    padding: 28px;
+    margin: 12px 0;
+}
+
+.rc-match-score-layout {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+}
+
+/* Match score indicator */
+.rc-match-ring {
+    display: grid;
+    place-items: center;
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        #d8ffab var(--match-score),
+        #42594c 0
+    );
+}
+
+.rc-match-ring-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    background: #192c27;
+}
+
+.rc-match-ring-inner strong {
+    color: #ffffff;
+    font-size: 35px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.rc-match-ring-inner small {
+    color: #b3c4bb;
+    font-size: 9px;
+    letter-spacing: 0.8px;
+    margin-top: 6px;
+}
+
+/* Matching result information */
+.rc-match-score-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-match-rating {
+    color: #ffffff;
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    overflow-wrap: anywhere;
+}
+
+.rc-match-result-job {
+    color: #d8ffab;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.rc-match-result-description {
+    color: #b3c4bb;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+/* Matching metrics */
+.st-key-match_metrics
+[data-testid="stHorizontalBlock"] {
+    display: grid !important;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.st-key-match_metrics [data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.st-key-match_metrics [data-testid="stMetric"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    min-height: 100px;
+    padding: 18px;
+}
+
+/* Skill chips */
+.rc-match-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0 14px;
+}
+
+.rc-match-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 13px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.rc-match-chip-matched {
+    background: #edf4e8;
+    color: #356746;
+    border: 1px solid #dce8d6;
+}
+
+.rc-match-chip-missing {
+    background: #fff3e5;
+    color: #956721;
+    border: 1px solid #f0dfc6;
+}
+
+.rc-match-chip-neutral {
+    background: #f2f4f1;
+    color: #557568;
+    border: 1px solid #e0e7df;
+}
+
+/* Category breakdown */
+.rc-match-category {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 12px;
+    padding: 18px;
+    margin-top: 10px;
+}
+
+.rc-match-category-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #192c27;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.rc-match-category-top span {
+    color: #557568;
+    font-weight: 700;
+}
+
+.rc-match-progress {
+    height: 8px;
+    background: #eaf0e8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rc-match-progress > div {
+    height: 100%;
+    background: #557568;
+    border-radius: 20px;
+}
+
+/* Matching recommendations */
+.rc-match-recommendation {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 13px;
+    padding: 18px;
+    margin-top: 10px;
+}
+
+.rc-match-recommendation-title {
+    color: #192c27;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.rc-match-recommendation-text {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+/* Tablet layout */
+@media (max-width: 1100px) {
+
+    .rc-match-hero,
+    .rc-match-result-hero {
+        padding: 24px;
+    }
+
+    .st-key-match_metrics
+    [data-testid="stHorizontalBlock"] {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .rc-match-score-layout {
+        gap: 18px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-match-hero,
+    .rc-match-result-hero {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .rc-match-title {
+        font-size: 29px;
+    }
+
+    .rc-match-description {
+        font-size: 13px;
+    }
+
+    .st-key-job_match_form_panel {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .st-key-job_match_form_panel
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .st-key-job_match_form_panel
+    [data-testid="stColumn"] {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+    }
+
+    .rc-match-score-layout {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .rc-match-rating {
+        font-size: 25px;
+    }
+
+    .rc-match-ring {
+        width: 130px;
+        height: 130px;
+    }
+
+    .rc-match-ring-inner {
+        width: 114px;
+        height: 114px;
+    }
+
+    .rc-match-ring-inner strong {
+        font-size: 29px;
+    }
+
+    .st-key-match_metrics [data-testid="stMetric"] {
+        padding: 12px;
+        min-height: 90px;
+    }
+
+    .rc-match-chip {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+
+    .rc-match-category,
+    .rc-match-recommendation {
+        padding: 14px;
+    }
+}

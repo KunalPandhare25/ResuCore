@@ -11,6 +11,9 @@ from database.resume_repository import (
     get_resume_statistics
 )
 
+from database.resume_repository import (
+    get_latest_ats_score
+)
 
 # Prepare analysis data for database storage
 def prepare_resume_record(
@@ -252,4 +255,26 @@ def fetch_statistics(user_id):
         return {
             "success": False,
             "message": "Unable to load resume statistics."
+        }
+
+
+# Fetch latest stored ATS score
+def fetch_latest_ats_score(user_id):
+
+    try:
+
+        return {
+            "success": True,
+            "record": get_latest_ats_score(
+                user_id
+            )
+        }
+
+    except Exception:
+
+        return {
+            "success": False,
+            "message": (
+                "Unable to retrieve ATS score."
+            )
         }

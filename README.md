@@ -185,3 +185,79 @@ information may require manual verification.
 Profile information coverage is not an ATS score.
 ATS evaluation and semantic job matching will be
 implemented in the next development phase.
+
+
+
+## Job Compatibility Intelligence
+
+ResuCore provides a multi-engine resume-to-job
+comparison system that evaluates recognized skills,
+lexical similarity and contextual meaning.
+
+### Key Features
+
+- Job description processing using NLP
+- Technical and soft skill extraction
+- Keyword matching using Python set operations
+- TF-IDF vectorization and cosine similarity
+- Semantic matching using Sentence Transformers
+- Weighted job compatibility scoring
+- Technical and professional skill gap detection
+- Personalized improvement recommendations
+- Downloadable JSON matching reports
+- Persistent MySQL job comparison history
+- User-specific data isolation
+- Duplicate comparison prevention
+- Dynamic career intelligence dashboard
+
+### Matching Engines
+
+| Engine | Weight |
+|---|---:|
+| Keyword matching | 50% |
+| Lexical similarity | 20% |
+| Semantic similarity | 30% |
+
+When an optional engine is unavailable, its weight
+is redistributed among the available engines.
+Partial evaluations are explicitly identified.
+
+At least two available engines are required for
+an overall compatibility estimate.
+
+### Semantic Model
+
+The application integrates the pretrained
+all-MiniLM-L6-v2 Sentence Transformer model.
+
+The model generates 384-dimensional embeddings
+for contextual text comparison.
+
+Semantic inference runs locally on the application
+server. Internet access is initially required
+to download model files.
+
+### Database Integration
+
+Job comparisons are stored in the job_matches
+table and associated with saved resume analyses.
+
+Parameterized SQL queries and ownership checks
+restrict access to authenticated user records.
+
+SHA-256 fingerprints prevent duplicate job
+comparisons for the same saved resume.
+
+Deleting a resume analysis also deletes its
+associated job comparisons.
+
+### Limitations
+
+ResuCore provides heuristic resume evaluation
+and job compatibility estimates.
+
+Scores are not official ATS scores, hiring
+probabilities or verified eligibility assessments.
+
+Skills not detected in a resume do not necessarily
+indicate that the candidate lacks those skills.

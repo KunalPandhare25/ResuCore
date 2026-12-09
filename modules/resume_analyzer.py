@@ -17,6 +17,8 @@ from components.resume_results_ui import (
 
 from services.resume_history_service import save_analysis
 
+from services.ats_service import analyze_ats
+
 # Render page header
 def render_resume_header():
 
@@ -347,18 +349,18 @@ def render_save_analysis(extraction, analysis):
         )
         
         
-# Run NLP and structured profile processing
+# Run NLP, profile and ATS processing
 def render_nlp_analysis(result):
 
     st.subheader("Intelligent resume analysis")
 
     st.caption(
-        "Discover your skills, education, "
-        "experience and professional profile."
+        "Discover your skills, professional profile "
+        "and estimated ATS compatibility."
     )
 
     submitted = st.button(
-        "Analyze professional profile ↗",
+        "Run complete resume analysis ↗",
         key="run_nlp_analysis",
         type="primary",
         use_container_width=True
@@ -379,7 +381,7 @@ def render_nlp_analysis(result):
         try:
 
             with st.spinner(
-                "Building your professional profile..."
+                "Analyzing your resume..."
             ):
 
                 analysis = analyze_resume_text(
@@ -392,9 +394,13 @@ def render_nlp_analysis(result):
                         analysis
                     )
 
-                    analysis[
-                        "professional_profile"
-                    ] = profile
+                    analysis["professional_profile"] = (
+                        profile
+                    )
+
+                    analysis["ats_analysis"] = (
+                        analyze_ats(analysis)
+                    )
 
             if analysis["success"]:
 
@@ -403,7 +409,7 @@ def render_nlp_analysis(result):
                 ] = analysis
 
                 st.success(
-                    "Professional profile generated."
+                    "Resume analysis completed."
                 )
 
             else:
@@ -415,14 +421,14 @@ def render_nlp_analysis(result):
         except Exception as error:
 
             st.error(
-                f"Profile analysis failed: "
+                f"Resume analysis failed: "
                 f"{type(error).__name__}."
             )
 
     analysis = st.session_state.get(
         "resume_intelligence"
     )
-    
+
     if analysis:
 
         render_intelligence_results(

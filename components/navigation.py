@@ -29,7 +29,12 @@ def navigate_to(page):
 
 # Sign out
 def logout():
+
     st.session_state.clear()
+
+    st.session_state["user"] = None
+    st.session_state["auth_mode"] = "login"
+    st.session_state["current_page"] = "dashboard"
 
 
 # Render navigation

@@ -95,12 +95,14 @@ def main():
     else:
 
         load_css("dashboard.css")
-
         load_css("resume.css")
-
         load_css("profile.css")
-
         load_css("history.css")
+        load_css("ats.css")
+        load_css("matcher.css")
+        load_css("similarity.css")
+        load_css("compatibility.css")
+        load_css("match_history.css")
 
         render_dashboard()
 

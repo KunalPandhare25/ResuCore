@@ -7,6 +7,12 @@ from components.profile_results_ui import (
     render_professional_profile
 )
 
+from services.ats_service import analyze_ats
+
+from components.ats_results_ui import (
+    render_ats_results
+)
+
 
 # Render intelligence heading
 def render_intelligence_header():
@@ -325,8 +331,19 @@ def render_intelligence_results(result):
 
     render_intelligence_metrics(result)
 
-    profile_tab, overview, skills, sections, text = (
+    ats_result = result.get("ats_analysis")
+
+    if not ats_result or not ats_result.get("success"):
+
+        ats_result = analyze_ats(result)
+
+    report = dict(result)
+
+    report["ats_analysis"] = ats_result
+
+    ats_tab, profile_tab, overview, skills, sections, text = (
         st.tabs([
+            "ATS Analysis",
             "Professional profile",
             "Overview",
             "Skills",
@@ -334,6 +351,12 @@ def render_intelligence_results(result):
             "Processed text"
         ])
     )
+
+    with ats_tab:
+
+        render_ats_results(
+            ats_result
+        )
 
     with profile_tab:
 
@@ -387,7 +410,7 @@ def render_intelligence_results(result):
     st.download_button(
         "Download complete intelligence report",
         data=json.dumps(
-            result,
+            report,
             indent=4,
             ensure_ascii=False
         ),

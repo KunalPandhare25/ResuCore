@@ -2,16 +2,20 @@ import streamlit as st
 from html import escape
 
 from components.navigation import render_navigation, navigate_to
-
 from components.workspace_ui import MODULES, render_module_page, render_profile
 
 from modules.resume_analyzer import render_resume_analyzer
+from modules.job_matcher import render_job_matcher
 
 from services.resume_history_service import (
     fetch_statistics,
-    fetch_history
+    fetch_history,
+    fetch_latest_ats_score
 )
 
+from services.match_history_service import (
+    fetch_match_statistics
+)
 
 # Dashboard header
 def render_dashboard_header(user):
@@ -59,99 +63,6 @@ def render_dashboard_header(user):
         on_click=navigate_to,
         args=("resume_analyzer",),
     )
-
-
-# Dynamic dashboard metrics
-def render_metrics():
-
-    user = st.session_state.get("user")
-
-    response = fetch_statistics(
-        user["user_id"]
-    )
-
-    if response["success"]:
-
-        stats = response["statistics"]
-
-        total_resumes = stats["total_resumes"]
-
-        latest_skills = (
-            stats["latest_skills"]
-            if total_resumes else "—"
-        )
-
-        coverage = (
-            f"{stats['latest_coverage']:g}%"
-            if total_resumes else "—"
-        )
-
-    else:
-
-        total_resumes = "—"
-        latest_skills = "—"
-        coverage = "—"
-
-        st.warning(response["message"])
-
-    metrics = [
-        (
-            "◫",
-            "Saved resumes",
-            total_resumes,
-            "Your saved analyses"
-        ),
-        (
-            "◎",
-            "ATS Score",
-            "—",
-            "Coming in Phase 3"
-        ),
-        (
-            "◈",
-            "Skills identified",
-            latest_skills,
-            "Latest saved resume"
-        ),
-        (
-            "◇",
-            "Profile coverage",
-            coverage,
-            "Latest information coverage"
-        )
-    ]
-
-    with st.container(key="dashboard_metrics"):
-
-        columns = st.columns(4)
-
-        for index, metric in enumerate(metrics):
-
-            icon, label, value, description = metric
-
-            with columns[index]:
-
-                st.html(f"""
-                    <div class="rc-metric-card">
-
-                        <div class="rc-metric-icon">
-                            {icon}
-                        </div>
-
-                        <div class="rc-metric-label">
-                            {label}
-                        </div>
-
-                        <div class="rc-metric-value">
-                            {value}
-                        </div>
-
-                        <div class="rc-metric-caption">
-                            {description}
-                        </div>
-
-                    </div>
-                """)
                 
 # Career toolkit
 def render_toolkit():
@@ -320,12 +231,174 @@ def render_activity():
         args=("profile",)
     )
 
+
+# Render career intelligence metrics
+def render_career_intelligence_metrics(user):
+
+    user_id = user["user_id"]
+
+    resume_response = fetch_statistics(
+        user_id
+    )
+
+    ats_response = fetch_latest_ats_score(
+        user_id
+    )
+
+    match_response = fetch_match_statistics(
+        user_id
+    )
+
+    resume_count = "N/A"
+
+    if resume_response["success"]:
+
+        statistics = resume_response.get(
+            "statistics", {}
+        )
+
+        resume_count = statistics.get(
+            "total_resumes",
+            statistics.get(
+                "total_analyses",
+                "N/A"
+            )
+        )
+
+    ats_score = "N/A"
+
+    if ats_response["success"]:
+
+        record = ats_response["record"]
+
+        if record and record["ats_score"] is not None:
+
+            ats_score = (
+                f'{float(record["ats_score"]):g}/100'
+            )
+
+    match_count = "N/A"
+
+    best_score = "N/A"
+
+    latest = None
+
+    if match_response["success"]:
+
+        statistics = match_response[
+            "statistics"
+        ]
+
+        match_count = statistics[
+            "total_matches"
+        ]
+
+        best = statistics[
+            "best_full_score"
+        ]
+
+        if best is not None:
+
+            best_score = f"{float(best):g}%"
+
+        latest = statistics.get(
+            "latest_match"
+        )
+
+    with st.container(
+        key="career_intelligence_metrics"
+    ):
+
+        first, second, third, fourth = (
+            st.columns(4)
+        )
+
+        with first:
+
+            st.metric(
+                "Saved resumes",
+                resume_count
+            )
+
+        with second:
+
+            st.metric(
+                "Latest ATS score",
+                ats_score
+            )
+
+        with third:
+
+            st.metric(
+                "Job comparisons",
+                match_count
+            )
+
+        with fourth:
+
+            st.metric(
+                "Best full match",
+                best_score
+            )
+
+    if latest:
+
+        st.subheader(
+            "Recent job comparison"
+        )
+
+        score = latest[
+            "compatibility_score"
+        ]
+
+        display_score = (
+            "N/A"
+            if score is None
+            else f"{float(score):g}%"
+        )
+
+        with st.container(
+            key="latest_job_comparison",
+            border=True
+        ):
+
+            left, right = st.columns([3, 1])
+
+            with left:
+
+                st.text(
+                    latest["job_title"]
+                )
+
+                st.text(
+                    latest["company"]
+                )
+
+            with right:
+
+                st.metric(
+                    "Compatibility",
+                    display_score
+                )
+
+            st.caption(
+                latest["evaluation_type"].title()
+                + " evaluation"
+            )
+
+            st.button(
+                "View comparison history",
+                key="dashboard_match_history",
+                on_click=navigate_to,
+                args=("profile",)
+            )
+
 # Main dashboard content
 def render_overview(user):
 
     render_dashboard_header(user)
 
-    render_metrics()
+    render_career_intelligence_metrics(user)
 
     render_toolkit()
 
@@ -361,6 +434,10 @@ def render_dashboard():
         elif current_page == "resume_analyzer":
 
             render_resume_analyzer()
+
+        elif current_page == "job_matcher":
+
+            render_job_matcher()
 
         else:
 

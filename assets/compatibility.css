@@ -1,0 +1,240 @@
+
+/* Compatibility hero */
+.rc-compat-hero {
+    background: #192c27;
+    border-radius: 20px;
+    padding: 28px;
+    margin: 10px 0;
+}
+
+.rc-compat-eyebrow {
+    color: #d8ffab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 24px;
+}
+
+.rc-compat-layout {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+/* Compatibility score */
+.rc-compat-ring {
+    display: grid;
+    place-items: center;
+    width: 166px;
+    height: 166px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+        #d8ffab var(--compat-score),
+        #42594c 0
+    );
+}
+
+.rc-compat-ring-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 146px;
+    height: 146px;
+    background: #192c27;
+    border-radius: 50%;
+}
+
+.rc-compat-ring-inner strong {
+    color: #ffffff;
+    font-size: 37px;
+    line-height: 1.2;
+    font-weight: 750;
+}
+
+.rc-compat-ring-inner small {
+    color: #b3c4bb;
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    margin-top: 6px;
+}
+
+/* Job information */
+.rc-compat-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.rc-compat-rating {
+    color: #ffffff;
+    font-size: clamp(24px, 3vw, 36px);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -0.9px;
+}
+
+.rc-compat-job {
+    color: #d8ffab;
+    font-size: 15px;
+    font-weight: 600;
+    margin-top: 14px;
+}
+
+.rc-compat-company {
+    color: #b3c4bb;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.rc-compat-status {
+    color: #d8ffab;
+    font-size: 11px;
+    margin-top: 18px;
+}
+
+/* Scoring panel */
+.rc-compat-panel {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.rc-compat-engine {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.rc-compat-engine:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.rc-compat-engine-top,
+.rc-compat-engine-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.rc-compat-engine-top {
+    color: #192c27;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.rc-compat-engine-meta {
+    color: #68776f;
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+/* Engine progress */
+.rc-compat-track {
+    height: 8px;
+    background: #eaf0e8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rc-compat-track > div {
+    height: 100%;
+    background: #557568;
+    border-radius: 20px;
+}
+
+/* Skill gaps */
+.rc-compat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 10px 0;
+}
+
+.rc-compat-chip {
+    background: #fff3e5;
+    border: 1px solid #f0dfc6;
+    color: #956721;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* Recommendations */
+.rc-compat-recommendation {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 13px;
+    padding: 18px;
+    margin: 8px 0;
+}
+
+.rc-compat-priority {
+    color: #557568;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.rc-compat-recommendation strong {
+    color: #192c27;
+    font-size: 15px;
+}
+
+.rc-compat-recommendation p {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 8px 0 0;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-compat-hero {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .rc-compat-layout {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .rc-compat-ring {
+        width: 140px;
+        height: 140px;
+    }
+
+    .rc-compat-ring-inner {
+        width: 122px;
+        height: 122px;
+    }
+
+    .rc-compat-ring-inner strong {
+        font-size: 30px;
+    }
+
+    .rc-compat-panel {
+        padding: 15px;
+    }
+
+    .rc-compat-recommendation {
+        padding: 14px;
+    }
+
+    .rc-compat-engine-meta {
+        font-size: 10px;
+    }
+}

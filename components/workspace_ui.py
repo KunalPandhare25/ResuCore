@@ -4,6 +4,10 @@ from html import escape
 from components.navigation import navigate_to
 from components.resume_history_ui import render_resume_history
 
+from components.match_history_ui import (
+    render_match_history
+)
+
 # Module configuration
 MODULES = {
     "resume_analyzer": {
@@ -226,17 +230,22 @@ def render_profile():
 
         </div>
     """)
-
-    history_tab, account_tab = st.tabs([
-        "Resume history",
-        "Account information"
+    
+    resume_tab, match_tab, account_tab = st.tabs([
+    "Resume history",
+    "Job match history",
+    "Account information"
     ])
 
-    with history_tab:
-
+    with resume_tab:
         render_resume_history()
-
+        
+    with match_tab:
+        render_match_history()
+        
     with account_tab:
+
+    # Keep your existing account information UI here
 
         st.subheader("Account information")
 

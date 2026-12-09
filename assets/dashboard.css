@@ -928,3 +928,51 @@
         transform: none;
     }
 }
+
+/* Career intelligence metrics */
+.st-key-career_intelligence_metrics
+[data-testid="stMetric"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 100px;
+}
+
+.st-key-career_intelligence_metrics
+[data-testid="stHorizontalBlock"] {
+    display: grid !important;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.st-key-career_intelligence_metrics
+[data-testid="stColumn"] {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Recent comparison */
+.st-key-latest_job_comparison {
+    background: #ffffff;
+    border-radius: 14px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 1100px) {
+
+    .st-key-career_intelligence_metrics
+    [data-testid="stHorizontalBlock"] {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+
+    .st-key-career_intelligence_metrics
+    [data-testid="stHorizontalBlock"] {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

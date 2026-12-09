@@ -1,0 +1,181 @@
+
+/* Match history metrics */
+.st-key-match_history_metrics
+[data-testid="stMetric"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    padding: 18px;
+    min-height: 100px;
+}
+
+/* Saved comparison container */
+[class*="st-key-saved_match_card_"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 10px;
+}
+
+.rc-match-history-card {
+    padding: 2px 0 10px;
+}
+
+.rc-match-history-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+/* Saved job information */
+.rc-match-history-info {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.rc-match-history-info strong {
+    display: block;
+    color: #192c27;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.rc-match-history-info span {
+    display: block;
+    color: #68776f;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Saved compatibility score */
+.rc-match-history-score {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.rc-match-history-score strong {
+    display: block;
+    color: #192c27;
+    font-size: 26px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.rc-match-history-score small {
+    display: block;
+    color: #68776f;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.rc-match-history-meta {
+    color: #68776f;
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* History action buttons */
+[class*="st-key-saved_match_card_"] button {
+    border-radius: 9px;
+    min-height: 40px;
+    font-size: 12px;
+}
+
+[class*="st-key-saved_match_card_"]
+button[kind="secondary"] {
+    color: #b42318;
+    border-color: #efd5d2;
+}
+
+/* Empty state */
+.rc-match-history-empty {
+    background: #ffffff;
+    border: 1px dashed #cdd9cd;
+    border-radius: 16px;
+    text-align: center;
+    padding: 38px 22px;
+}
+
+.rc-match-history-title {
+    color: #192c27;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.rc-match-history-empty p {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 12px 0 0;
+}
+
+/* Save comparison panel */
+.st-key-save_match_panel {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+/* Delete confirmation buttons */
+.st-key-job_match_delete_actions {
+    border-top: 1px solid #e4e9e2;
+    padding-top: 12px;
+}
+
+.st-key-job_match_delete_actions button {
+    border-radius: 9px;
+    min-height: 42px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.st-key-job_match_delete_actions
+button[kind="primary"] {
+    background: #b42318 !important;
+    border-color: #b42318 !important;
+    color: #ffffff !important;
+}
+
+.st-key-job_match_delete_actions
+button[kind="primary"]:hover {
+    background: #912018 !important;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    [class*="st-key-saved_match_card_"] {
+        padding: 14px;
+    }
+
+    .rc-match-history-top {
+        gap: 10px;
+    }
+
+    .rc-match-history-info strong {
+        font-size: 15px;
+    }
+
+    .rc-match-history-score strong {
+        font-size: 22px;
+    }
+
+    .rc-match-history-score small {
+        font-size: 9px;
+    }
+
+    .st-key-save_match_panel {
+        padding: 16px;
+    }
+
+    .rc-match-history-empty {
+        padding: 26px 16px;
+    }
+}

@@ -1,4 +1,3 @@
-
 from html import escape
 
 import streamlit as st
@@ -7,12 +6,10 @@ from services.resume_history_service import (
     fetch_history,
     fetch_analysis,
     remove_analysis,
-    fetch_statistics
+    fetch_statistics,
 )
 
-from components.resume_results_ui import (
-    render_intelligence_results
-)
+from components.resume_results_ui import render_intelligence_results
 
 from components.navigation import navigate_to
 
@@ -22,9 +19,7 @@ def format_date(value):
 
     if hasattr(value, "strftime"):
 
-        return value.strftime(
-            "%d %b %Y, %I:%M %p"
-        )
+        return value.strftime("%d %b %Y, %I:%M %p")
 
     return str(value or "Unknown")
 
@@ -67,71 +62,47 @@ def render_history_metrics(user_id):
     has_resumes = stats["total_resumes"] > 0
 
     metrics = [
-        (
-            "Saved resumes",
-            stats["total_resumes"]
-        ),
-        (
-            "Latest skills detected",
-            stats["latest_skills"]
-            if has_resumes else "—"
-        ),
+        ("Saved resumes", stats["total_resumes"]),
+        ("Latest skills detected", stats["latest_skills"] if has_resumes else "—"),
         (
             "Latest profile coverage",
-            f"{stats['latest_coverage']:g}%"
-            if has_resumes else "—"
-        )
+            f"{stats['latest_coverage']:g}%" if has_resumes else "—",
+        ),
     ]
 
     with st.container(key="history_metrics"):
 
         columns = st.columns(3)
 
-        for column, metric in zip(
-            columns,
-            metrics
-        ):
+        for column, metric in zip(columns, metrics):
 
             with column:
 
-                st.metric(
-                    metric[0],
-                    metric[1]
-                )
+                st.metric(metric[0], metric[1])
 
 
 # Open saved analysis
 def open_saved_analysis(analysis_id):
 
-    st.session_state[
-        "history_selected_analysis"
-    ] = analysis_id
+    st.session_state["history_selected_analysis"] = analysis_id
 
 
 # Close saved analysis
 def close_saved_analysis():
 
-    st.session_state.pop(
-        "history_selected_analysis",
-        None
-    )
+    st.session_state.pop("history_selected_analysis", None)
 
 
 # Request deletion confirmation
 def request_delete(analysis_id):
 
-    st.session_state[
-        "history_delete_target"
-    ] = analysis_id
+    st.session_state["history_delete_target"] = analysis_id
 
 
 # Cancel deletion
 def cancel_delete():
 
-    st.session_state.pop(
-        "history_delete_target",
-        None
-    )
+    st.session_state.pop("history_delete_target", None)
 
 
 # Render saved resume card
@@ -139,25 +110,15 @@ def render_resume_history_card(record):
 
     analysis_id = record["analysis_id"]
 
-    filename = escape(
-        record["file_name"]
-    )
+    filename = escape(record["file_name"])
 
-    file_type = escape(
-        record["file_type"]
-    )
+    file_type = escape(record["file_type"])
 
-    date = escape(
-        format_date(record["updated_at"])
-    )
+    date = escape(format_date(record["updated_at"]))
 
-    coverage = float(
-        record["profile_coverage"]
-    )
+    coverage = float(record["profile_coverage"])
 
-    with st.container(
-        key=f"history_card_{analysis_id}"
-    ):
+    with st.container(key=f"history_card_{analysis_id}"):
 
         st.html(f"""
             <div class="rc-history-card-header">
@@ -199,9 +160,7 @@ def render_resume_history_card(record):
             </div>
         """)
 
-        left, right = st.columns(
-            [3, 1]
-        )
+        left, right = st.columns([3, 1])
 
         with left:
 
@@ -211,7 +170,7 @@ def render_resume_history_card(record):
                 type="primary",
                 use_container_width=True,
                 on_click=open_saved_analysis,
-                args=(analysis_id,)
+                args=(analysis_id,),
             )
 
         with right:
@@ -221,7 +180,7 @@ def render_resume_history_card(record):
                 key=f"delete_analysis_{analysis_id}",
                 use_container_width=True,
                 on_click=request_delete,
-                args=(analysis_id,)
+                args=(analysis_id,),
             )
 
 
@@ -234,13 +193,7 @@ def render_delete_confirmation(user_id, records):
     if target is None:
         return
 
-    record = next(
-        (
-            item for item in records
-            if item["analysis_id"] == target
-        ),
-        None
-    )
+    record = next((item for item in records if item["analysis_id"] == target), None)
 
     if record is None:
         cancel_delete()
@@ -250,8 +203,9 @@ def render_delete_confirmation(user_id, records):
         <div class="rc-delete-content">
 
             <div class="rc-delete-description">
-                Are you sure you want to remove
-                this saved resume analysis?
+                This will permanently remove this saved
+                resume analysis and all job comparisons
+                associated with it.
             </div>
 
             <div class="rc-delete-file">
@@ -288,9 +242,7 @@ def render_delete_confirmation(user_id, records):
         with left:
 
             cancelled = st.button(
-                "Cancel",
-                key="cancel_history_delete",
-                use_container_width=True
+                "Cancel", key="cancel_history_delete", use_container_width=True
             )
 
         with right:
@@ -299,7 +251,7 @@ def render_delete_confirmation(user_id, records):
                 "Delete resume",
                 key="confirm_history_delete",
                 type="primary",
-                use_container_width=True
+                use_container_width=True,
             )
 
     if cancelled:
@@ -323,16 +275,14 @@ def render_delete_confirmation(user_id, records):
             cancel_delete()
             close_saved_analysis()
 
-            st.session_state["history_success_message"] = (
-                response["message"]
-            )
+            st.session_state["history_success_message"] = response["message"]
 
             st.rerun()
 
         else:
 
             st.error(response["message"])
-            
+
 
 # Render previously saved analysis
 def render_saved_analysis(user_id, analysis_id):
@@ -340,13 +290,10 @@ def render_saved_analysis(user_id, analysis_id):
     st.button(
         "← Back to resume history",
         key="close_saved_analysis",
-        on_click=close_saved_analysis
+        on_click=close_saved_analysis,
     )
 
-    response = fetch_analysis(
-        user_id,
-        analysis_id
-    )
+    response = fetch_analysis(user_id, analysis_id)
 
     if not response["success"]:
 
@@ -357,14 +304,9 @@ def render_saved_analysis(user_id, analysis_id):
 
     st.title(record["file_name"])
 
-    st.caption(
-        "Saved analysis · "
-        + format_date(record["updated_at"])
-    )
+    st.caption("Saved analysis · " + format_date(record["updated_at"]))
 
-    render_intelligence_results(
-        record["analysis_json"]
-    )
+    render_intelligence_results(record["analysis_json"])
 
 
 # Render empty resume history
@@ -391,7 +333,7 @@ def render_empty_history():
         key="history_start_resume",
         type="primary",
         on_click=navigate_to,
-        args=("resume_analyzer",)
+        args=("resume_analyzer",),
     )
 
 
@@ -405,25 +347,17 @@ def render_resume_history():
 
     user_id = user["user_id"]
 
-    message = st.session_state.pop(
-        "history_success_message",
-        None
-    )
+    message = st.session_state.pop("history_success_message", None)
 
     if message:
 
         st.success(message)
 
-    selected = st.session_state.get(
-        "history_selected_analysis"
-    )
+    selected = st.session_state.get("history_selected_analysis")
 
     if selected is not None:
 
-        render_saved_analysis(
-            user_id,
-            selected
-        )
+        render_saved_analysis(user_id, selected)
 
         return
 
@@ -448,29 +382,22 @@ def render_resume_history():
         return
 
     if st.session_state.get("history_delete_target") is not None:
-        
-        render_delete_confirmation(
-        user_id,
-        records
-    )
+
+        render_delete_confirmation(user_id, records)
 
     search = st.text_input(
         "Search resume history",
         placeholder="Search by resume filename...",
-        key="history_search"
+        key="history_search",
     )
 
     filtered_records = [
-
-        record for record in records
-
-        if search.lower().strip()
-        in record["file_name"].lower()
+        record
+        for record in records
+        if search.lower().strip() in record["file_name"].lower()
     ]
 
-    st.caption(
-        f"{len(filtered_records)} saved analyses found"
-    )
+    st.caption(f"{len(filtered_records)} saved analyses found")
 
     if not filtered_records:
 
@@ -479,6 +406,4 @@ def render_resume_history():
 
     for record in filtered_records:
 
-        render_resume_history_card(
-            record
-        )
+        render_resume_history_card(record)

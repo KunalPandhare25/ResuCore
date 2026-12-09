@@ -301,3 +301,52 @@ def get_resume_statistics(user_id):
             cursor.close()
 
         connection.close()
+
+# Retrieve latest saved ATS score
+def get_latest_ats_score(user_id):
+
+    connection = get_connection()
+
+    try:
+
+        cursor = connection.cursor(
+            dictionary=True
+        )
+
+        cursor.execute("""
+            SELECT
+                analysis_id,
+                file_name,
+
+                CAST(
+                    JSON_UNQUOTE(
+                        JSON_EXTRACT(
+                            analysis_json,
+                            '$.ats_analysis.score'
+                        )
+                    ) AS DECIMAL(5,2)
+                ) AS ats_score
+
+            FROM resume_analyses
+
+            WHERE user_id = %s
+
+              AND JSON_UNQUOTE(
+                  JSON_EXTRACT(
+                      analysis_json,
+                      '$.ats_analysis.success'
+                  )
+              ) = 'true'
+
+            ORDER BY
+                updated_at DESC,
+                analysis_id DESC
+
+            LIMIT 1
+        """, (user_id,))
+
+        return cursor.fetchone()
+
+    finally:
+
+        connection.close()
