@@ -103,6 +103,9 @@ def main():
         load_css("similarity.css")
         load_css("compatibility.css")
         load_css("match_history.css")
+        load_css("ai_resume.css")
+        load_css("rewriter.css")
+        load_css("ai_history.css")
 
         render_dashboard()
 

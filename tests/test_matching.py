@@ -350,3 +350,29 @@ def test_semantic_failure_fallback():
     assert result["lexical_similarity"]["success"]
 
     assert not result["semantic_similarity"]["success"]
+    
+    # Test compatibility integration
+def test_compatibility_integration():
+
+    resume = analyze_resume_text(
+        "SKILLS\nPython, React.js, MySQL"
+    )
+
+    job = analyze_job_description(
+        "Software Developer",
+        "Example Company",
+        "Looking for a Python and React developer "
+        "with MySQL and web development experience."
+    )
+
+    result = match_resume_to_job(
+        resume,
+        job,
+        include_semantic=False
+    )
+
+    assert result["success"]
+    assert "compatibility" in result
+    assert result["compatibility"]["success"]
+    assert result["compatibility"]["score"] is not None
+    assert result["compatibility"]["evaluation_type"] == "partial"

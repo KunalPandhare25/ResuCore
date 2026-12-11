@@ -1,0 +1,288 @@
+
+/* Rewriter hero */
+.rc-rw-hero {
+    background: #192c27;
+    border-radius: 20px;
+    padding: 32px;
+    margin: 14px 0 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.rc-rw-hero::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(216, 255, 171, 0.12);
+    border-radius: 50%;
+    right: -80px;
+    top: -110px;
+    pointer-events: none;
+}
+
+.rc-rw-eyebrow {
+    color: #d8ffab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.rc-rw-title {
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1.4px;
+    position: relative;
+    z-index: 1;
+}
+
+.rc-rw-description {
+    color: #b3c4bb;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin-top: 14px;
+}
+
+/* Rewriting form */
+.st-key-rewriter_form_panel {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 18px;
+    padding: 24px;
+    margin: 12px 0;
+}
+
+/* Target opportunity */
+.rc-rw-target {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 10px 0;
+}
+
+.rc-rw-target-label {
+    color: #557568;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    margin-bottom: 16px;
+}
+
+.rc-rw-target-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.rc-rw-target-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.rc-rw-target-info strong {
+    display: block;
+    color: #192c27;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.rc-rw-target-info small {
+    display: block;
+    color: #68776f;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.rc-rw-target-score {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.rc-rw-target-score strong {
+    display: block;
+    color: #557568;
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.rc-rw-target-score small {
+    color: #68776f;
+    font-size: 10px;
+}
+
+/* Skill chips */
+.rc-rw-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 6px 0 12px;
+}
+
+.rc-rw-chip {
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 550;
+    padding: 7px 12px;
+    border-radius: 20px;
+    overflow-wrap: anywhere;
+}
+
+.rc-rw-chip-positive {
+    background: #edf4e8;
+    border: 1px solid #dce8d7;
+    color: #557568;
+}
+
+.rc-rw-chip-warning {
+    background: #fff3e5;
+    border: 1px solid #f0dfc6;
+    color: #956721;
+}
+
+/* Information preview */
+.rc-rw-preview-field {
+    margin: 4px 0 12px;
+}
+
+.rc-rw-preview-label {
+    color: #557568;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 7px;
+}
+
+.rc-rw-preview-value {
+    background: #f5f7f4;
+    border: 1px solid #e0e7df;
+    border-radius: 9px;
+    color: #344940;
+    font-size: 13px;
+    line-height: 1.8;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Content comparison */
+.rc-rw-comparison-card {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 15px;
+    padding: 22px;
+    min-height: 230px;
+    margin-bottom: 12px;
+}
+
+.rc-rw-improved {
+    background: #f3f8ef;
+    border-color: #c9dcc1;
+}
+
+.rc-rw-comparison-label {
+    color: #68776f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+}
+
+.rc-rw-improved
+.rc-rw-comparison-label {
+    color: #557568;
+}
+
+.rc-rw-content {
+    color: #344940;
+    font-size: 14px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.rc-rw-word-count {
+    color: #849087;
+    font-size: 11px;
+    border-top: 1px solid #e0e7df;
+    padding-top: 12px;
+    margin-top: 20px;
+}
+
+/* Writing insights */
+.rc-rw-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 10px;
+    padding: 13px 15px;
+    color: #344940;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.rc-rw-list-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #557568;
+    margin-top: 7px;
+    flex-shrink: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-rw-hero {
+        padding: 22px;
+        border-radius: 15px;
+    }
+
+    .rc-rw-title {
+        font-size: 30px;
+    }
+
+    .rc-rw-description {
+        font-size: 13px;
+    }
+
+    .st-key-rewriter_form_panel {
+        padding: 16px;
+    }
+
+    .rc-rw-target {
+        padding: 16px;
+    }
+
+    .rc-rw-target-info strong {
+        font-size: 16px;
+    }
+
+    .rc-rw-target-score strong {
+        font-size: 23px;
+    }
+
+    .rc-rw-comparison-card {
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .rc-rw-content {
+        font-size: 13px;
+    }
+
+    .rc-rw-preview-value {
+        padding: 10px;
+        font-size: 12px;
+    }
+}

@@ -261,3 +261,174 @@ probabilities or verified eligibility assessments.
 
 Skills not detected in a resume do not necessarily
 indicate that the candidate lacks those skills.
+
+
+## Generative AI Resume Intelligence
+
+ResuCore integrates Google Gemini through the
+official Google Gen AI Python SDK.
+
+The generative AI service complements the existing
+NLP, ATS scoring and semantic matching engines.
+
+### AI Resume Feedback
+
+- Personalized resume assessment
+- Professional strength identification
+- Prioritized improvement recommendations
+- ATS improvement explanations
+- Actionable career development suggestions
+- Downloadable JSON feedback reports
+
+### Professional Summary Generator
+
+- Target role customization
+- Professional writing style
+- Concise writing style
+- Fresher-friendly writing style
+- Technical writing style
+- Fact-preserving prompt instructions
+- Downloadable professional summaries
+
+### Privacy and Security
+
+- API keys stored in environment variables
+- User approval required before AI submission
+- Selected professional information instead of
+  complete raw resumes
+- User-visible AI request preview
+- JSON response validation
+- User-specific session state
+- Session-level request cooldown
+
+### Limitations
+
+AI-generated content may contain incorrect or
+unsupported statements.
+
+Users must verify all generated claims before
+using them in resumes or job applications.
+
+Automatic contact information redaction is not
+a complete anonymization solution.
+
+Gemini processes approved requests externally.
+Users should review applicable provider data
+processing terms before submitting personal data.
+
+
+## AI Resume Rewriter
+
+ResuCore includes a dedicated generative AI workspace
+for professional resume content improvement.
+
+### Smart Rewrite
+
+- Professional summary rewriting
+- Technical project description improvement
+- Work experience rewriting
+- Achievement and bullet point improvement
+- Five configurable writing styles
+- Paragraph and bullet point output formats
+- Manual and saved resume content selection
+
+### Job-Specific Resume Tailoring
+
+- Integration with saved job matching reports
+- Automatic loading of associated resume analyses
+- Job-specific terminology recommendations
+- Recognized skill awareness
+- Potential skill gap identification
+- Fact-preserving rewriting instructions
+
+### Writing Intelligence
+
+- Original and improved content comparison
+- Professional action verb suggestions
+- Writing improvement explanations
+- Editable AI-generated content
+- Downloadable TXT and JSON reports
+
+### Privacy and Security
+
+- User-visible professional information preview
+- Explicit approval before external AI requests
+- Contact information redaction
+- User-specific saved record access
+- Session-scoped generated results
+- Shared AI request cooldown
+- Structured AI response validation
+
+### Limitations
+
+Generated content must be manually reviewed.
+
+AI may introduce inaccurate or unsupported claims
+despite fact-preserving prompt instructions.
+
+Potential skill gaps represent skills not detected
+in the resume, rather than verified lack of ability.
+
+Generated rewriting results are session-based and
+are not currently stored in MySQL.
+
+## Structured AI Intelligence
+
+ResuCore integrates Gemini structured output
+using centralized JSON response schemas.
+
+### AI Architecture
+
+- Centralized AI configuration
+- Reusable prompt management
+- Provider-enforced structured responses
+- Application-level JSON validation
+- Fact-preserving generation instructions
+- User-approved professional data submission
+
+### AI Usage Management
+
+- Persistent per-user daily request limits
+- Atomic MySQL quota reservation
+- Shared quota across generative AI features
+- Request success and failure tracking
+- Reported input and output token statistics
+- Session-level generation cooldown
+
+### AI Generation History
+
+- Explicit user approval before permanent saving
+- Resume feedback history
+- Professional summary history
+- Smart rewriting history
+- Job-specific tailoring history
+- Editable resume content persistence
+- Search, view, download and delete functionality
+
+### Database Tables
+
+- ai_daily_usage
+- ai_requests
+- ai_generations
+
+### Security and Privacy
+
+- API credentials stored in environment variables
+- Parameterized SQL queries
+- User-specific data ownership checks
+- Common contact information redaction
+- Professional information preview
+- Raw prompts excluded from AI request history
+
+### Limitations
+
+AI responses require human review.
+
+Structured output validates response structure,
+not factual accuracy.
+
+Reported token statistics do not represent a
+complete billing statement.
+
+The daily request allowance is an application-level
+limit and does not replace provider-wide quotas.

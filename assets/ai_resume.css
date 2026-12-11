@@ -1,0 +1,295 @@
+
+/* AI intelligence hero */
+.rc-ai-hero {
+    background: #192c27;
+    border-radius: 20px;
+    padding: 28px;
+    margin: 14px 0 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.rc-ai-hero::after {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 1px solid rgba(216, 255, 171, 0.12);
+    border-radius: 50%;
+    right: -90px;
+    top: -100px;
+    pointer-events: none;
+}
+
+.rc-ai-eyebrow {
+    color: #d8ffab;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.rc-ai-title {
+    color: #ffffff;
+    font-size: clamp(27px, 4vw, 40px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -1.3px;
+    position: relative;
+    z-index: 1;
+}
+
+.rc-ai-description {
+    color: #b3c4bb;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-top: 12px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Overall AI assessment */
+.rc-ai-assessment {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-left: 4px solid #557568;
+    border-radius: 15px;
+    padding: 24px;
+    margin: 12px 0 20px;
+}
+
+.rc-ai-section-label {
+    color: #557568;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.rc-ai-assessment p {
+    color: #344940;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Feedback list */
+.rc-ai-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #344940;
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 10px;
+    padding: 13px 15px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.rc-ai-list-dot {
+    width: 7px;
+    height: 7px;
+    background: #557568;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+}
+
+/* Improvement card */
+.rc-ai-improvement {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 10px;
+}
+
+.rc-ai-improvement strong {
+    color: #192c27;
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.rc-ai-improvement p {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Improvement priority */
+.rc-ai-priority {
+    display: inline-flex;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.rc-ai-priority-high {
+    background: #fff0ed;
+    color: #b42318;
+}
+
+.rc-ai-priority-medium {
+    background: #fff3e5;
+    color: #956721;
+}
+
+.rc-ai-priority-low {
+    background: #edf4e8;
+    color: #557568;
+}
+
+/* Recommendation block */
+.rc-ai-recommendation {
+    background: #f5f7f4;
+    color: #344940;
+    padding: 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Professional summary */
+.rc-ai-summary {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 18px;
+    padding: 26px;
+    margin: 12px 0 20px;
+}
+
+.rc-ai-headline {
+    color: #192c27;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e0e7df;
+    overflow-wrap: anywhere;
+}
+
+.rc-ai-summary p {
+    color: #344940;
+    font-size: 15px;
+    line-height: 1.9;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.rc-ai-word-count {
+    font-size: 11px;
+    color: #68776f;
+    margin-top: 18px;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-ai-hero {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .rc-ai-title {
+        font-size: 29px;
+    }
+
+    .rc-ai-assessment,
+    .rc-ai-summary {
+        padding: 18px;
+    }
+
+    .rc-ai-improvement {
+        padding: 15px;
+    }
+
+    .rc-ai-headline {
+        font-size: 19px;
+    }
+
+    .rc-ai-summary p {
+        font-size: 13px;
+    }
+
+    .rc-ai-list-item {
+        padding: 11px;
+    }
+}
+
+/* AI information preview */
+[class*="st-key-ai_preview_"] {
+    margin: 14px 0;
+}
+
+/* Preview container */
+[class*="st-key-ai_preview_"]
+[data-testid="stExpander"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+/* Preview heading */
+[class*="st-key-ai_preview_"] summary {
+    background: #f5f7f4;
+    color: #192c27;
+    padding: 16px 20px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* Preview content */
+[class*="st-key-ai_preview_"]
+[data-testid="stExpanderDetails"] {
+    padding: 20px;
+}
+
+/* Information labels */
+[class*="st-key-ai_preview_"] strong {
+    color: #557568;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* Information values */
+[class*="st-key-ai_preview_"]
+[data-testid="stText"] {
+    color: #192c27;
+    background: #f5f7f4;
+    border: 1px solid #e0e7df;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    [class*="st-key-ai_preview_"]
+    [data-testid="stExpanderDetails"] {
+        padding: 14px;
+    }
+
+    [class*="st-key-ai_preview_"] summary {
+        padding: 12px 14px;
+    }
+}

@@ -19,6 +19,10 @@ from services.resume_history_service import save_analysis
 
 from services.ats_service import analyze_ats
 
+from components.ai_resume_ui import (
+    render_ai_resume_intelligence
+)
+
 # Render page header
 def render_resume_header():
 
@@ -349,6 +353,7 @@ def render_save_analysis(extraction, analysis):
         )
         
         
+
 # Run NLP, profile and ATS processing
 def render_nlp_analysis(result):
 
@@ -425,10 +430,12 @@ def render_nlp_analysis(result):
                 f"{type(error).__name__}."
             )
 
+    # Retrieve completed analysis
     analysis = st.session_state.get(
         "resume_intelligence"
     )
 
+    # Display analysis results
     if analysis:
 
         render_intelligence_results(
@@ -441,6 +448,13 @@ def render_nlp_analysis(result):
                 result,
                 analysis
             )
+
+            st.divider()
+
+            render_ai_resume_intelligence(
+                analysis
+            )
+
 
 # Render empty state
 def render_resume_empty_state():

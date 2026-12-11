@@ -17,6 +17,14 @@ from services.match_history_service import (
     fetch_match_statistics
 )
 
+from modules.resume_rewriter import (
+    render_resume_rewriter
+)
+
+from services.ai_usage_service import (
+    fetch_ai_usage
+)
+
 # Dashboard header
 def render_dashboard_header(user):
 
@@ -393,12 +401,73 @@ def render_career_intelligence_metrics(user):
                 args=("profile",)
             )
 
+# Render compact AI usage overview
+def render_dashboard_ai_usage(user):
+
+    response = fetch_ai_usage(
+        user["user_id"]
+    )
+
+    if not response["success"]:
+        return
+
+    stats = response["statistics"]
+
+    st.subheader("AI intelligence")
+
+    with st.container(
+        key="dashboard_ai_usage",
+        border=True
+    ):
+
+        left, right = st.columns(2)
+
+        with left:
+
+            st.metric(
+                "Remaining AI requests",
+                stats["remaining_requests"]
+            )
+
+        with right:
+
+            st.metric(
+                "Saved AI results",
+                stats["saved_generations"]
+            )
+
+        limit = stats["daily_limit"]
+
+        progress = (
+            min(
+                1.0,
+                stats["daily_requests"] / limit
+            )
+            if limit else 1.0
+        )
+
+        st.progress(progress)
+
+        st.caption(
+            f'{stats["daily_requests"]} of '
+            f'{limit} daily requests used.'
+        )
+
+        st.button(
+            "View AI history",
+            key="dashboard_open_ai_history",
+            on_click=navigate_to,
+            args=("profile",)
+        )
+        
 # Main dashboard content
 def render_overview(user):
 
     render_dashboard_header(user)
 
     render_career_intelligence_metrics(user)
+    
+    render_dashboard_ai_usage(user)
 
     render_toolkit()
 
@@ -411,6 +480,7 @@ def render_overview(user):
     """)
 
 
+
 # Protected application workspace
 def render_dashboard():
 
@@ -421,7 +491,9 @@ def render_dashboard():
 
     current_page = render_navigation()
 
-    with st.container(key="dashboard_workspace"):
+    with st.container(
+        key="dashboard_workspace"
+    ):
 
         if current_page == "dashboard":
 
@@ -439,6 +511,12 @@ def render_dashboard():
 
             render_job_matcher()
 
+        elif current_page == "resume_rewriter":
+
+            render_resume_rewriter()
+
         else:
 
-            render_module_page(current_page)
+            render_module_page(
+                current_page
+            )

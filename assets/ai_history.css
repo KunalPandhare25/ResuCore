@@ -1,0 +1,149 @@
+/* AI usage dashboard */
+.rc-ai-usage-hero {
+    background: #192c27;
+    padding: 26px;
+    border-radius: 18px;
+    margin: 12px 0;
+}
+
+.rc-ai-usage-label {
+    color: #d8ffab;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.rc-ai-usage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.rc-ai-usage-top strong {
+    color: #ffffff;
+    font-size: 23px;
+}
+
+.rc-ai-usage-top p {
+    color: #b3c4bb;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+.rc-ai-usage-remaining {
+    color: #d8ffab;
+    font-size: 28px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.rc-ai-usage-track {
+    height: 9px;
+    background: #42594c;
+    border-radius: 20px;
+    margin-top: 24px;
+    overflow: hidden;
+}
+
+.rc-ai-usage-track > div {
+    height: 100%;
+    background: #d8ffab;
+    border-radius: 20px;
+}
+
+.rc-ai-usage-footer {
+    color: #b3c4bb;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* Usage metrics */
+.st-key-ai_usage_metrics
+[data-testid="stMetric"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    padding: 16px;
+}
+
+/* Saved AI history */
+[class*="st-key-ai_history_card_"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 8px;
+}
+
+.rc-ai-history-label {
+    color: #557568;
+    font-size: 10px;
+    letter-spacing: 1px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.rc-ai-history-card strong {
+    color: #192c27;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.rc-ai-history-card p {
+    color: #68776f;
+    font-size: 12px;
+    margin: 8px 0 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Save AI result panel */
+[class*="_save_ai_panel"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 12px 0;
+}
+
+/* Delete confirmation */
+.st-key-ai_delete_actions
+button[kind="primary"] {
+    background: #b42318 !important;
+    border-color: #b42318 !important;
+    color: #ffffff !important;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-ai-usage-hero {
+        padding: 18px;
+    }
+
+    .rc-ai-usage-top {
+        align-items: flex-start;
+    }
+
+    .rc-ai-usage-top strong {
+        font-size: 18px;
+    }
+
+    .rc-ai-usage-remaining {
+        font-size: 20px;
+    }
+
+    [class*="st-key-ai_history_card_"] {
+        padding: 14px;
+    }
+
+    [class*="_save_ai_panel"] {
+        padding: 15px;
+    }
+
+    .rc-ai-history-card strong {
+        font-size: 15px;
+    }
+}

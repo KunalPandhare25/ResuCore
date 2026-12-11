@@ -8,6 +8,10 @@ from components.match_history_ui import (
     render_match_history
 )
 
+from components.ai_history_ui import (
+    render_ai_history
+)
+
 # Module configuration
 MODULES = {
     "resume_analyzer": {
@@ -231,9 +235,10 @@ def render_profile():
         </div>
     """)
     
-    resume_tab, match_tab, account_tab = st.tabs([
+    resume_tab, match_tab, ai_tab, account_tab = st.tabs([
     "Resume history",
     "Job match history",
+    "AI history",
     "Account information"
     ])
 
@@ -242,6 +247,9 @@ def render_profile():
         
     with match_tab:
         render_match_history()
+        
+    with ai_tab:
+        render_ai_history()
         
     with account_tab:
 

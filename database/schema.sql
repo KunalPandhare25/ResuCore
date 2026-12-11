@@ -96,3 +96,112 @@ CREATE TABLE IF NOT EXISTS job_matches (
 
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4;
+
+
+CREATE TABLE IF NOT EXISTS ai_daily_usage (
+
+    user_id BIGINT NOT NULL,
+
+    usage_date DATE NOT NULL,
+
+    request_count INT UNSIGNED NOT NULL DEFAULT 0,
+
+    PRIMARY KEY (
+        user_id,
+        usage_date
+    ),
+
+    CONSTRAINT fk_ai_daily_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4;
+
+
+  CREATE TABLE IF NOT EXISTS ai_requests (
+
+    request_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+
+    task VARCHAR(50) NOT NULL,
+
+    model VARCHAR(150) NOT NULL,
+
+    status ENUM(
+        'pending',
+        'success',
+        'failed'
+    ) NOT NULL DEFAULT 'pending',
+
+    input_tokens BIGINT UNSIGNED NULL,
+
+    output_tokens BIGINT UNSIGNED NULL,
+
+    thinking_tokens BIGINT UNSIGNED NULL,
+
+    total_tokens BIGINT UNSIGNED NULL,
+
+    error_type VARCHAR(100) NULL,
+
+    created_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    completed_at TIMESTAMP NULL,
+
+    UNIQUE KEY uq_ai_request_owner (
+        request_id,
+        user_id
+    ),
+
+    INDEX idx_ai_request_user (
+        user_id,
+        created_at
+    ),
+
+    CONSTRAINT fk_ai_request_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4;
+
+
+  CREATE TABLE IF NOT EXISTS ai_generations (
+
+    generation_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+
+    request_id BIGINT NOT NULL,
+
+    title VARCHAR(150) NOT NULL,
+
+    result_json JSON NOT NULL,
+
+    created_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    UNIQUE KEY uq_ai_saved_request (
+        request_id
+    ),
+
+    INDEX idx_ai_generation_user (
+        user_id,
+        updated_at
+    ),
+
+    CONSTRAINT fk_ai_generation_request
+        FOREIGN KEY (request_id, user_id)
+        REFERENCES ai_requests(request_id, user_id)
+        ON DELETE CASCADE
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4;
