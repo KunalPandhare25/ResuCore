@@ -120,7 +120,7 @@ CREATE TABLE IF NOT EXISTS ai_daily_usage (
   DEFAULT CHARSET=utf8mb4;
 
 
-  CREATE TABLE IF NOT EXISTS ai_requests (
+CREATE TABLE IF NOT EXISTS ai_requests (
 
     request_id BIGINT AUTO_INCREMENT PRIMARY KEY,
 
@@ -170,7 +170,7 @@ CREATE TABLE IF NOT EXISTS ai_daily_usage (
   DEFAULT CHARSET=utf8mb4;
 
 
-  CREATE TABLE IF NOT EXISTS ai_generations (
+CREATE TABLE IF NOT EXISTS ai_generations (
 
     generation_id BIGINT AUTO_INCREMENT PRIMARY KEY,
 
@@ -202,6 +202,112 @@ CREATE TABLE IF NOT EXISTS ai_daily_usage (
         FOREIGN KEY (request_id, user_id)
         REFERENCES ai_requests(request_id, user_id)
         ON DELETE CASCADE
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4;
+
+#Create career reports table
+CREATE TABLE IF NOT EXISTS career_reports (
+
+    report_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+
+    report_type VARCHAR(50) NOT NULL,
+
+    title VARCHAR(150) NOT NULL,
+
+    target_role VARCHAR(150) NULL,
+
+    score DECIMAL(5, 2) NULL,
+
+    evaluation_type VARCHAR(30) NULL,
+
+    report_json JSON NOT NULL,
+
+    created_at TIMESTAMP
+        NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP
+        NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    UNIQUE KEY uq_career_report_owner (
+        report_id,
+        user_id
+    ),
+
+    INDEX idx_career_report_user (
+        user_id,
+        created_at
+    ),
+
+    INDEX idx_career_report_type (
+        user_id,
+        report_type
+    ),
+
+    CONSTRAINT fk_career_report_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT chk_career_report_score
+        CHECK (
+            score IS NULL
+            OR score BETWEEN 0 AND 100
+        )
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4;
+
+#Create learning progress table  
+CREATE TABLE IF NOT EXISTS career_roadmap_progress (
+
+    progress_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    report_id BIGINT NOT NULL,
+
+    user_id BIGINT NOT NULL,
+
+    week_number INT UNSIGNED NOT NULL,
+
+    completed BOOLEAN NOT NULL DEFAULT FALSE,
+
+    completed_at TIMESTAMP NULL,
+
+    updated_at TIMESTAMP
+        NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    UNIQUE KEY uq_roadmap_week (
+        report_id,
+        week_number
+    ),
+
+    INDEX idx_roadmap_progress_user (
+        user_id,
+        report_id
+    ),
+
+    CONSTRAINT fk_roadmap_progress_report
+
+        FOREIGN KEY (
+            report_id,
+            user_id
+        )
+
+        REFERENCES career_reports (
+            report_id,
+            user_id
+        )
+
+        ON DELETE CASCADE,
+
+    CONSTRAINT chk_roadmap_week
+        CHECK (
+            week_number BETWEEN 1 AND 12
+        )
 
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4;

@@ -85,6 +85,114 @@ REWRITE_SCHEMA = object_schema({
 })
 
 
+# Personalized learning roadmap schema
+ROADMAP_SCHEMA = object_schema({
+
+    "overview": string_schema(),
+
+    "learning_priorities": text_list_schema(),
+
+    "weekly_plan": {
+        "type": "array",
+        "items": object_schema({
+
+            "week": {
+                "type": "integer"
+            },
+
+            "focus": string_schema(),
+
+            "topics": text_list_schema(),
+
+            "practical_task": string_schema(),
+
+            "hours": {
+                "type": "integer"
+            },
+
+            "checkpoint": string_schema()
+        })
+    },
+
+    "portfolio_projects": text_list_schema(),
+
+    "success_indicators": text_list_schema(),
+
+    "review_notes": text_list_schema()
+})
+
+
+# Career recommendation schema
+CAREER_RECOMMENDATION_SCHEMA = object_schema({
+
+    "career_overview": string_schema(),
+
+    "career_recommendations": {
+        "type": "array",
+        "items": object_schema({
+
+            "role_id": string_schema(),
+
+            "why_it_fits": string_schema(),
+
+            "strengths_to_build_on": text_list_schema(),
+
+            "development_areas": text_list_schema(),
+
+            "first_steps": text_list_schema(),
+
+            "tradeoffs": text_list_schema()
+        })
+    },
+
+    "transition_strategy": text_list_schema(),
+
+    "next_30_days": text_list_schema(),
+
+    "decision_questions": text_list_schema(),
+
+    "review_notes": text_list_schema()
+})
+
+
+# Career assessment guidance schema
+ASSESSMENT_SCHEMA = object_schema({
+
+    "assessment_overview": string_schema(),
+
+    "strengths": text_list_schema(),
+
+    "development_priorities": {
+        "type": "array",
+        "items": object_schema({
+
+            "area": string_schema(),
+
+            "reason": string_schema(),
+
+            "action": string_schema(),
+
+            "priority": {
+                "type": "string",
+                "enum": [
+                    "high",
+                    "medium",
+                    "low"
+                ]
+            }
+        })
+    },
+
+    "next_steps": text_list_schema(),
+
+    "practical_tasks": text_list_schema(),
+
+    "progress_indicators": text_list_schema(),
+
+    "review_notes": text_list_schema()
+})
+
+
 # Map AI tasks to response schemas
 AI_SCHEMAS = {
 
@@ -94,7 +202,15 @@ AI_SCHEMAS = {
 
     "smart_rewrite": REWRITE_SCHEMA,
 
-    "job_tailoring": REWRITE_SCHEMA
+    "job_tailoring": REWRITE_SCHEMA,
+
+    "learning_roadmap": ROADMAP_SCHEMA,
+
+    "career_recommendations": CAREER_RECOMMENDATION_SCHEMA,
+
+    "reality_check": ASSESSMENT_SCHEMA,
+
+    "job_readiness": ASSESSMENT_SCHEMA
 }
 
 

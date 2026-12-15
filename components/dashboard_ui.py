@@ -25,6 +25,27 @@ from services.ai_usage_service import (
     fetch_ai_usage
 )
 
+from services.career_history_service import (
+    fetch_career_statistics
+)
+
+from modules.career_gap import (
+    render_career_gap
+)
+
+from modules.career_paths import (
+    render_career_paths
+)
+
+from modules.reality_check import (
+    render_reality_check
+)
+
+from modules.job_readiness import (
+    render_job_readiness
+)
+
+
 # Dashboard header
 def render_dashboard_header(user):
 
@@ -460,6 +481,88 @@ def render_dashboard_ai_usage(user):
             args=("profile",)
         )
         
+# Open career history from dashboard
+def open_career_history():
+
+    st.session_state[
+        "profile_workspace_section"
+    ] = "Career history"
+
+    navigate_to("profile")
+
+
+# Render career development overview
+def render_dashboard_career_progress(user):
+
+    response = fetch_career_statistics(
+        user["user_id"]
+    )
+
+    if not response["success"]:
+
+        return
+
+    statistics = response["statistics"]
+
+    st.subheader("Your career development")
+
+    metrics = [
+
+        (
+            "SAVED CAREER REPORTS",
+            statistics["total_reports"]
+        ),
+
+        (
+            "LEARNING ROADMAPS",
+            statistics["total_roadmaps"]
+        ),
+
+        (
+            "CAREER ASSESSMENTS",
+            statistics["total_assessments"]
+        ),
+
+        (
+            "COMPLETED MILESTONES",
+            statistics["completed_milestones"]
+        )
+    ]
+
+    cards = "".join(
+
+        f"""
+        <div class="rc-ch-metric">
+
+            <div class="rc-ch-label">
+                {escape(label)}
+            </div>
+
+            <strong>{escape(str(value))}</strong>
+
+        </div>
+        """
+
+        for label, value in metrics
+    )
+
+    st.html(
+        '<div class="rc-ch-metrics-four">'
+        + cards
+        + "</div>"
+    )
+
+    st.button(
+
+        "Explore career development history ↗",
+
+        key="dashboard_open_career_history",
+
+        on_click=open_career_history,
+
+        use_container_width=True
+    )
+        
 # Main dashboard content
 def render_overview(user):
 
@@ -468,6 +571,8 @@ def render_overview(user):
     render_career_intelligence_metrics(user)
     
     render_dashboard_ai_usage(user)
+    
+    render_dashboard_career_progress(user)
 
     render_toolkit()
 
@@ -514,7 +619,23 @@ def render_dashboard():
         elif current_page == "resume_rewriter":
 
             render_resume_rewriter()
+        
+        elif current_page == "career_gap":
+            
+            render_career_gap()
+            
+        elif current_page == "career_predictor":
 
+            render_career_paths() 
+            
+        elif current_page == "reality_check":
+            
+            render_reality_check()
+
+        elif current_page == "job_readiness":
+
+            render_job_readiness()
+        
         else:
 
             render_module_page(

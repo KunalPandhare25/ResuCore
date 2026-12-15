@@ -432,3 +432,225 @@ complete billing statement.
 
 The daily request allowance is an application-level
 limit and does not replace provider-wide quotas.
+
+## Career Gap Analyzer
+
+ResuCore provides career development intelligence
+using existing resume-to-job comparison reports.
+
+### Features
+
+- Recognized skill coverage analysis
+- Technical and professional skill gap detection
+- Suggested learning priorities
+- User-confirmed learning requirements
+- Integration with saved job comparisons
+- Downloadable career gap analysis
+
+## Personalized Learning Roadmap
+
+- AI-generated personalized learning plans
+- Four, eight and twelve-week learning durations
+- Configurable weekly study hours
+- Project-based learning
+- Theory and practice
+- Interview-focused learning
+- Weekly practical tasks and checkpoints
+- Portfolio project suggestions
+- Learning success indicators
+
+### AI Integration
+
+Learning roadmap generation uses the existing
+centralized Gemini AI service, structured JSON
+schemas, persistent request quotas and token
+usage tracking.
+
+### Limitations
+
+Detected skill gaps do not establish an actual
+lack of professional proficiency.
+
+Learning recommendations are estimates and
+require user review.
+
+Roadmap completion does not guarantee mastery,
+job eligibility or employment.
+
+Generated career roadmaps are currently stored
+in session state and can be downloaded as JSON.
+
+## Career Path Intelligence
+
+ResuCore provides skill and preference-based
+career exploration through a structured
+career role knowledge base.
+
+### Career Path Predictor
+
+- Twelve curated career role profiles
+- Technical skill alignment
+- Professional skill alignment
+- Career interest matching
+- Work preference matching
+- Weighted career alignment scoring
+- Ranked career recommendations
+- Detailed alignment breakdowns
+- Potential development areas
+- Portfolio project suggestions
+
+### Career Alignment Weights
+
+| Dimension | Weight |
+|---|---:|
+| Technical skills | 45% |
+| Professional skills | 15% |
+| Career interests | 30% |
+| Work preferences | 10% |
+
+Unavailable dimensions are excluded through
+proportional weight normalization.
+
+### Intelligent Career Recommendations
+
+- Personalized Gemini-powered career guidance
+- Career advantages and tradeoffs
+- Development opportunities
+- Career transition strategies
+- Thirty-day action plans
+- User-approved information sharing
+- Structured AI response validation
+- Persistent AI request usage tracking
+- Downloadable JSON reports
+
+### Limitations
+
+Career alignment scores are heuristic indicators.
+
+They are not scientifically validated aptitude
+tests or predictions of employment success.
+
+Career role profiles are curated examples
+rather than live labor market requirements.
+
+Generated recommendations require independent
+review before making career decisions.
+
+Career reports are currently session-based.
+
+## Career Reality Check
+
+ResuCore provides career expectation and preparation
+assessment through an explainable evaluation engine.
+
+### Features
+
+- Career goal selection
+- Target development timeline
+- Weekly learning commitment
+- Estimated learning budget
+- Technical foundation assessment
+- Practical project preparation
+- Interview preparation assessment
+- Learning consistency evaluation
+- Prioritized development observations
+- Personalized AI improvement strategies
+
+## Job Readiness Intelligence
+
+ResuCore evaluates preparation indicators for
+specific saved job opportunities.
+
+### Features
+
+- Recognized job skill alignment
+- Technical understanding assessment
+- Practical project evidence assessment
+- Interview preparation
+- Application preparation
+- Weighted readiness scoring
+- Explainable dimension breakdown
+- Prioritized improvement recommendations
+- Structured AI-generated guidance
+- Downloadable assessment reports
+
+### AI Integration
+
+Both modules reuse the centralized Gemini service,
+structured response schemas, user consent controls,
+persistent AI request quotas and token tracking.
+
+### Limitations
+
+Assessment scores combine recognized resume skills
+and subjective user-reported preparation.
+
+They are not verified technical examinations,
+professional aptitude tests, hiring probabilities
+or guarantees of career success.
+
+Learning budgets do not guarantee proficiency.
+
+Career assessment reports are currently session-based.
+
+## Career Development History
+
+ResuCore supports persistent career intelligence
+reports and personalized development tracking.
+
+### Career Reports
+
+- Career gap analysis
+- Personalized learning roadmaps
+- Career path exploration
+- AI career recommendations
+- Career reality assessments
+- Job readiness assessments
+- Personalized improvement strategies
+
+### Learning Progress
+
+- Interactive weekly milestone tracking
+- Persistent MySQL progress storage
+- Milestone completion percentages
+- Completed planned learning hours
+- Remaining learning milestones
+- Next milestone identification
+- Reversible completion status
+
+### Career Development Dashboard
+
+- Total saved career reports
+- Saved learning roadmaps
+- Career assessment statistics
+- Completed learning milestones
+- Preparation assessment history
+- Career report search and filtering
+
+### Database Tables
+
+- career_reports
+- career_roadmap_progress
+
+### Security
+
+- Explicit approval before saving career reports
+- Parameterized SQL queries
+- Authenticated user ownership validation
+- Composite foreign key relationships
+- Cascade deletion of associated roadmap progress
+- Session isolation between user accounts
+
+### Limitations
+
+Learning progress is self-reported.
+
+Completed milestone hours represent planned
+study hours, not independently measured activity.
+
+Career assessment scores are heuristic preparation
+indicators rather than verified aptitude measurements
+or hiring probabilities.
+
+Historical assessment comparisons require comparable
+target requirements and evaluation conditions.

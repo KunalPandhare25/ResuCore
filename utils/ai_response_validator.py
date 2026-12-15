@@ -280,3 +280,340 @@ def validate_rewrite_response(content):
             max_length=500
         )
     }
+
+
+# Validate personalized learning roadmap
+def validate_roadmap_response(
+    content,
+    expected_weeks,
+    weekly_hours
+):
+
+    data = parse_ai_json(content)
+
+    plan = data.get("weekly_plan")
+
+    if not isinstance(plan, list):
+
+        raise ValueError(
+            "Invalid weekly learning plan."
+        )
+
+    if len(plan) != expected_weeks:
+
+        raise ValueError(
+            "Incorrect number of roadmap weeks."
+        )
+
+    validated_plan = []
+
+    for index, item in enumerate(plan, start=1):
+
+        if not isinstance(item, dict):
+
+            raise ValueError(
+                "Invalid weekly roadmap entry."
+            )
+
+        week = item.get("week")
+
+        hours = item.get("hours")
+
+        if type(week) is not int or week != index:
+
+            raise ValueError(
+                "Invalid roadmap week number."
+            )
+
+        if (
+            type(hours) is not int
+            or hours <= 0
+            or hours > weekly_hours
+        ):
+
+            raise ValueError(
+                "Invalid weekly study hours."
+            )
+
+        validated_plan.append({
+
+            "week": week,
+
+            "focus": validate_text(
+                item.get("focus"),
+                "focus",
+                200
+            ),
+
+            "topics": validate_text_list(
+                item.get("topics"),
+                "topics",
+                max_items=10,
+                max_length=300
+            ),
+
+            "practical_task": validate_text(
+                item.get("practical_task"),
+                "practical_task",
+                1000
+            ),
+
+            "hours": hours,
+
+            "checkpoint": validate_text(
+                item.get("checkpoint"),
+                "checkpoint",
+                500
+            )
+        })
+
+    return {
+        "overview": validate_text(
+            data.get("overview"),
+            "overview",
+            2000
+        ),
+
+        "learning_priorities": validate_text_list(
+            data.get("learning_priorities"),
+            "learning_priorities",
+            max_items=20
+        ),
+
+        "weekly_plan": validated_plan,
+
+        "portfolio_projects": validate_text_list(
+            data.get("portfolio_projects"),
+            "portfolio_projects",
+            max_items=8
+        ),
+
+        "success_indicators": validate_text_list(
+            data.get("success_indicators"),
+            "success_indicators",
+            max_items=10
+        ),
+
+        "review_notes": validate_text_list(
+            data.get("review_notes"),
+            "review_notes",
+            max_items=8
+        )
+    }
+
+# Validate career recommendations
+def validate_career_recommendations_response(
+    content,
+    expected_role_ids
+):
+
+    data = parse_ai_json(content)
+
+    recommendations = data.get(
+        "career_recommendations"
+    )
+
+    if not isinstance(recommendations, list):
+
+        raise ValueError(
+            "Invalid career recommendations."
+        )
+
+    if len(recommendations) != len(expected_role_ids):
+
+        raise ValueError(
+            "Incorrect career recommendation count."
+        )
+
+    validated = []
+
+    for index, item in enumerate(recommendations):
+
+        if not isinstance(item, dict):
+
+            raise ValueError(
+                "Invalid career recommendation."
+            )
+
+        role_id = validate_text(
+            item.get("role_id"),
+            "role_id",
+            100
+        )
+
+        if role_id != expected_role_ids[index]:
+
+            raise ValueError(
+                "Unexpected career role or ranking."
+            )
+
+        validated.append({
+            "role_id": role_id,
+
+            "why_it_fits": validate_text(
+                item.get("why_it_fits"),
+                "why_it_fits",
+                2000
+            ),
+
+            "strengths_to_build_on": validate_text_list(
+                item.get("strengths_to_build_on"),
+                "strengths_to_build_on",
+                max_items=8
+            ),
+
+            "development_areas": validate_text_list(
+                item.get("development_areas"),
+                "development_areas",
+                max_items=8
+            ),
+
+            "first_steps": validate_text_list(
+                item.get("first_steps"),
+                "first_steps",
+                max_items=8
+            ),
+
+            "tradeoffs": validate_text_list(
+                item.get("tradeoffs"),
+                "tradeoffs",
+                max_items=6
+            )
+        })
+
+    return {
+        "career_overview": validate_text(
+            data.get("career_overview"),
+            "career_overview",
+            2000
+        ),
+
+        "career_recommendations": validated,
+
+        "transition_strategy": validate_text_list(
+            data.get("transition_strategy"),
+            "transition_strategy",
+            max_items=10
+        ),
+
+        "next_30_days": validate_text_list(
+            data.get("next_30_days"),
+            "next_30_days",
+            max_items=10
+        ),
+
+        "decision_questions": validate_text_list(
+            data.get("decision_questions"),
+            "decision_questions",
+            max_items=8
+        ),
+
+        "review_notes": validate_text_list(
+            data.get("review_notes"),
+            "review_notes",
+            max_items=8
+        )
+    }
+    
+# Validate career assessment guidance
+def validate_assessment_response(content):
+
+    data = parse_ai_json(content)
+
+    priorities = data.get(
+        "development_priorities"
+    )
+
+    if (
+        not isinstance(priorities, list)
+        or len(priorities) > 8
+    ):
+
+        raise ValueError(
+            "Invalid development priorities."
+        )
+
+    validated_priorities = []
+
+    for item in priorities:
+
+        if not isinstance(item, dict):
+
+            raise ValueError(
+                "Invalid development priority."
+            )
+
+        priority = item.get("priority")
+
+        if priority not in (
+            "high",
+            "medium",
+            "low"
+        ):
+
+            raise ValueError(
+                "Invalid priority level."
+            )
+
+        validated_priorities.append({
+
+            "area": validate_text(
+                item.get("area"),
+                "area",
+                200
+            ),
+
+            "reason": validate_text(
+                item.get("reason"),
+                "reason",
+                1000
+            ),
+
+            "action": validate_text(
+                item.get("action"),
+                "action",
+                1000
+            ),
+
+            "priority": priority
+        })
+
+    return {
+        "assessment_overview": validate_text(
+            data.get("assessment_overview"),
+            "assessment_overview",
+            2000
+        ),
+
+        "strengths": validate_text_list(
+            data.get("strengths"),
+            "strengths",
+            max_items=8
+        ),
+
+        "development_priorities": validated_priorities,
+
+        "next_steps": validate_text_list(
+            data.get("next_steps"),
+            "next_steps",
+            max_items=8
+        ),
+
+        "practical_tasks": validate_text_list(
+            data.get("practical_tasks"),
+            "practical_tasks",
+            max_items=8
+        ),
+
+        "progress_indicators": validate_text_list(
+            data.get("progress_indicators"),
+            "progress_indicators",
+            max_items=8
+        ),
+
+        "review_notes": validate_text_list(
+            data.get("review_notes"),
+            "review_notes",
+            max_items=8
+        )
+    }

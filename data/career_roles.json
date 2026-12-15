@@ -1,0 +1,441 @@
+[
+    {
+        "id": "frontend_developer",
+        "title": "Frontend Developer",
+        "domain": "Software Engineering",
+        "description": "Build responsive, interactive and accessible user interfaces for web applications.",
+        "technical_skills": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "TypeScript",
+            "React.js",
+            "Git",
+            "REST API"
+        ],
+        "professional_skills": [
+            "Communication",
+            "Problem Solving",
+            "Teamwork",
+            "Attention to Detail"
+        ],
+        "interests": [
+            "Software Development",
+            "Design and Creativity",
+            "Product Development"
+        ],
+        "work_preferences": [
+            "Building Products",
+            "Writing Code",
+            "Collaborating with Teams"
+        ],
+        "responsibilities": [
+            "Develop responsive user interfaces",
+            "Integrate frontend applications with APIs",
+            "Improve accessibility and application performance"
+        ],
+        "portfolio_idea": "Build a responsive dashboard with authentication and API integration."
+    },
+    {
+        "id": "backend_developer",
+        "title": "Backend Developer",
+        "domain": "Software Engineering",
+        "description": "Develop server-side applications, APIs, database systems and reliable business logic.",
+        "technical_skills": [
+            "Python",
+            "Node.js",
+            "REST API",
+            "SQL",
+            "MySQL",
+            "Git",
+            "Software Testing"
+        ],
+        "professional_skills": [
+            "Problem Solving",
+            "Analytical Thinking",
+            "Attention to Detail"
+        ],
+        "interests": [
+            "Software Development",
+            "Automation",
+            "Solving Complex Problems"
+        ],
+        "work_preferences": [
+            "Writing Code",
+            "Building Products",
+            "Analyzing Systems"
+        ],
+        "responsibilities": [
+            "Design and maintain backend services",
+            "Implement database operations",
+            "Develop secure and reliable APIs"
+        ],
+        "portfolio_idea": "Build a secure REST API with authentication, database integration and automated tests."
+    },
+    {
+        "id": "full_stack_developer",
+        "title": "Full Stack Developer",
+        "domain": "Software Engineering",
+        "description": "Build complete software applications across frontend, backend and database layers.",
+        "technical_skills": [
+            "HTML",
+            "CSS",
+            "JavaScript",
+            "React.js",
+            "Node.js",
+            "REST API",
+            "MongoDB",
+            "SQL",
+            "Git"
+        ],
+        "professional_skills": [
+            "Communication",
+            "Problem Solving",
+            "Teamwork",
+            "Adaptability"
+        ],
+        "interests": [
+            "Software Development",
+            "Product Development",
+            "Solving Complex Problems"
+        ],
+        "work_preferences": [
+            "Writing Code",
+            "Building Products",
+            "Collaborating with Teams"
+        ],
+        "responsibilities": [
+            "Develop frontend and backend features",
+            "Integrate application services and databases",
+            "Test and maintain complete applications"
+        ],
+        "portfolio_idea": "Build a complete business management platform with authentication, analytics and automation."
+    },
+    {
+        "id": "python_developer",
+        "title": "Python Developer",
+        "domain": "Software Engineering",
+        "description": "Develop Python applications, backend services, automation tools and data-processing solutions.",
+        "technical_skills": [
+            "Python",
+            "SQL",
+            "REST API",
+            "Git",
+            "FastAPI",
+            "Pytest",
+            "MySQL"
+        ],
+        "professional_skills": [
+            "Problem Solving",
+            "Analytical Thinking",
+            "Adaptability"
+        ],
+        "interests": [
+            "Software Development",
+            "Automation",
+            "Data Analysis"
+        ],
+        "work_preferences": [
+            "Writing Code",
+            "Analyzing Systems",
+            "Working Independently"
+        ],
+        "responsibilities": [
+            "Develop Python applications",
+            "Automate repetitive workflows",
+            "Build and test backend services"
+        ],
+        "portfolio_idea": "Create a Python automation platform with API and database integration."
+    },
+    {
+        "id": "ai_engineer",
+        "title": "AI Engineer",
+        "domain": "Artificial Intelligence",
+        "description": "Build intelligent software solutions using machine learning, language models and AI integration.",
+        "technical_skills": [
+            "Python",
+            "Machine Learning",
+            "NLP",
+            "Deep Learning",
+            "SQL",
+            "REST API",
+            "Git",
+            "Generative AI"
+        ],
+        "professional_skills": [
+            "Analytical Thinking",
+            "Problem Solving",
+            "Adaptability",
+            "Research"
+        ],
+        "interests": [
+            "Artificial Intelligence",
+            "Research and Discovery",
+            "Solving Complex Problems",
+            "Automation"
+        ],
+        "work_preferences": [
+            "Researching Solutions",
+            "Building Products",
+            "Analyzing Systems"
+        ],
+        "responsibilities": [
+            "Develop and evaluate AI-powered applications",
+            "Integrate machine learning and language models",
+            "Test AI outputs for reliability"
+        ],
+        "portfolio_idea": "Build an AI-powered document intelligence or knowledge retrieval application."
+    },
+    {
+        "id": "data_scientist",
+        "title": "Data Scientist",
+        "domain": "Data Science",
+        "description": "Use statistics, programming and machine learning to investigate data and develop predictive models.",
+        "technical_skills": [
+            "Python",
+            "SQL",
+            "Pandas",
+            "NumPy",
+            "Machine Learning",
+            "Statistics",
+            "Data Visualization"
+        ],
+        "professional_skills": [
+            "Analytical Thinking",
+            "Research",
+            "Communication",
+            "Problem Solving"
+        ],
+        "interests": [
+            "Data Analysis",
+            "Artificial Intelligence",
+            "Research and Discovery"
+        ],
+        "work_preferences": [
+            "Analyzing Data",
+            "Researching Solutions",
+            "Presenting Findings"
+        ],
+        "responsibilities": [
+            "Explore and interpret datasets",
+            "Develop statistical and predictive models",
+            "Communicate findings and limitations"
+        ],
+        "portfolio_idea": "Build a data science project with exploratory analysis, model evaluation and documented findings."
+    },
+    {
+        "id": "data_analyst",
+        "title": "Data Analyst",
+        "domain": "Data Analytics",
+        "description": "Analyze information, discover patterns and communicate insights that support decisions.",
+        "technical_skills": [
+            "SQL",
+            "Python",
+            "Excel",
+            "Power BI",
+            "Pandas",
+            "Statistics",
+            "Data Visualization"
+        ],
+        "professional_skills": [
+            "Communication",
+            "Analytical Thinking",
+            "Attention to Detail"
+        ],
+        "interests": [
+            "Data Analysis",
+            "Research and Discovery",
+            "Business and Strategy"
+        ],
+        "work_preferences": [
+            "Analyzing Data",
+            "Presenting Findings",
+            "Making Decisions"
+        ],
+        "responsibilities": [
+            "Clean and analyze datasets",
+            "Create reports and dashboards",
+            "Communicate actionable insights"
+        ],
+        "portfolio_idea": "Create an analytical dashboard using SQL and a public dataset."
+    },
+    {
+        "id": "qa_automation_engineer",
+        "title": "QA Automation Engineer",
+        "domain": "Software Quality",
+        "description": "Improve software reliability through automated testing, defect investigation and quality assurance.",
+        "technical_skills": [
+            "Python",
+            "JavaScript",
+            "Software Testing",
+            "Selenium",
+            "Playwright",
+            "Pytest",
+            "Postman",
+            "Git"
+        ],
+        "professional_skills": [
+            "Attention to Detail",
+            "Analytical Thinking",
+            "Problem Solving"
+        ],
+        "interests": [
+            "Automation",
+            "Investigating Problems",
+            "Software Development"
+        ],
+        "work_preferences": [
+            "Analyzing Systems",
+            "Writing Code",
+            "Researching Solutions"
+        ],
+        "responsibilities": [
+            "Design software test cases",
+            "Develop automated testing workflows",
+            "Investigate and document defects"
+        ],
+        "portfolio_idea": "Create an automated testing suite for a web application."
+    },
+    {
+        "id": "cloud_devops_engineer",
+        "title": "Cloud and DevOps Engineer",
+        "domain": "Cloud Computing",
+        "description": "Build reliable infrastructure, automate deployments and maintain application environments.",
+        "technical_skills": [
+            "Linux",
+            "Docker",
+            "Kubernetes",
+            "AWS",
+            "CI/CD",
+            "Git",
+            "Python"
+        ],
+        "professional_skills": [
+            "Problem Solving",
+            "Adaptability",
+            "Teamwork"
+        ],
+        "interests": [
+            "Cloud Computing",
+            "Automation",
+            "Solving Complex Problems"
+        ],
+        "work_preferences": [
+            "Analyzing Systems",
+            "Building Products",
+            "Collaborating with Teams"
+        ],
+        "responsibilities": [
+            "Automate software deployments",
+            "Maintain infrastructure and environments",
+            "Monitor application reliability"
+        ],
+        "portfolio_idea": "Containerize an application and build a deployment pipeline."
+    },
+    {
+        "id": "cybersecurity_analyst",
+        "title": "Cybersecurity Analyst",
+        "domain": "Cybersecurity",
+        "description": "Investigate security events, evaluate risks and help protect information systems.",
+        "technical_skills": [
+            "Linux",
+            "Networking",
+            "Cybersecurity",
+            "Python",
+            "SQL",
+            "Information Security"
+        ],
+        "professional_skills": [
+            "Analytical Thinking",
+            "Research",
+            "Attention to Detail",
+            "Problem Solving"
+        ],
+        "interests": [
+            "Cybersecurity",
+            "Investigating Problems",
+            "Research and Discovery"
+        ],
+        "work_preferences": [
+            "Analyzing Systems",
+            "Researching Solutions",
+            "Presenting Findings"
+        ],
+        "responsibilities": [
+            "Review security alerts",
+            "Investigate potential security incidents",
+            "Document findings and security recommendations"
+        ],
+        "portfolio_idea": "Create a defensive security log analysis dashboard using synthetic security events."
+    },
+    {
+        "id": "business_analyst",
+        "title": "Business Analyst",
+        "domain": "Business and Technology",
+        "description": "Investigate business requirements and translate operational problems into practical solutions.",
+        "technical_skills": [
+            "SQL",
+            "Excel",
+            "Data Analysis",
+            "Power BI"
+        ],
+        "professional_skills": [
+            "Communication",
+            "Analytical Thinking",
+            "Problem Solving",
+            "Teamwork"
+        ],
+        "interests": [
+            "Business and Strategy",
+            "Solving Complex Problems",
+            "Data Analysis"
+        ],
+        "work_preferences": [
+            "Presenting Findings",
+            "Making Decisions",
+            "Collaborating with Teams"
+        ],
+        "responsibilities": [
+            "Analyze business requirements",
+            "Document workflows and processes",
+            "Communicate potential solutions to stakeholders"
+        ],
+        "portfolio_idea": "Create a business requirements and process improvement case study."
+    },
+    {
+        "id": "technical_product_specialist",
+        "title": "Technical Product Specialist",
+        "domain": "Product and Technology",
+        "description": "Connect technical capabilities with user requirements, product improvements and business objectives.",
+        "technical_skills": [
+            "Software Development",
+            "REST API",
+            "SQL",
+            "Data Analysis"
+        ],
+        "professional_skills": [
+            "Communication",
+            "Leadership",
+            "Problem Solving",
+            "Analytical Thinking"
+        ],
+        "interests": [
+            "Product Development",
+            "Business and Strategy",
+            "Design and Creativity",
+            "Solving Complex Problems"
+        ],
+        "work_preferences": [
+            "Making Decisions",
+            "Building Products",
+            "Presenting Findings",
+            "Collaborating with Teams"
+        ],
+        "responsibilities": [
+            "Understand user and business requirements",
+            "Coordinate technical product improvements",
+            "Explain product capabilities and limitations"
+        ],
+        "portfolio_idea": "Develop a product improvement proposal supported by a prototype and user requirements."
+    }
+]

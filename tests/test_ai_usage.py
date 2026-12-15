@@ -1,4 +1,5 @@
 from unittest.mock import Mock, patch
+from utils.ai_config import AIConfig
 
 from services.ai_usage_service import (
     valid_user_id,
@@ -235,7 +236,7 @@ def test_remaining_requests(mock_stats):
 
     assert result["statistics"][
         "remaining_requests"
-    ] == 15
+    ] == AIConfig.DAILY_REQUEST_LIMIT - 5
 
 
 @patch(

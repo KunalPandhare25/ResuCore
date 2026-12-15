@@ -12,6 +12,10 @@ from components.ai_history_ui import (
     render_ai_history
 )
 
+from components.career_history_ui import (
+    render_career_history
+)
+
 # Module configuration
 MODULES = {
     "resume_analyzer": {
@@ -235,25 +239,36 @@ def render_profile():
         </div>
     """)
     
-    resume_tab, match_tab, ai_tab, account_tab = st.tabs([
-    "Resume history",
-    "Job match history",
-    "AI history",
-    "Account information"
-    ])
+    section = st.radio(
+        "Profile workspace",
+        options=[
+            "Resume history",
+            "Job match history",
+            "AI history",
+            "Career history",
+            "Account information"
+        ],
+        horizontal=True,
+        key="profile_workspace_section"
+    )
 
-    with resume_tab:
+    if section == "Resume history":
+
         render_resume_history()
-        
-    with match_tab:
-        render_match_history()
-        
-    with ai_tab:
-        render_ai_history()
-        
-    with account_tab:
 
-    # Keep your existing account information UI here
+    elif section == "Job match history":
+
+        render_match_history()
+
+    elif section == "AI history":
+
+        render_ai_history()
+
+    elif section == "Career history":
+
+        render_career_history()
+
+    else:
 
         st.subheader("Account information")
 

@@ -106,6 +106,10 @@ def main():
         load_css("ai_resume.css")
         load_css("rewriter.css")
         load_css("ai_history.css")
+        load_css("career_gap.css")
+        load_css("career_paths.css")
+        load_css("career_assessment.css")
+        load_css("career_history.css")
 
         render_dashboard()
 

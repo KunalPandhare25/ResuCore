@@ -1,0 +1,387 @@
+/* Career history hero */
+.rc-ch-hero,
+.rc-ch-progress-hero {
+    background: #192c27;
+    border-radius: 20px;
+    padding: 30px;
+    margin: 14px 0 22px;
+    position: relative;
+    overflow: hidden;
+}
+
+.rc-ch-hero::after,
+.rc-ch-progress-hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(216, 255, 171, 0.13);
+    border-radius: 50%;
+    right: -90px;
+    top: -120px;
+    pointer-events: none;
+}
+
+.rc-ch-eyebrow {
+    color: #d8ffab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 18px;
+}
+
+.rc-ch-hero-title {
+    color: #ffffff;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 750;
+    letter-spacing: -1.2px;
+    line-height: 1.3;
+    position: relative;
+    z-index: 1;
+}
+
+.rc-ch-hero p {
+    color: #b3c4bb;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 14px 0 0;
+}
+
+/* Career statistics */
+.rc-ch-metrics,
+.rc-ch-metrics-four {
+    display: grid;
+    gap: 14px;
+    margin: 16px 0 24px;
+}
+
+.rc-ch-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.rc-ch-metrics-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rc-ch-metric {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.rc-ch-label {
+    color: #557568;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.rc-ch-metric strong {
+    display: block;
+    color: #192c27;
+    font-size: 28px;
+    font-weight: 750;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.rc-ch-metric small {
+    display: block;
+    color: #68776f;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+/* Learning completion */
+.rc-ch-progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.rc-ch-progress-top strong {
+    color: #d8ffab;
+    font-size: 34px;
+    font-weight: 750;
+}
+
+.rc-ch-progress-top span {
+    color: #b3c4bb;
+    font-size: 12px;
+}
+
+.rc-ch-progress-track {
+    height: 10px;
+    background: #42594c;
+    border-radius: 20px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+.rc-ch-progress-track > div {
+    height: 100%;
+    background: #d8ffab;
+    border-radius: 20px;
+}
+
+/* Next milestone */
+.rc-ch-next {
+    background: #edf4e8;
+    border: 1px solid #dce8d7;
+    border-left: 4px solid #557568;
+    border-radius: 13px;
+    padding: 20px;
+    margin: 16px 0 22px;
+}
+
+.rc-ch-next strong {
+    color: #192c27;
+    font-size: 18px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.rc-ch-next p {
+    color: #68776f;
+    font-size: 12px;
+    margin: 10px 0 0;
+}
+
+/* Saved career report cards */
+[class*="st-key-career_history_card_"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 8px;
+}
+
+.rc-ch-report {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 14px;
+}
+
+.rc-ch-report-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.rc-ch-report-info strong {
+    display: block;
+    color: #192c27;
+    font-size: 18px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.rc-ch-report-info small {
+    display: block;
+    color: #68776f;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.rc-ch-report-score {
+    color: #557568;
+    background: #edf4e8;
+    border: 1px solid #dce8d7;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 17px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* Save career report panel */
+[class*="_career_save_panel"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 14px 0;
+}
+
+/* Learning milestone cards */
+[class*="st-key-roadmap_"][class*="_milestone"] {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 10px 0;
+}
+
+.rc-ch-week-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.rc-ch-week-number {
+    display: grid;
+    place-items: center;
+    background: #192c27;
+    color: #d8ffab;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 750;
+    flex-shrink: 0;
+}
+
+.rc-ch-week-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-ch-week-info strong {
+    display: block;
+    color: #192c27;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.rc-ch-week-info small {
+    display: block;
+    color: #68776f;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.rc-ch-status {
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rc-ch-complete {
+    background: #e5efdf;
+    color: #355846;
+}
+
+.rc-ch-pending {
+    background: #fff0dc;
+    color: #956721;
+}
+
+/* Topic chips */
+.rc-ch-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px 0;
+}
+
+.rc-ch-chip {
+    background: #edf4e8;
+    border: 1px solid #dce8d7;
+    color: #355846;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+
+    .rc-ch-metrics-four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rc-ch-metric {
+        padding: 16px;
+    }
+
+    .rc-ch-metric strong {
+        font-size: 24px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-ch-hero,
+    .rc-ch-progress-hero {
+        padding: 22px;
+        border-radius: 15px;
+    }
+
+    .rc-ch-hero-title {
+        font-size: 27px;
+    }
+
+    .rc-ch-progress-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .rc-ch-metrics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .rc-ch-metrics-four {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rc-ch-metric {
+        padding: 14px;
+    }
+
+    .rc-ch-metric strong {
+        font-size: 22px;
+    }
+
+    .rc-ch-report-info strong {
+        font-size: 15px;
+    }
+
+    .rc-ch-report-score {
+        font-size: 13px;
+        padding: 8px 10px;
+    }
+
+    .rc-ch-week-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .rc-ch-week-number {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .rc-ch-week-info strong {
+        font-size: 14px;
+    }
+
+    .rc-ch-chip {
+        font-size: 11px;
+    }
+
+    [class*="st-key-roadmap_"][class*="_milestone"],
+    [class*="_career_save_panel"],
+    [class*="st-key-career_history_card_"] {
+        padding: 15px;
+    }
+}

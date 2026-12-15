@@ -1,0 +1,605 @@
+/* Assessment hero */
+.rc-ca-hero {
+    position: relative;
+    overflow: hidden;
+    background: #192c27;
+    border-radius: 22px;
+    padding: 34px;
+    margin: 12px 0 24px;
+}
+
+.rc-ca-decoration {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border: 1px solid rgba(216, 255, 171, 0.15);
+    border-radius: 50%;
+    right: -100px;
+    top: -150px;
+    pointer-events: none;
+}
+
+.rc-ca-eyebrow {
+    color: #d8ffab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.rc-ca-hero-title {
+    position: relative;
+    color: #ffffff;
+    font-size: clamp(27px, 4vw, 42px);
+    font-weight: 750;
+    letter-spacing: -1.3px;
+    line-height: 1.3;
+}
+
+.rc-ca-hero-description {
+    color: #b3c4bb;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 800px;
+    margin-top: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* Assessment questionnaires */
+.st-key-reality_assessment_panel,
+.st-key-job_readiness_panel {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 18px;
+    padding: 24px;
+    margin: 12px 0;
+}
+
+.st-key-reality_assessment_panel
+[data-testid="stForm"],
+.st-key-job_readiness_panel
+[data-testid="stForm"] {
+    border: none;
+    padding: 0;
+}
+
+/* Assessment summary */
+.rc-ca-summary {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 20px;
+    padding: 28px;
+    margin: 14px 0 18px;
+    box-shadow: 0 4px 16px rgba(25, 44, 39, 0.035);
+}
+
+.rc-ca-summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.rc-ca-summary-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-ca-label {
+    color: #557568;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    margin-bottom: 10px;
+}
+
+.rc-ca-role {
+    color: #192c27;
+    font-size: 28px;
+    font-weight: 750;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.rc-ca-company {
+    color: #68776f;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.rc-ca-rating {
+    display: inline-flex;
+    background: #edf4e8;
+    border: 1px solid #dce8d7;
+    color: #355846;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 14px;
+}
+
+/* Circular score */
+.rc-ca-ring {
+    display: grid;
+    place-items: center;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(
+        #557568 var(--assessment-score),
+        #eaf0e8 0
+    );
+    flex-shrink: 0;
+}
+
+.rc-ca-ring-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: #ffffff;
+}
+
+.rc-ca-ring-inner strong {
+    color: #192c27;
+    font-size: 30px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.rc-ca-ring-inner small {
+    color: #68776f;
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    margin-top: 6px;
+}
+
+.rc-ca-divider {
+    height: 1px;
+    background: #e0e7df;
+    margin: 25px 0;
+}
+
+/* Assessment dimension grid */
+.rc-ca-dimensions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 30px;
+}
+
+.rc-ca-dimension {
+    min-width: 0;
+}
+
+.rc-ca-dimension-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: #344940;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.rc-ca-dimension-top strong {
+    color: #192c27;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.rc-ca-track {
+    height: 8px;
+    background: #eaf0e8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rc-ca-track > div {
+    background: #557568;
+    height: 100%;
+    border-radius: 20px;
+}
+
+.rc-ca-dimension small {
+    display: block;
+    color: #849087;
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+.rc-ca-summary-footer {
+    border-top: 1px solid #e0e7df;
+    margin-top: 24px;
+    padding-top: 15px;
+    color: #68776f;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Compact statistics */
+.rc-ca-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 16px 0 20px;
+}
+
+.rc-ca-metric {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 15px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.rc-ca-metric-value {
+    color: #192c27;
+    font-size: 28px;
+    font-weight: 750;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.rc-ca-metric-description {
+    color: #68776f;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 9px;
+}
+
+/* Reusable card grid */
+.rc-ca-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 14px 0 20px;
+}
+
+.rc-ca-panel {
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+    margin-bottom: 10px;
+}
+
+.rc-ca-strength {
+    background: #f5f9f2;
+    border-color: #dce8d7;
+}
+
+.rc-ca-development {
+    background: #fffbf5;
+    border-color: #f0dfc6;
+}
+
+.rc-ca-panel-title {
+    color: #192c27;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.rc-ca-panel-caption {
+    color: #68776f;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0 0 14px;
+}
+
+/* Compact skill chips */
+.rc-ca-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.rc-ca-chip {
+    display: inline-flex;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 550;
+    line-height: 1.7;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.rc-ca-positive {
+    background: #e5efdf;
+    border: 1px solid #d2e2cc;
+    color: #355846;
+}
+
+.rc-ca-warning {
+    background: #fff0dc;
+    border: 1px solid #efdcbc;
+    color: #956721;
+}
+
+/* Development observation cards */
+.rc-ca-observation {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.rc-ca-observation-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.rc-ca-observation-top strong {
+    color: #192c27;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.rc-ca-observation p {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 12px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.rc-ca-priority-score {
+    color: #192c27;
+    font-size: 24px;
+    font-weight: 750;
+    margin-top: 12px;
+}
+
+/* Priority badges */
+.rc-ca-badge {
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.rc-ca-level-high {
+    background: #fce9e7;
+    color: #a33b32;
+}
+
+.rc-ca-level-medium,
+.rc-ca-level-review {
+    background: #fff0dc;
+    color: #956721;
+}
+
+.rc-ca-level-low,
+.rc-ca-level-positive,
+.rc-ca-level-maintain {
+    background: #e5efdf;
+    color: #355846;
+}
+
+/* AI privacy preview */
+.rc-ca-preview {
+    margin: 10px 0 16px;
+}
+
+.rc-ca-preview-value {
+    background: #f5f7f4;
+    border: 1px solid #e0e7df;
+    border-radius: 10px;
+    color: #344940;
+    padding: 13px 15px;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.rc-ca-preview-line {
+    border-bottom: 1px solid #e0e7df;
+    padding: 8px 0;
+}
+
+.rc-ca-preview-line:last-child {
+    border-bottom: none;
+}
+
+.rc-ca-preview-line strong {
+    display: block;
+    color: #557568;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+/* AI recommended actions */
+.rc-ca-action-block {
+    background: #f5f7f4;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 16px;
+}
+
+.rc-ca-action-block strong {
+    color: #192c27;
+    font-size: 12px;
+}
+
+.rc-ca-action-block p {
+    margin: 7px 0 0;
+}
+
+/* Improvement strategy */
+.rc-ca-content-card {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 16px;
+    padding: 22px;
+    margin: 14px 0;
+}
+
+.rc-ca-action {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid #e0e7df;
+    border-radius: 10px;
+    padding: 13px;
+    margin: 8px 0;
+}
+
+.rc-ca-action-number {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    background: #192c27;
+    color: #d8ffab;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.rc-ca-action-text {
+    color: #344940;
+    font-size: 13px;
+    line-height: 1.8;
+    padding-top: 4px;
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.rc-ca-empty {
+    color: #68776f;
+    font-size: 12px;
+    padding: 8px 0;
+    line-height: 1.7;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+
+    .rc-ca-hero {
+        padding: 26px;
+    }
+
+    .rc-ca-summary {
+        padding: 22px;
+    }
+
+    .rc-ca-metric {
+        padding: 16px;
+    }
+
+    .rc-ca-metric-value {
+        font-size: 24px;
+    }
+
+    .rc-ca-grid {
+        gap: 12px;
+    }
+
+    .rc-ca-dimensions {
+        gap: 18px;
+    }
+
+    .rc-ca-role {
+        font-size: 24px;
+    }
+
+    .rc-ca-ring {
+        width: 130px;
+        height: 130px;
+    }
+
+    .rc-ca-ring-inner {
+        width: 112px;
+        height: 112px;
+    }
+
+    .rc-ca-ring-inner strong {
+        font-size: 26px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-ca-hero {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .rc-ca-hero-title {
+        font-size: 28px;
+    }
+
+    .rc-ca-hero-description {
+        font-size: 13px;
+    }
+
+    .st-key-reality_assessment_panel,
+    .st-key-job_readiness_panel {
+        padding: 15px;
+    }
+
+    .rc-ca-summary {
+        padding: 16px;
+        border-radius: 15px;
+    }
+
+    .rc-ca-summary-top {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .rc-ca-ring {
+        align-self: center;
+    }
+
+    .rc-ca-role {
+        font-size: 22px;
+    }
+
+    .rc-ca-grid,
+    .rc-ca-metrics,
+    .rc-ca-dimensions {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .rc-ca-panel,
+    .rc-ca-observation,
+    .rc-ca-content-card {
+        padding: 15px;
+    }
+
+    .rc-ca-chip {
+        font-size: 11px;
+        padding: 6px 10px;
+    }
+
+    .rc-ca-action {
+        padding: 11px;
+        gap: 10px;
+    }
+
+    .rc-ca-action-text {
+        font-size: 12px;
+    }
+
+    .rc-ca-observation-top {
+        flex-wrap: wrap;
+    }
+}

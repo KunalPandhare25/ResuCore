@@ -24,7 +24,12 @@ class AIConfig:
     MODEL = os.getenv(
     "GEMINI_MODEL",
     "gemini-3.5-flash-lite"
-     ).strip()
+    ).strip()
+    
+    FALLBACK_MODEL = os.getenv(
+    "GEMINI_FALLBACK_MODEL",
+    ""
+    ).strip()
 
     ENABLED = (
         os.getenv(
@@ -42,9 +47,33 @@ class AIConfig:
 
     TIMEOUT_MS = 120000
     
-    DAILY_REQUEST_LIMIT = 20
+    DAILY_REQUEST_LIMIT = 40
 
     REQUEST_COOLDOWN = 10
+
+    # AI retry configuration
+    MAX_RETRY_ATTEMPTS = 3
+
+    RETRY_INITIAL_DELAY = 2
+
+    RETRY_BACKOFF_FACTOR = 2
+
+    RETRYABLE_STATUS_CODES = {
+        500,
+        502,
+        503,
+        504
+    }
+
+    # Task-specific output token limits
+    TASK_OUTPUT_TOKENS = {
+        "feedback": 4096,
+        "summary": 2048,
+        "smart_rewrite": 4096,
+        "job_tailoring": 4096,
+        "learning_roadmap": 8192,
+        "career_recommendations": 4096
+    }
 
 
 # Validate AI configuration
