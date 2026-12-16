@@ -1,0 +1,396 @@
+/* Interview hero */
+.rc-iv-hero,
+.rc-iv-result-hero {
+    position: relative;
+    overflow: hidden;
+    background: #192c27;
+    border-radius: 22px;
+    padding: 34px;
+    margin: 14px 0 22px;
+}
+
+.rc-iv-decoration {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border: 1px solid rgba(216, 255, 171, 0.15);
+    border-radius: 50%;
+    right: -100px;
+    top: -150px;
+    pointer-events: none;
+}
+
+.rc-iv-eyebrow {
+    color: #d8ffab;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+}
+
+.rc-iv-hero-title {
+    position: relative;
+    color: #ffffff;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 750;
+    letter-spacing: -1.3px;
+    line-height: 1.3;
+}
+
+.rc-iv-hero-title span {
+    color: #d8ffab;
+}
+
+.rc-iv-hero p,
+.rc-iv-result-hero p {
+    color: #b3c4bb;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 800px;
+    margin: 15px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.rc-iv-hero-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 18px;
+    margin-top: 25px;
+    color: #b3c4bb;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+}
+
+/* Interview stages */
+.rc-iv-stages,
+.rc-iv-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 16px 0 24px;
+}
+
+.rc-iv-stage {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 15px;
+    padding: 22px;
+    min-width: 0;
+}
+
+.rc-iv-stage-number {
+    display: grid;
+    place-items: center;
+    background: #edf4e8;
+    color: #557568;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 750;
+    margin-bottom: 16px;
+}
+
+.rc-iv-stage strong {
+    display: block;
+    color: #192c27;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.rc-iv-stage small {
+    display: block;
+    color: #68776f;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 7px;
+}
+
+/* Configuration panel */
+.st-key-interview_configuration_panel {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 18px;
+    padding: 26px;
+    margin: 12px 0 20px;
+}
+
+.rc-iv-section-label {
+    color: #557568;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    margin-bottom: 8px;
+}
+
+.rc-iv-section-title {
+    color: #192c27;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+    line-height: 1.4;
+}
+
+.rc-iv-section-description {
+    color: #68776f;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 8px 0 16px;
+}
+
+/* Interview result */
+.rc-iv-result-role {
+    display: inline-flex;
+    background: rgba(216, 255, 171, 0.12);
+    border: 1px solid rgba(216, 255, 171, 0.2);
+    color: #d8ffab;
+    border-radius: 20px;
+    font-size: 12px;
+    padding: 8px 15px;
+    margin-top: 20px;
+}
+
+.rc-iv-metric {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.rc-iv-metric strong {
+    display: block;
+    color: #192c27;
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* Interview question cards */
+.rc-iv-question {
+    background: #ffffff;
+    border: 1px solid #e0e7df;
+    border-radius: 16px;
+    padding: 24px;
+    margin: 14px 0;
+    box-shadow: 0 4px 12px rgba(25, 44, 39, 0.025);
+}
+
+.rc-iv-question-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.rc-iv-question-number {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    background: #192c27;
+    color: #d8ffab;
+    font-size: 18px;
+    font-weight: 750;
+    border-radius: 11px;
+    flex-shrink: 0;
+}
+
+.rc-iv-question-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-iv-question-meta strong {
+    display: block;
+    color: #192c27;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.rc-iv-difficulty {
+    background: #edf4e8;
+    color: #557568;
+    border: 1px solid #dce8d7;
+    border-radius: 20px;
+    padding: 7px 11px;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.rc-iv-question-text {
+    color: #192c27;
+    font-size: 19px;
+    font-weight: 650;
+    line-height: 1.8;
+    margin-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.rc-iv-focus {
+    border-top: 1px solid #e0e7df;
+    padding-top: 14px;
+    margin-top: 18px;
+    color: #68776f;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* Preparation notes */
+.rc-iv-notes {
+    background: #f5f7f4;
+    border: 1px solid #e0e7df;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 20px;
+}
+
+.rc-iv-notes > strong {
+    color: #192c27;
+    font-size: 15px;
+}
+
+.rc-iv-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #344940;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.rc-iv-note span {
+    color: #557568;
+    flex-shrink: 0;
+}
+
+/* Tablet layout */
+@media (max-width: 900px) {
+
+    .rc-iv-hero,
+    .rc-iv-result-hero {
+        padding: 26px;
+    }
+
+    .rc-iv-stage,
+    .rc-iv-metric {
+        padding: 16px;
+    }
+
+    .rc-iv-metric strong {
+        font-size: 20px;
+    }
+
+    .rc-iv-question {
+        padding: 20px;
+    }
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .rc-iv-hero,
+    .rc-iv-result-hero {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .rc-iv-hero-title {
+        font-size: 28px;
+    }
+
+    .rc-iv-stages,
+    .rc-iv-metrics {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .st-key-interview_configuration_panel {
+        padding: 15px;
+    }
+
+    .rc-iv-section-title {
+        font-size: 21px;
+    }
+
+    .rc-iv-question {
+        padding: 16px;
+    }
+
+    .rc-iv-question-top {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .rc-iv-question-number {
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
+    }
+
+    .rc-iv-question-text {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+
+    .rc-iv-notes {
+        padding: 15px;
+    }
+}
+
+/* Interview privacy preview */
+
+.st-key-interview_privacy_preview {
+    background: #ffffff;
+    border: 1px solid #e3e9e5;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+.st-key-interview_privacy_preview h4 {
+    color: #192c27;
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.3px;
+}
+
+.st-key-interview_privacy_preview [data-testid="stCaptionContainer"] {
+    color: #73847b;
+    font-size: 13px;
+}
+
+.st-key-interview_privacy_preview [data-testid="stText"] {
+    color: #192c27;
+    font-size: 15px;
+    font-weight: 500;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.st-key-interview_privacy_preview pre {
+    font-family: inherit !important;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.st-key-interview_privacy_preview hr {
+    border-color: #e8ede9;
+    margin: 12px 0;
+}
+
+/* Mobile responsiveness */
+
+@media screen and (max-width: 768px) {
+
+    .st-key-interview_privacy_preview {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .st-key-interview_privacy_preview h4 {
+        font-size: 15px;
+    }
+}

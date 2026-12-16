@@ -1,0 +1,717 @@
+/* Performance theme */
+
+.st-key-interview_performance {
+    --ip-dark: #192c27;
+    --ip-lime: #d8ffab;
+    --ip-green: #477460;
+    --ip-muted: #718079;
+    --ip-border: #e0e7e2;
+    --ip-white: #ffffff;
+
+    font-family: inherit;
+    min-width: 0;
+}
+
+.st-key-interview_performance * {
+    box-sizing: border-box;
+}
+
+
+/* Section heading */
+
+.rc-ip-section-heading {
+    margin-top: 32px;
+    margin-bottom: 12px;
+}
+
+.rc-ip-section-heading h2 {
+    margin: 0;
+    color: var(--ip-dark);
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.rc-ip-section-heading p {
+    color: var(--ip-muted);
+    margin: 8px 0 0;
+    font-size: 14px;
+}
+
+
+/* Performance hero */
+
+.rc-ip-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    background: var(--ip-dark);
+    border-radius: 22px;
+    padding: 34px;
+    color: white;
+    margin-bottom: 18px;
+}
+
+.rc-ip-hero-content {
+    min-width: 0;
+    flex: 1;
+}
+
+.rc-ip-hero-context {
+    font-size: 13px;
+    font-weight: 600;
+    color: #b4c9bc;
+    margin-bottom: 12px;
+}
+
+.rc-ip-hero h2 {
+    color: white;
+    font-size: clamp(23px, 3vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -1px;
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+
+.rc-ip-hero p {
+    font-size: 14px;
+    color: #b4c9bc;
+    margin: 0;
+}
+
+.rc-ip-hero-score {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #253e34;
+    border: 1px solid #3d594b;
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 185px;
+}
+
+.rc-ip-hero-score strong {
+    color: var(--ip-lime);
+    font-size: 44px;
+    font-weight: 750;
+    letter-spacing: -2px;
+    line-height: 1.1;
+}
+
+.rc-ip-hero-score span {
+    color: #bdcdc3;
+    font-size: 11px;
+    margin-top: 9px;
+    text-align: center;
+}
+
+
+/* Performance metric cards */
+
+.rc-ip-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.rc-ip-metric {
+    background: var(--ip-white);
+    border: 1px solid var(--ip-border);
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.rc-ip-metric-label {
+    color: var(--ip-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rc-ip-metric-value {
+    color: var(--ip-dark);
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 750;
+    letter-spacing: -1.5px;
+    margin: 12px 0 6px;
+}
+
+.rc-ip-metric-caption {
+    color: var(--ip-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* Coverage and progress bars */
+
+.rc-ip-coverage {
+    padding: 18px 22px;
+    background: #edf3ed;
+    border: 1px solid var(--ip-border);
+    border-radius: 14px;
+}
+
+.rc-ip-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    color: var(--ip-dark);
+    font-size: 14px;
+}
+
+.rc-ip-row strong {
+    font-weight: 700;
+}
+
+.rc-ip-track {
+    height: 8px;
+    background: #e3ebe5;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rc-ip-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #416e57,
+        #9fcf7b
+    );
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+
+/* General panels */
+
+.rc-ip-panel {
+    background: var(--ip-white);
+    border: 1px solid var(--ip-border);
+    padding: 25px;
+    border-radius: 18px;
+    margin: 8px 0;
+    color: var(--ip-dark);
+}
+
+.rc-ip-panel h3,
+.rc-ip-insight h3,
+.rc-ip-plan-card h3 {
+    color: var(--ip-dark);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin: 0 0 14px;
+}
+
+.rc-ip-muted {
+    color: var(--ip-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0 0 16px;
+}
+
+.rc-ip-dimension {
+    margin: 22px 0;
+}
+
+.rc-ip-dimension:last-child {
+    margin-bottom: 4px;
+}
+
+
+/* Category performance */
+
+.rc-ip-category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.rc-ip-category {
+    background: #f6f9f6;
+    border: 1px solid var(--ip-border);
+    border-radius: 13px;
+    padding: 18px;
+}
+
+.rc-ip-category-caption {
+    font-size: 12px;
+    color: var(--ip-muted);
+    margin-top: 12px;
+}
+
+
+/* Strengths and development */
+
+.rc-ip-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 8px 0;
+}
+
+.rc-ip-insight {
+    border-radius: 18px;
+    padding: 24px;
+}
+
+.rc-ip-strength {
+    background: #eff7eb;
+    border: 1px solid #dcebd7;
+}
+
+.rc-ip-development {
+    background: #faf6eb;
+    border: 1px solid #ece3ce;
+}
+
+.rc-ip-insight-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.rc-ip-strength .rc-ip-insight-icon {
+    background: #d8ebd0;
+    color: #316641;
+}
+
+.rc-ip-development .rc-ip-insight-icon {
+    background: #f1e6cc;
+    color: #96712d;
+}
+
+.rc-ip-insight-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--ip-dark);
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(25, 44, 39, 0.08);
+    font-size: 14px;
+}
+
+.rc-ip-insight-item:last-child {
+    border-bottom: none;
+}
+
+
+/* Learning priority cards */
+
+.rc-ip-priority {
+    border: 1px solid var(--ip-border);
+    border-radius: 12px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.rc-ip-priority summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #f7f9f7;
+    cursor: pointer;
+    padding: 18px;
+    list-style: none;
+}
+
+.rc-ip-priority summary::-webkit-details-marker {
+    display: none;
+}
+
+.rc-ip-priority summary small {
+    display: block;
+    color: var(--ip-muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.rc-ip-priority summary strong {
+    color: var(--ip-dark);
+    font-size: 15px;
+}
+
+.rc-ip-priority-score {
+    color: #96712d;
+    background: #f3ead5;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.rc-ip-priority-body {
+    padding: 20px;
+    border-top: 1px solid var(--ip-border);
+}
+
+.rc-ip-priority-body h4,
+.rc-ip-day-body h4 {
+    color: var(--ip-dark);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.rc-ip-priority-body ul,
+.rc-ip-recommendations,
+.rc-ip-plan-card ul {
+    padding-left: 20px;
+    margin: 10px 0 16px;
+}
+
+.rc-ip-priority-body li,
+.rc-ip-recommendations li,
+.rc-ip-plan-card li {
+    color: #47574e;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+
+/* AI generation panel */
+
+.st-key-interview_improvement_panel {
+    background: #ffffff;
+    border: 1px solid var(--ip-border);
+    border-radius: 18px;
+    padding: 26px;
+    margin-top: 12px;
+}
+
+.rc-ip-generation-heading h2 {
+    color: var(--ip-dark);
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    margin: 0;
+}
+
+.rc-ip-generation-heading p {
+    font-size: 14px;
+    color: var(--ip-muted);
+    margin: 8px 0 14px;
+}
+
+
+/* Readable privacy preview */
+
+.rc-ip-preview {
+    background: #f7f9f7;
+    padding: 18px;
+    border-radius: 12px;
+    border: 1px solid var(--ip-border);
+}
+
+.rc-ip-preview-field {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8e3;
+}
+
+.rc-ip-preview-field:last-child {
+    border-bottom: none;
+}
+
+.rc-ip-preview-label {
+    display: block;
+    color: var(--ip-muted);
+    font-weight: 600;
+    font-size: 12px;
+    margin-bottom: 6px;
+}
+
+.rc-ip-preview-value {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ip-dark);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.rc-ip-preview ul {
+    padding-left: 18px;
+}
+
+.rc-ip-preview li {
+    margin-bottom: 8px;
+}
+
+
+/* Improvement plan heading */
+
+.rc-ip-plan-intro {
+    background: var(--ip-dark);
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.rc-ip-plan-intro h2 {
+    color: white;
+    font-size: 24px;
+    font-weight: 750;
+    margin: 0 0 12px;
+}
+
+.rc-ip-plan-duration {
+    color: var(--ip-lime);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 14px;
+}
+
+.rc-ip-plan-intro p {
+    color: #cfddd4;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* Interactive seven-day roadmap */
+
+.rc-ip-roadmap {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.rc-ip-day {
+    background: white;
+    border: 1px solid var(--ip-border);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.rc-ip-day summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    cursor: pointer;
+    list-style: none;
+}
+
+.rc-ip-day summary::-webkit-details-marker {
+    display: none;
+}
+
+.rc-ip-day summary::after {
+    content: "+";
+    margin-left: auto;
+    color: var(--ip-green);
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.rc-ip-day[open] summary::after {
+    content: "−";
+}
+
+.rc-ip-day-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--ip-dark);
+    color: var(--ip-lime);
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.rc-ip-day-title {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.rc-ip-day-title small {
+    display: block;
+    font-size: 11px;
+    color: var(--ip-muted);
+    margin-bottom: 4px;
+}
+
+.rc-ip-day-title strong {
+    color: var(--ip-dark);
+    font-size: 16px;
+}
+
+.rc-ip-day-body {
+    border-top: 1px solid var(--ip-border);
+    padding: 22px;
+}
+
+.rc-ip-day-body p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #47574e;
+    margin: 0 0 18px;
+    overflow-wrap: anywhere;
+}
+
+.rc-ip-checkpoint {
+    background: #eff6e9;
+    padding: 15px;
+    border-left: 3px solid #79a567;
+    border-radius: 8px;
+}
+
+.rc-ip-checkpoint p {
+    margin: 0;
+}
+
+
+/* Improvement summary cards */
+
+.rc-ip-plan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.rc-ip-plan-card {
+    background: white;
+    border: 1px solid var(--ip-border);
+    padding: 22px;
+    border-radius: 15px;
+}
+
+
+/* Keyboard accessibility */
+
+.rc-ip-priority summary:focus-visible,
+.rc-ip-day summary:focus-visible {
+    outline: 2px solid var(--ip-green);
+    outline-offset: -3px;
+}
+
+
+/* Tablet responsiveness */
+
+@media screen and (max-width: 1100px) {
+
+    .rc-ip-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rc-ip-hero {
+        padding: 26px;
+    }
+}
+
+
+/* Mobile responsiveness */
+
+@media screen and (max-width: 768px) {
+
+    .rc-ip-hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 22px;
+        gap: 20px;
+        border-radius: 16px;
+    }
+
+    .rc-ip-hero-score {
+        min-width: 0;
+        padding: 20px;
+    }
+
+    .rc-ip-hero-score strong {
+        font-size: 36px;
+    }
+
+    .rc-ip-category-grid,
+    .rc-ip-insight-grid,
+    .rc-ip-plan-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rc-ip-panel,
+    .rc-ip-insight,
+    .rc-ip-plan-card,
+    .st-key-interview_improvement_panel {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .rc-ip-metric-grid {
+        gap: 10px;
+    }
+
+    .rc-ip-metric {
+        padding: 14px;
+    }
+
+    .rc-ip-metric-label {
+        font-size: 12px;
+    }
+
+    .rc-ip-section-heading h2 {
+        font-size: 23px;
+    }
+
+    .rc-ip-priority summary,
+    .rc-ip-day summary {
+        padding: 14px;
+    }
+
+    .rc-ip-day-body {
+        padding: 16px;
+    }
+
+    .rc-ip-plan-intro {
+        padding: 22px;
+    }
+}
+
+
+/* Smaller mobile screens */
+
+@media screen and (max-width: 380px) {
+
+    .rc-ip-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rc-ip-preview {
+        padding: 12px;
+    }
+
+    .rc-ip-row {
+        font-size: 12px;
+    }
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rc-ip-fill {
+        transition: none;
+    }
+}

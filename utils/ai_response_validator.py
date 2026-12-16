@@ -617,3 +617,158 @@ def validate_assessment_response(content):
             max_items=8
         )
     }
+    
+    
+# Validate generated interview questions
+def validate_interview_questions_response(
+    content,
+    expected_count,
+    expected_difficulty,
+    allowed_categories
+):
+
+    data = parse_ai_json(content)
+
+    questions = data.get("questions")
+
+    if (
+        not isinstance(questions, list)
+        or len(questions) != expected_count
+    ):
+
+        raise ValueError(
+            "Incorrect interview question count."
+        )
+
+    validated_questions = []
+
+    seen_questions = set()
+
+    for index, item in enumerate(
+        questions,
+        start=1
+    ):
+
+        if not isinstance(item, dict):
+
+            raise ValueError(
+                "Invalid interview question."
+            )
+
+        number = item.get("question_number")
+
+        if (
+            type(number) is not int
+            or number != index
+        ):
+
+            raise ValueError(
+                "Invalid question numbering."
+            )
+
+        category = item.get("category")
+
+        if category not in allowed_categories:
+
+            raise ValueError(
+                "Invalid interview question category."
+            )
+
+        difficulty = item.get("difficulty")
+
+        if difficulty != expected_difficulty:
+
+            raise ValueError(
+                "Incorrect interview question difficulty."
+            )
+
+        question = validate_text(
+            item.get("question"),
+            "question",
+            1500
+        )
+
+        normalized = " ".join(
+            question.casefold().split()
+        )
+
+        if normalized in seen_questions:
+
+            raise ValueError(
+                "Duplicate interview question."
+            )
+
+        seen_questions.add(normalized)
+
+        expected_topics = validate_text_list(
+            item.get("expected_topics"),
+            "expected_topics",
+            max_items=8,
+            max_length=250
+        )
+
+        if not expected_topics:
+
+            raise ValueError(
+                "Evaluation topics are required."
+            )
+
+        validated_questions.append({
+
+            "question_number": number,
+
+            "category": category,
+
+            "difficulty": difficulty,
+
+            "question": question,
+
+            "focus_area": validate_text(
+                item.get("focus_area"),
+                "focus_area",
+                200
+            ),
+
+            "expected_topics": expected_topics,
+
+            "evaluation_guidance": validate_text(
+                item.get("evaluation_guidance"),
+                "evaluation_guidance",
+                1000
+            )
+        })
+
+    if (
+        len(allowed_categories) > 1
+        and expected_count >= len(allowed_categories)
+    ):
+
+        generated_categories = {
+            item["category"]
+            for item in validated_questions
+        }
+
+        if not set(allowed_categories).issubset(
+            generated_categories
+        ):
+
+            raise ValueError(
+                "Mixed interview categories are incomplete."
+            )
+
+    return {
+
+        "interview_overview": validate_text(
+            data.get("interview_overview"),
+            "interview_overview",
+            2000
+        ),
+
+        "questions": validated_questions,
+
+        "preparation_notes": validate_text_list(
+            data.get("preparation_notes"),
+            "preparation_notes",
+            max_items=5
+        )
+    }

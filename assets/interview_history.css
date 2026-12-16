@@ -1,0 +1,385 @@
+/* Interview history theme */
+
+.st-key-interview_history {
+    --ih-dark: #192c27;
+    --ih-lime: #d8ffab;
+    --ih-muted: #718079;
+    --ih-border: #e0e7e2;
+    min-width: 0;
+}
+
+
+/* History header */
+
+.rc-ih-hero {
+    background: #192c27;
+    color: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 18px;
+}
+
+.rc-ih-hero h2 {
+    color: white;
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin: 0 0 10px;
+}
+
+.rc-ih-hero p {
+    color: #bbd0c1;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* History metrics */
+
+.rc-ih-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 12px 0 20px;
+}
+
+.rc-ih-metric {
+    background: white;
+    border: 1px solid #e0e7e2;
+    border-radius: 16px;
+    padding: 20px;
+    min-width: 0;
+}
+
+.rc-ih-metric span {
+    display: block;
+    color: #718079;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.rc-ih-metric strong {
+    display: block;
+    color: #192c27;
+    font-size: clamp(23px, 3vw, 32px);
+    font-weight: 750;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+
+/* Section heading */
+
+.rc-ih-section-heading {
+    margin: 20px 0 6px;
+}
+
+.rc-ih-section-heading h3 {
+    color: #192c27;
+    font-size: 21px;
+    font-weight: 750;
+    margin: 0 0 8px;
+}
+
+.rc-ih-section-heading p {
+    color: #718079;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* Progress chart */
+
+.rc-ih-chart-panel {
+    background: white;
+    padding: 24px;
+    border: 1px solid #e0e7e2;
+    border-radius: 18px;
+    margin-bottom: 10px;
+}
+
+.rc-ih-chart-panel h3 {
+    color: #192c27;
+    font-size: 18px;
+    margin: 0 0 22px;
+}
+
+.rc-ih-chart-row {
+    display: grid;
+    grid-template-columns: minmax(110px, 160px) 1fr 65px;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.rc-ih-chart-row:last-child {
+    margin-bottom: 0;
+}
+
+.rc-ih-chart-label strong {
+    color: #192c27;
+    display: block;
+    font-size: 13px;
+}
+
+.rc-ih-chart-label small {
+    display: block;
+    color: #718079;
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.rc-ih-chart-track {
+    height: 14px;
+    background: #ebf0eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.rc-ih-chart-fill {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #416e57,
+        #a6d286
+    );
+    border-radius: 20px;
+}
+
+.rc-ih-chart-score {
+    color: #192c27;
+    text-align: right;
+    font-size: 14px;
+}
+
+
+/* Saved interview cards */
+
+[class*="st-key-interview_history_card_"] {
+    background: white;
+    border: 1px solid #e0e7e2;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 10px;
+}
+
+.rc-ih-history-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 8px 0;
+}
+
+.rc-ih-history-main {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+    min-width: 0;
+}
+
+.rc-ih-history-main > div:last-child {
+    min-width: 0;
+}
+
+.rc-ih-history-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7f3df;
+    color: #315744;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 23px;
+    flex-shrink: 0;
+}
+
+.rc-ih-history-main h3 {
+    color: #192c27;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.rc-ih-history-main p {
+    color: #52685b;
+    font-size: 13px;
+    margin: 0 0 7px;
+}
+
+.rc-ih-history-main small {
+    font-size: 11px;
+    color: #718079;
+}
+
+.rc-ih-history-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    color: #52685b;
+}
+
+.rc-ih-history-score {
+    min-width: 90px;
+    text-align: right;
+}
+
+.rc-ih-history-score strong {
+    display: block;
+    font-size: 29px;
+    color: #315744;
+    font-weight: 750;
+    letter-spacing: -1px;
+}
+
+.rc-ih-history-score small {
+    font-size: 11px;
+    color: #718079;
+}
+
+
+/* Save interview panel */
+
+.st-key-interview_save_panel {
+    background: white;
+    border: 1px solid #e0e7e2;
+    border-radius: 18px;
+    padding: 24px;
+    margin: 18px 0;
+}
+
+.rc-ih-save-heading h3 {
+    color: #192c27;
+    font-size: 21px;
+    font-weight: 750;
+    margin: 0 0 8px;
+}
+
+.rc-ih-save-heading p {
+    color: #718079;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 12px;
+}
+
+
+/* Empty history state */
+
+.rc-ih-empty {
+    border: 1px dashed #ccd9cf;
+    background: #f8faf7;
+    border-radius: 18px;
+    text-align: center;
+    padding: 44px 24px;
+}
+
+.rc-ih-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #e7f3df;
+    color: #315744;
+    border-radius: 14px;
+    width: 60px;
+    height: 60px;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.rc-ih-empty h3 {
+    color: #192c27;
+    font-size: 21px;
+    margin: 8px 0;
+}
+
+.rc-ih-empty p {
+    color: #718079;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 400px;
+    margin: 12px auto 0;
+}
+
+
+/* Tablet responsiveness */
+
+@media screen and (max-width: 1100px) {
+
+    .rc-ih-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile responsiveness */
+
+@media screen and (max-width: 768px) {
+
+    .rc-ih-hero {
+        padding: 22px;
+        border-radius: 15px;
+    }
+
+    .rc-ih-hero h2 {
+        font-size: 24px;
+    }
+
+    .rc-ih-metric-grid {
+        gap: 10px;
+    }
+
+    .rc-ih-metric {
+        padding: 15px;
+    }
+
+    .rc-ih-chart-panel {
+        padding: 18px;
+    }
+
+    .rc-ih-chart-row {
+        grid-template-columns: 1fr 52px;
+        gap: 10px;
+    }
+
+    .rc-ih-chart-label {
+        grid-column: 1 / -1;
+    }
+
+    .rc-ih-history-main {
+        flex-basis: 100%;
+    }
+
+    .rc-ih-history-score {
+        margin-left: auto;
+    }
+
+    [class*="st-key-interview_history_card_"],
+    .st-key-interview_save_panel {
+        padding: 16px;
+        border-radius: 14px;
+    }
+
+    .rc-ih-history-main h3 {
+        font-size: 16px;
+    }
+
+}
+
+
+/* Small mobile screens */
+
+@media screen and (max-width: 380px) {
+
+    .rc-ih-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+}

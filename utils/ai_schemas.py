@@ -192,6 +192,120 @@ ASSESSMENT_SCHEMA = object_schema({
     "review_notes": text_list_schema()
 })
 
+# Interview question generation schema
+INTERVIEW_QUESTION_SCHEMA = object_schema({
+
+    "interview_overview": string_schema(),
+
+    "questions": {
+        "type": "array",
+
+        "items": object_schema({
+
+            "question_number": {
+                "type": "integer"
+            },
+
+            "category": {
+                "type": "string",
+                "enum": [
+                    "technical",
+                    "hr",
+                    "behavioral",
+                    "project"
+                ]
+            },
+
+            "difficulty": {
+                "type": "string",
+                "enum": [
+                    "Beginner",
+                    "Intermediate",
+                    "Advanced"
+                ]
+            },
+
+            "question": string_schema(),
+
+            "focus_area": string_schema(),
+
+            "expected_topics": text_list_schema(),
+
+            "evaluation_guidance": string_schema()
+        })
+    },
+
+    "preparation_notes": text_list_schema()
+})
+
+# Interview answer evaluation schema
+INTERVIEW_EVALUATION_SCHEMA = object_schema({
+
+    "assessment": string_schema(),
+
+    "scores": object_schema({
+
+        "relevance": {
+            "type": "integer"
+        },
+
+        "accuracy": {
+            "type": "integer"
+        },
+
+        "completeness": {
+            "type": "integer"
+        },
+
+        "clarity": {
+            "type": "integer"
+        }
+    }),
+
+    "strengths": text_list_schema(),
+
+    "improvements": text_list_schema(),
+
+    "missing_topics": text_list_schema(),
+
+    "improved_answer": string_schema(),
+
+    "learning_recommendations": text_list_schema()
+})
+
+# Personalized interview improvement schema
+INTERVIEW_IMPROVEMENT_SCHEMA = object_schema({
+
+    "overview": string_schema(),
+
+    "learning_priorities": text_list_schema(),
+
+    "daily_plan": {
+
+        "type": "array",
+
+        "items": object_schema({
+
+            "day": {
+                "type": "integer"
+            },
+
+            "focus": string_schema(),
+
+            "study_task": string_schema(),
+
+            "practice_question": string_schema(),
+
+            "checkpoint": string_schema()
+        })
+    },
+
+    "answering_strategies": text_list_schema(),
+
+    "success_indicators": text_list_schema(),
+
+    "review_notes": text_list_schema()
+})
 
 # Map AI tasks to response schemas
 AI_SCHEMAS = {
@@ -210,7 +324,13 @@ AI_SCHEMAS = {
 
     "reality_check": ASSESSMENT_SCHEMA,
 
-    "job_readiness": ASSESSMENT_SCHEMA
+    "job_readiness": ASSESSMENT_SCHEMA,
+    
+    "interview_questions": INTERVIEW_QUESTION_SCHEMA,
+    
+    "interview_evaluation": INTERVIEW_EVALUATION_SCHEMA,
+    
+    "interview_improvement": INTERVIEW_IMPROVEMENT_SCHEMA,
 }
 
 

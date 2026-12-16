@@ -16,6 +16,11 @@ from components.career_history_ui import (
     render_career_history
 )
 
+from components.interview_history_ui import (
+    render_interview_history
+)
+
+
 # Module configuration
 MODULES = {
     "resume_analyzer": {
@@ -246,6 +251,7 @@ def render_profile():
             "Job match history",
             "AI history",
             "Career history",
+            "Interview history",
             "Account information"
         ],
         horizontal=True,
@@ -267,6 +273,10 @@ def render_profile():
     elif section == "Career history":
 
         render_career_history()
+        
+    elif section == "Interview history":
+
+        render_interview_history()
 
     else:
 

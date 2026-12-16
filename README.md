@@ -654,3 +654,66 @@ or hiring probabilities.
 
 Historical assessment comparisons require comparable
 target requirements and evaluation conditions.
+
+## AI Mock Interview Intelligence
+
+ResuCore provides personalized interview preparation
+using structured question generation.
+
+### Interview Types
+
+- Technical interviews
+- HR interviews
+- Behavioral interviews
+- Project-based interviews
+- Mixed interviews
+
+### Configuration
+
+- Personalized target roles
+- Beginner, intermediate and advanced difficulty
+- Configurable question counts
+- Manual professional context
+- Saved resume-based interviews
+- Saved job-specific interviews
+
+### AI Integration
+
+Interview question generation uses the centralized
+Gemini service with structured response schemas,
+user consent, response validation, daily request
+limits and token tracking.
+
+### Question Validation
+
+- Exact question count
+- Sequential question numbering
+- Interview category validation
+- Difficulty validation
+- Duplicate question detection
+- Structured evaluation topics
+
+### Limitations
+
+Generated interview questions are practice materials
+and do not represent confirmed employer questions.
+
+Interactive interview sessions, answer evaluation
+and persistent interview history are introduced
+in subsequent development milestones.
+
+### Phase 6 — AI Mock Interview and Interview Intelligence
+
+- Gemini-powered personalized interview question generation.
+- Technical, HR, behavioral, project-based and mixed interviews.
+- Configurable interview difficulty and question count.
+- Interactive sequential interview sessions.
+- Structured AI answer evaluation.
+- Weighted scoring and performance analytics.
+- Category-wise and dimension-wise performance analysis.
+- Personalized seven-day improvement plans.
+- Consent-based AI integration and managed usage limits.
+- Persistent MySQL interview history.
+- User-specific interview data access.
+- Interview performance progress tracking.
+- Responsive performance and interview history dashboards.

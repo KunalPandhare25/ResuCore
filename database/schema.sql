@@ -42,7 +42,57 @@ CREATE TABLE IF NOT EXISTS job_descriptions (
         ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
+-- Saved resume analyses
+CREATE TABLE IF NOT EXISTS resume_analyses (
 
+    analysis_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+
+    file_name VARCHAR(255) NOT NULL,
+
+    file_type VARCHAR(10) NOT NULL,
+
+    file_hash CHAR(64) NOT NULL,
+
+    file_size BIGINT NOT NULL,
+
+    word_count INT DEFAULT 0,
+
+    total_skills INT DEFAULT 0,
+
+    profile_coverage DECIMAL(5,2) DEFAULT 0.00,
+
+    extracted_text LONGTEXT NOT NULL,
+
+    analysis_json JSON NOT NULL,
+
+    created_at TIMESTAMP NULL
+        DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP NULL
+        DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    UNIQUE KEY uq_user_resume_hash (
+        user_id,
+        file_hash
+    ),
+
+    INDEX idx_user_updated (
+        user_id,
+        updated_at
+    ),
+
+    CONSTRAINT fk_resume_analysis_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4
+  COLLATE=utf8mb4_0900_ai_ci;
+  
 
 CREATE TABLE IF NOT EXISTS job_matches (
 
@@ -311,3 +361,62 @@ CREATE TABLE IF NOT EXISTS career_roadmap_progress (
 
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4;
+
+
+-- Saved interview sessions
+CREATE TABLE IF NOT EXISTS interview_sessions (
+
+    history_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+
+    session_id CHAR(32) NOT NULL,
+
+    target_role VARCHAR(150) NOT NULL,
+
+    interview_type VARCHAR(50) NOT NULL,
+
+    difficulty VARCHAR(30) NOT NULL,
+
+    status VARCHAR(20) NOT NULL,
+
+    question_count INT NOT NULL DEFAULT 0,
+
+    answered_count INT NOT NULL DEFAULT 0,
+
+    skipped_count INT NOT NULL DEFAULT 0,
+
+    evaluated_count INT NOT NULL DEFAULT 0,
+
+    average_score DECIMAL(5,2) DEFAULT NULL,
+
+    evaluation_coverage DECIMAL(5,2) NOT NULL DEFAULT 0,
+
+    duration_seconds INT NOT NULL DEFAULT 0,
+
+    snapshot_json JSON NOT NULL,
+
+    completed_at DATETIME NOT NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    UNIQUE KEY uq_user_interview_session (
+        user_id,
+        session_id
+    ),
+
+    INDEX idx_interview_history (
+        user_id,
+        completed_at
+    ),
+
+    CONSTRAINT fk_interview_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE
+
+) ENGINE=InnoDB
+  DEFAULT CHARSET=utf8mb4;  

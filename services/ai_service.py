@@ -21,14 +21,23 @@ LOGGER = logging.getLogger(__name__)
 AI_SERVICE_VERSION = "1.0"
 
 
-# Create Gemini client
+# Create Gemini client with automatic retry
 @contextmanager
 def create_ai_client():
 
     client = genai.Client(
         api_key=AIConfig.API_KEY,
         http_options=types.HttpOptions(
-            timeout=AIConfig.TIMEOUT_MS
+            timeout=AIConfig.TIMEOUT_MS,
+            retry_options=types.HttpRetryOptions(
+                attempts=AIConfig.MAX_RETRY_ATTEMPTS,
+                initial_delay=AIConfig.RETRY_INITIAL_DELAY,
+                exp_base=AIConfig.RETRY_BACKOFF_FACTOR,
+                max_delay=30.0,
+                http_status_codes=sorted(
+                    AIConfig.RETRYABLE_STATUS_CODES
+                )
+            )
         )
     )
 
@@ -141,7 +150,9 @@ def handle_api_error(error):
     if isinstance(code, int) and code >= 500:
 
         return create_ai_error(
-            "Gemini is temporarily unavailable.",
+            "Gemini is temporarily unavailable. "
+            "Automatic retry attempts were unsuccessful. "
+            "Please try again shortly.",
             "provider_error"
         )
 
@@ -180,7 +191,10 @@ def generate_ai_content(
     generation_config = {
         "system_instruction": SYSTEM_INSTRUCTION,
         "temperature": AIConfig.TEMPERATURE,
-        "max_output_tokens": AIConfig.MAX_OUTPUT_TOKENS
+        "max_output_tokens": AIConfig.TASK_OUTPUT_TOKENS.get(
+            task,
+            AIConfig.MAX_OUTPUT_TOKENS
+        )
     }
 
     # Enable structured JSON output

@@ -47,14 +47,14 @@ class AIConfig:
 
     TIMEOUT_MS = 120000
     
-    DAILY_REQUEST_LIMIT = 40
+    DAILY_REQUEST_LIMIT = 100
 
-    REQUEST_COOLDOWN = 10
+    REQUEST_COOLDOWN = 3
 
     # AI retry configuration
     MAX_RETRY_ATTEMPTS = 3
 
-    RETRY_INITIAL_DELAY = 2
+    RETRY_INITIAL_DELAY = 5
 
     RETRY_BACKOFF_FACTOR = 2
 
@@ -72,7 +72,12 @@ class AIConfig:
         "smart_rewrite": 4096,
         "job_tailoring": 4096,
         "learning_roadmap": 8192,
-        "career_recommendations": 4096
+        "career_recommendations": 4096,
+        "reality_check": 4096,
+        "job_readiness": 4096,
+        "interview_questions": 8192,
+        "interview_evaluation": 4096,
+        "interview_improvement": 4096
     }
 
 

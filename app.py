@@ -110,6 +110,9 @@ def main():
         load_css("career_paths.css")
         load_css("career_assessment.css")
         load_css("career_history.css")
+        load_css("interview.css")
+        load_css("interview_performance.css")
+        load_css("interview_history.css")
 
         render_dashboard()
 

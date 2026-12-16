@@ -45,6 +45,9 @@ from modules.job_readiness import (
     render_job_readiness
 )
 
+from modules.mock_interview import (
+    render_mock_interview
+)
 
 # Dashboard header
 def render_dashboard_header(user):
@@ -635,6 +638,10 @@ def render_dashboard():
         elif current_page == "job_readiness":
 
             render_job_readiness()
+            
+        elif current_page == "mock_interview":
+            
+            render_mock_interview()
         
         else:
 
