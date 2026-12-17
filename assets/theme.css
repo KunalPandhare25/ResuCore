@@ -1,0 +1,427 @@
+/* Global theme integration.
+   Module colors are defined in their own stylesheets.
+   utils/theme_manager.py supplies the active palette after this file loads. */
+
+/* Application background */
+.stApp:has(.st-key-dashboard_workspace),
+.stApp:has(.st-key-dashboard_workspace) [data-testid="stAppViewContainer"] {
+    background: var(--rc-background) !important;
+    color: var(--rc-text);
+}
+
+/* Semantic color defaults.
+   The active palette should override these in both modes. */
+:root {
+    --rc-warning: #825719;
+    --rc-error: #b42318;
+}
+
+/* Native workspace text */
+.st-key-dashboard_workspace [data-testid="stHeading"] :is(h1, h2, h3, h4),
+.st-key-dashboard_workspace [data-testid="stMarkdownContainer"] {
+    color: var(--rc-text);
+}
+
+.st-key-dashboard_workspace [data-testid="stCaptionContainer"],
+.st-key-dashboard_workspace [data-testid="stMetricLabel"] {
+    color: var(--rc-muted);
+}
+
+.st-key-dashboard_workspace [data-testid="stMarkdownContainer"] a {
+    color: var(--rc-green);
+}
+
+.st-key-dashboard_workspace .stMarkdown p {
+    overflow-wrap: anywhere;
+}
+
+/* Inherit the button's semantic text color, including branded actions. */
+.st-key-dashboard_workspace :is(.stButton, .stFormSubmitButton, .stDownloadButton) button
+[data-testid="stMarkdownContainer"] {
+    color: inherit;
+}
+
+/* Native tabs and expanders */
+.st-key-dashboard_workspace [data-baseweb="tab-list"] {
+    border-color: var(--rc-border);
+}
+
+.st-key-dashboard_workspace [data-baseweb="tab"] {
+    color: var(--rc-muted);
+}
+
+.st-key-dashboard_workspace [data-baseweb="tab"][aria-selected="true"] {
+    color: var(--rc-green);
+}
+
+.st-key-dashboard_workspace [data-testid="stExpander"] details {
+    background: var(--rc-surface);
+    border-color: var(--rc-border);
+}
+
+.st-key-dashboard_workspace [data-testid="stExpander"] summary {
+    background: var(--rc-surface-soft);
+    color: var(--rc-text);
+}
+
+/* Native text inputs, including disabled account information fields. */
+.st-key-dashboard_workspace :is(input, textarea) {
+    background-color: var(--rc-surface);
+    color: var(--rc-text);
+    caret-color: var(--rc-text);
+}
+
+.st-key-dashboard_workspace :is(input, textarea):disabled {
+    opacity: 1;
+    background-color: var(--rc-surface-soft);
+    color: var(--rc-muted);
+    -webkit-text-fill-color: var(--rc-muted);
+}
+
+.st-key-dashboard_workspace [data-testid="stFileUploaderDropzone"] {
+    background: var(--rc-surface-soft);
+    border-color: var(--rc-border);
+}
+
+.st-key-dashboard_workspace [data-testid="stFileUploaderDropzone"] small {
+    color: var(--rc-muted);
+}
+
+/* Dialogs rendered outside the main workspace. */
+body:has(.st-key-dashboard_workspace) [data-testid="stDialog"] [role="dialog"] {
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border-color: var(--rc-border);
+}
+
+body:has(.st-key-dashboard_workspace) [data-testid="stDialog"]
+[role="dialog"] :is(h1, h2, h3, h4) {
+    color: var(--rc-text);
+}
+
+body:has(.st-key-dashboard_workspace) [data-testid="stDialog"] button p {
+    color: inherit;
+}
+
+/* Keep the header available without the deployment control. */
+.stApp:has(.st-key-dashboard_workspace) [data-testid="stHeader"] {
+    background: transparent !important;
+    color: var(--rc-text);
+}
+
+.stApp:has(.st-key-dashboard_workspace) [data-testid="stHeader"] button {
+    color: var(--rc-text);
+}
+
+[data-testid="stAppDeployButton"] {
+    display: none !important;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .stApp:has(.st-key-dashboard_workspace) *,
+    .stApp:has(.st-key-dashboard_workspace) *::before,
+    .stApp:has(.st-key-dashboard_workspace) *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+/* Theme-aware Streamlit alerts */
+
+.st-key-dashboard_workspace [data-testid="stAlert"],
+.st-key-dashboard_workspace [data-testid="stAlertContainer"],
+.st-key-dashboard_workspace [data-baseweb="notification"] {
+    background: var(--rc-surface-soft) !important;
+    color: var(--rc-text) !important;
+    border-radius: 10px;
+}
+
+.st-key-dashboard_workspace [data-testid="stAlert"]
+:is(p, span, strong, div, svg) {
+    color: var(--rc-text) !important;
+}
+
+/* Success messages */
+
+.st-key-dashboard_workspace
+[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"])
+[data-baseweb="notification"] {
+    background: var(--rc-success-surface) !important;
+}
+
+/* Warning messages */
+
+.st-key-dashboard_workspace
+[data-testid="stAlert"]:has([data-testid="stAlertContentWarning"])
+[data-baseweb="notification"] {
+    background: var(--rc-warning-surface) !important;
+}
+
+/* Error messages */
+
+.st-key-dashboard_workspace
+[data-testid="stAlert"]:has([data-testid="stAlertContentError"])
+[data-baseweb="notification"] {
+    background: var(--rc-error-surface) !important;
+}
+
+/* Readable workspace captions */
+
+.st-key-dashboard_workspace
+[data-testid="stCaptionContainer"],
+.st-key-dashboard_workspace
+[data-testid="stCaptionContainer"] p {
+    color: var(--rc-muted) !important;
+    opacity: 1 !important;
+}
+
+/* Uploaded file appearance */
+
+.st-key-dashboard_workspace
+[data-testid="stFileUploaderFile"] {
+    background: var(--rc-surface) !important;
+    color: var(--rc-text) !important;
+    border: 1px solid var(--rc-border);
+    border-radius: 10px;
+}
+
+.st-key-dashboard_workspace
+[data-testid="stFileUploaderFileName"] {
+    color: var(--rc-text) !important;
+}
+
+.st-key-dashboard_workspace
+[data-testid="stFileUploaderFileData"] {
+    color: var(--rc-text) !important;
+}
+
+.st-key-dashboard_workspace
+[data-testid="stFileUploaderFile"] small {
+    color: var(--rc-muted) !important;
+}
+
+.st-key-dashboard_workspace
+[data-testid="stFileUploaderDeleteBtn"] {
+    color: var(--rc-text) !important;
+}
+
+/* AI privacy preview text visibility */
+
+[class*="st-key-ai_preview_"]
+[data-testid="stText"] {
+    background: var(--rc-surface-soft) !important;
+    color: var(--rc-text) !important;
+    border-color: var(--rc-border) !important;
+}
+
+[class*="st-key-ai_preview_"]
+[data-testid="stText"] * {
+    color: var(--rc-text) !important;
+    opacity: 1 !important;
+}
+
+/* Native Streamlit text blocks */
+
+.st-key-dashboard_workspace
+[data-testid="stText"] :is(pre, code, span) {
+    color: var(--rc-text) !important;
+}
+
+/* Theme-aware selectbox and multiselect */
+
+.st-key-dashboard_workspace
+:is([data-testid="stSelectbox"], [data-testid="stMultiSelect"])
+[data-baseweb="select"] > div {
+    background: var(--rc-surface) !important;
+    border: 1px solid var(--rc-border) !important;
+    color: var(--rc-text) !important;
+    border-radius: 10px;
+}
+
+.st-key-dashboard_workspace
+[data-baseweb="select"] > div > div {
+    background: transparent !important;
+    color: var(--rc-text) !important;
+}
+
+.st-key-dashboard_workspace
+[data-baseweb="select"] input {
+    background: transparent !important;
+    color: var(--rc-text) !important;
+}
+
+.st-key-dashboard_workspace
+[data-baseweb="select"] input::placeholder {
+    color: var(--rc-muted) !important;
+}
+
+.st-key-dashboard_workspace
+[data-baseweb="select"] svg {
+    color: var(--rc-muted) !important;
+}
+
+
+/* Number input container */
+
+.st-key-dashboard_workspace
+[data-testid="stNumberInput"]
+[data-baseweb="input"] {
+    background: var(--rc-surface) !important;
+    border-color: var(--rc-border) !important;
+    border-radius: 10px;
+}
+
+.st-key-dashboard_workspace
+[data-testid="stNumberInput"] input {
+    background: var(--rc-surface) !important;
+    color: var(--rc-text) !important;
+}
+
+
+/* Number input increment and decrement buttons */
+
+.st-key-dashboard_workspace
+[data-testid="stNumberInput"] button {
+    background: var(--rc-surface-soft) !important;
+    color: var(--rc-text) !important;
+    border-color: var(--rc-border) !important;
+}
+
+.st-key-dashboard_workspace
+[data-testid="stNumberInput"] button:hover:not(:disabled) {
+    background: var(--rc-success-surface) !important;
+    color: var(--rc-green) !important;
+}
+
+.st-key-dashboard_workspace
+[data-testid="stNumberInput"] button svg {
+    color: inherit !important;
+}
+
+
+/* Selected multiselect badges */
+
+.st-key-dashboard_workspace
+[data-baseweb="tag"] {
+    background: var(--rc-success-surface) !important;
+    color: var(--rc-green) !important;
+    border: 1px solid var(--rc-border);
+}
+
+.st-key-dashboard_workspace
+[data-baseweb="tag"] :is(span, svg) {
+    color: var(--rc-green) !important;
+}
+
+
+/* Accessible input focus */
+
+.st-key-dashboard_workspace
+[data-baseweb="select"] > div:focus-within,
+.st-key-dashboard_workspace
+[data-baseweb="input"]:focus-within {
+    border-color: var(--rc-green) !important;
+    box-shadow: 0 0 0 1px var(--rc-green);
+}
+
+/* React Aria select and multiselect controls */
+
+.st-key-dashboard_workspace
+:is([data-testid="stMultiSelect"], [data-testid="stSelectbox"])
+[role="group"] {
+    background: var(--rc-surface) !important;
+    color: var(--rc-text) !important;
+    border: 1px solid var(--rc-border) !important;
+    border-radius: 10px;
+    box-shadow: none !important;
+}
+
+
+/* Multiselect input container */
+
+.st-key-dashboard_workspace
+[data-testid="stMultiSelectTagsContainer"] {
+    background: transparent !important;
+    color: var(--rc-text) !important;
+}
+
+
+/* Combobox input */
+
+.st-key-dashboard_workspace
+.react-aria-ComboBox input {
+    background: transparent !important;
+    color: var(--rc-text) !important;
+}
+
+.st-key-dashboard_workspace
+.react-aria-ComboBox input::placeholder {
+    color: var(--rc-muted) !important;
+    opacity: 1 !important;
+}
+
+
+/* Dropdown trigger and arrow */
+
+.st-key-dashboard_workspace
+button[aria-haspopup="listbox"] {
+    background: var(--rc-surface) !important;
+    color: var(--rc-text) !important;
+    border-color: var(--rc-border) !important;
+    box-shadow: none !important;
+}
+
+.st-key-dashboard_workspace
+button[aria-haspopup="listbox"] svg {
+    color: var(--rc-muted) !important;
+}
+
+
+/* Dropdown menu rendered outside the workspace */
+
+body:has(.st-key-dashboard_workspace)
+:is(
+    [role="listbox"],
+    .react-aria-ListBox,
+    .react-aria-Popover:has([role="listbox"])
+) {
+    background: var(--rc-surface) !important;
+    color: var(--rc-text) !important;
+    border-color: var(--rc-border) !important;
+    border-radius: 10px;
+}
+
+
+/* Dropdown options */
+
+body:has(.st-key-dashboard_workspace)
+[role="listbox"] [role="option"] {
+    background: var(--rc-surface) !important;
+    color: var(--rc-text) !important;
+}
+
+body:has(.st-key-dashboard_workspace)
+[role="listbox"] [role="option"]:hover,
+
+body:has(.st-key-dashboard_workspace)
+[role="listbox"] [role="option"][data-focused="true"],
+
+body:has(.st-key-dashboard_workspace)
+[role="listbox"] [role="option"][aria-selected="true"] {
+    background: var(--rc-surface-soft) !important;
+    color: var(--rc-text) !important;
+}
+
+
+/* Keyboard focus */
+
+.st-key-dashboard_workspace
+.react-aria-ComboBox [role="group"]:focus-within {
+    border-color: var(--rc-green) !important;
+    box-shadow: 0 0 0 1px var(--rc-green) !important;
+}

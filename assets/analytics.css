@@ -1,0 +1,479 @@
+/* Analytics theme */
+
+.st-key-unified_analytics {
+    min-width: 0;
+}
+
+.st-key-unified_analytics * {
+    box-sizing: border-box;
+}
+
+
+/* Dashboard heading */
+
+.rc-ua-overview-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 20px 0 16px;
+}
+
+.rc-ua-overview-heading h2 {
+    color: var(--rc-text);
+    font-size: 25px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+    margin: 0;
+}
+
+.rc-ua-overview-heading span {
+    color: var(--rc-muted);
+    font-size: 13px;
+}
+
+
+/* Activity metrics */
+
+.rc-ua-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.rc-ua-metric {
+    position: relative;
+    overflow: hidden;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: 17px;
+    min-width: 0;
+    padding: 22px;
+    animation: ua-fade-up 0.45s ease both;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.rc-ua-metric::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(
+        90deg,
+        var(--rc-green),
+        var(--rc-accent, #d8ffab)
+    );
+}
+
+.rc-ua-metric:hover {
+    transform: translateY(-3px);
+    border-color: var(--rc-green);
+    box-shadow: 0 10px 28px var(--rc-shadow);
+}
+
+.rc-ua-metric-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rc-muted);
+}
+
+.rc-ua-metric-value {
+    color: var(--rc-text);
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 750;
+    letter-spacing: -1.8px;
+    line-height: 1.25;
+    margin: 14px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.rc-ua-metric-caption {
+    font-size: 11px;
+    color: var(--rc-muted);
+    line-height: 1.6;
+}
+
+
+/* Staggered entrance animation */
+
+.rc-ua-metric:nth-child(2) {
+    animation-delay: 50ms;
+}
+
+.rc-ua-metric:nth-child(3) {
+    animation-delay: 100ms;
+}
+
+.rc-ua-metric:nth-child(4) {
+    animation-delay: 150ms;
+}
+
+.rc-ua-metric:nth-child(5) {
+    animation-delay: 200ms;
+}
+
+
+/* Dashboard insight grid */
+
+.rc-ua-insight-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 8px 0 18px;
+}
+
+.rc-ua-panel {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 0;
+    animation: ua-fade-up 0.5s ease both;
+}
+
+.rc-ua-panel h3 {
+    color: var(--rc-text);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin: 0 0 22px;
+}
+
+
+/* Resume information */
+
+.rc-ua-file {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--rc-surface-soft);
+    border: 1px solid var(--rc-border);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+
+.rc-ua-file-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.rc-ua-file > div:last-child {
+    min-width: 0;
+}
+
+.rc-ua-file strong {
+    display: block;
+    color: var(--rc-text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.rc-ua-file small {
+    display: block;
+    color: var(--rc-muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+
+/* Statistic rows */
+
+.rc-ua-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--rc-border);
+}
+
+.rc-ua-stat-row span {
+    color: var(--rc-muted);
+    font-size: 13px;
+}
+
+.rc-ua-stat-row strong {
+    color: var(--rc-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+/* Animated progress bars */
+
+.rc-ua-track {
+    height: 9px;
+    background: var(--rc-track);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 17px;
+}
+
+.rc-ua-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(
+        90deg,
+        var(--rc-green),
+        #a7d783
+    );
+    transform-origin: left;
+    animation: ua-progress-in 0.8s ease both;
+}
+
+.rc-ua-note {
+    color: var(--rc-muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 12px 0 0;
+}
+
+
+/* Recommended action */
+
+.st-key-analytics_next_action {
+    background: var(--rc-brand, #192c27);
+    border: 1px solid #30483b;
+    border-radius: 20px;
+    padding: 28px;
+    margin: 8px 0 24px;
+    animation: ua-fade-up 0.5s ease both;
+}
+
+.rc-ua-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.rc-ua-action-content {
+    min-width: 0;
+}
+
+.rc-ua-action-label {
+    color: var(--rc-accent, #d8ffab);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.rc-ua-action h3 {
+    color: white;
+    font-size: 24px;
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -0.6px;
+    margin: 0 0 10px;
+}
+
+.rc-ua-action p {
+    max-width: 560px;
+    color: #bcd0c2;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 16px;
+}
+
+.rc-ua-action-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: #2d4538;
+    border: 1px solid #40594a;
+    color: var(--rc-accent, #d8ffab);
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+
+/* Action button */
+
+.st-key-analytics_next_action button {
+    background: var(--rc-accent, #d8ffab) !important;
+    color: var(--rc-brand, #192c27) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 650 !important;
+    padding: 12px 20px !important;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.st-key-analytics_next_action button:hover {
+    background: #c6ef98 !important;
+    transform: translateY(-2px);
+}
+
+.st-key-analytics_next_action button p {
+    color: var(--rc-brand, #192c27) !important;
+}
+
+
+/* Empty data state */
+
+.rc-ua-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 130px;
+    padding: 18px;
+    background: var(--rc-surface-soft);
+    border: 1px dashed var(--rc-border);
+    border-radius: 12px;
+}
+
+.rc-ua-empty p {
+    color: var(--rc-text);
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.rc-ua-empty small {
+    color: var(--rc-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* Entrance animations */
+
+@keyframes ua-fade-up {
+
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes ua-progress-in {
+
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+
+}
+
+
+/* Tablet and laptop */
+
+@media screen and (max-width: 1200px) {
+
+    .rc-ua-metric-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile layout */
+
+@media screen and (max-width: 768px) {
+
+    .rc-ua-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rc-ua-insight-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rc-ua-metric {
+        padding: 17px;
+        border-radius: 13px;
+    }
+
+    .rc-ua-panel {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .rc-ua-overview-heading h2 {
+        font-size: 21px;
+    }
+
+    .st-key-analytics_next_action {
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .rc-ua-action h3 {
+        font-size: 21px;
+    }
+
+    .rc-ua-action-icon {
+        display: none;
+    }
+
+    .st-key-analytics_next_action button {
+        width: 100%;
+    }
+
+}
+
+
+/* Small mobile */
+
+@media screen and (max-width: 380px) {
+
+    .rc-ua-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rc-ua-overview-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .st-key-unified_analytics *,
+    .st-key-unified_analytics *::before,
+    .st-key-unified_analytics *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .rc-ua-metric:hover,
+    .st-key-analytics_next_action button:hover {
+        transform: none;
+    }
+
+}

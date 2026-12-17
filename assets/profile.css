@@ -1,9 +1,8 @@
-
 /* Professional profile banner */
 .rc-professional-hero {
     position: relative;
     overflow: hidden;
-    background: var(--rc-primary);
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 30px;
     margin: 12px 0;
@@ -37,7 +36,7 @@
     width: 76px;
     height: 76px;
     background: var(--rc-accent);
-    color: var(--rc-primary);
+    color: var(--rc-brand, #192c27);
     border-radius: 18px;
     font-size: 28px;
     font-weight: 800;
@@ -111,7 +110,7 @@
 }
 
 .st-key-profile_metrics [data-testid="stMetric"] {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 18px;
@@ -120,15 +119,15 @@
 
 /* Professional information cards */
 .rc-professional-card {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
-    border-left: 4px solid #557568;
+    border-left: 4px solid var(--rc-green);
     border-radius: 14px;
     padding: 20px;
 }
 
 .rc-professional-card-title {
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 17px;
     font-weight: 700;
     line-height: 1.4;
@@ -145,7 +144,7 @@
 
 /* Professional summary */
 .rc-professional-summary {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 24px;
@@ -165,9 +164,9 @@
 }
 
 .rc-profile-tech-chip {
-    background: #edf4e8;
-    border: 1px solid #dce8d6;
-    color: #355347;
+    background: var(--rc-success-surface);
+    border: 1px solid var(--rc-border);
+    color: var(--rc-green);
     border-radius: 20px;
     font-size: 12px;
     font-weight: 600;
@@ -178,7 +177,7 @@
 
 /* Additional profile details */
 .rc-profile-list {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 8px 20px;
@@ -189,8 +188,8 @@
     align-items: flex-start;
     gap: 12px;
     padding: 14px 0;
-    border-bottom: 1px solid #eaf0e8;
-    color: var(--rc-primary);
+    border-bottom: 1px solid var(--rc-border);
+    color: var(--rc-text);
     font-size: 13px;
     line-height: 1.6;
 }
@@ -200,7 +199,7 @@
 }
 
 .rc-profile-list-item > span {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 16px;
     flex-shrink: 0;
 }
@@ -212,7 +211,7 @@
 
 /* Profile coverage card */
 .rc-coverage-card {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 8px 20px;
@@ -223,7 +222,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    border-bottom: 1px solid #eaf0e8;
+    border-bottom: 1px solid var(--rc-border);
     padding: 14px 0;
     font-size: 13px;
 }
@@ -236,17 +235,17 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--rc-primary);
+    color: var(--rc-text);
 }
 
 .rc-coverage-detected {
-    color: #356746;
+    color: var(--rc-green);
     font-size: 12px;
     font-weight: 600;
 }
 
 .rc-coverage-missing {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 12px;
 }
 

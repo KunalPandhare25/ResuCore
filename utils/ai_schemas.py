@@ -307,6 +307,34 @@ INTERVIEW_IMPROVEMENT_SCHEMA = object_schema({
     "review_notes": text_list_schema()
 })
 
+
+# Personalized career insights schema
+CAREER_INSIGHTS_SCHEMA = object_schema({
+
+    "overview": string_schema(),
+
+    "priorities": {
+
+        "type": "array",
+
+        "items": object_schema({
+
+            "action_id": string_schema(),
+
+            "title": string_schema(),
+
+            "rationale": string_schema(),
+
+            "steps": text_list_schema(),
+
+            "checkpoint": string_schema()
+        })
+    },
+
+    "review_notes": text_list_schema()
+})
+
+
 # Map AI tasks to response schemas
 AI_SCHEMAS = {
 
@@ -331,6 +359,8 @@ AI_SCHEMAS = {
     "interview_evaluation": INTERVIEW_EVALUATION_SCHEMA,
     
     "interview_improvement": INTERVIEW_IMPROVEMENT_SCHEMA,
+    
+    "career_insights": CAREER_INSIGHTS_SCHEMA,
 }
 
 

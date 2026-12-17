@@ -1,4 +1,3 @@
-
 /* Similarity score grid */
 .rc-sim-grid {
     display: grid;
@@ -10,15 +9,15 @@
 
 /* Similarity score card */
 .rc-sim-card {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 20px;
     min-width: 0;
 }
 
 .rc-sim-number {
-    color: #849087;
+    color: var(--rc-muted);
     font-size: 10px;
     font-weight: 650;
     letter-spacing: 1.2px;
@@ -26,13 +25,13 @@
 }
 
 .rc-sim-label {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 13px;
     font-weight: 600;
 }
 
 .rc-sim-score {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: clamp(28px, 3vw, 40px);
     font-weight: 750;
     line-height: 1.3;
@@ -42,19 +41,19 @@
 
 .rc-sim-track {
     height: 7px;
-    background: #eaf0e8;
+    background: var(--rc-track);
     border-radius: 20px;
     overflow: hidden;
 }
 
 .rc-sim-track > div {
     height: 100%;
-    background: #557568;
+    background: var(--rc-green);
     border-radius: 20px;
 }
 
 .rc-sim-description {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 11px;
     line-height: 1.6;
     margin-top: 14px;
@@ -62,8 +61,8 @@
 
 /* Weighted vocabulary */
 .rc-sim-term-card {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 15px;
     padding: 20px;
     margin: 8px 0 18px;
@@ -86,14 +85,14 @@
 }
 
 .rc-sim-term-label strong {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 13px;
     font-weight: 600;
     overflow-wrap: anywhere;
 }
 
 .rc-sim-term-label span {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 11px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
@@ -101,7 +100,7 @@
 
 .rc-sim-term-track {
     height: 7px;
-    background: #edf0eb;
+    background: var(--rc-track);
     border-radius: 20px;
     overflow: hidden;
 }
@@ -112,7 +111,7 @@
 }
 
 .rc-sim-term-shared {
-    background: #557568;
+    background: var(--rc-green);
 }
 
 .rc-sim-term-job {
@@ -121,14 +120,14 @@
 
 /* Semantic model information */
 .rc-semantic-model {
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
     border-radius: 16px;
     padding: 24px;
     margin: 10px 0 20px;
 }
 
 .rc-semantic-label {
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 10px;
     letter-spacing: 1.5px;
     font-weight: 650;
@@ -154,7 +153,7 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 11px;
     margin-top: 20px;
 }
@@ -164,7 +163,7 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #d8ffab;
+    background: var(--rc-accent, #d8ffab);
 }
 
 /* Tablet layout */

@@ -36,11 +36,8 @@ p {
     line-height: 1.65;
 }
 
-/* Hide Streamlit default controls */
-[data-testid="stAppDeployButton"],
-[data-testid="stMainMenu"],
-[data-testid="stStatusWidget"],
-#MainMenu {
+/* Hide deployment button */
+[data-testid="stAppDeployButton"] {
     display: none !important;
 }
 
@@ -57,10 +54,6 @@ footer {
 /* Authentication page spacing */
 .stApp:has(.st-key-auth_layout) .block-container {
     padding-top: 1.5rem !important;
-}
-
-.stApp:has(.st-key-auth_layout) [data-testid="stHeader"] {
-    display: none !important;
 }
 
 /* Authentication layout */

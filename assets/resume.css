@@ -3,7 +3,7 @@
     position: relative;
     overflow: hidden;
     width: 100%;
-    background: var(--rc-primary);
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 32px;
     margin-bottom: 12px;
@@ -54,8 +54,8 @@
 .st-key-resume_upload
 [data-testid="stFileUploaderDropzone"] {
     min-height: 130px;
-    background: #f5f7f4;
-    border: 1px dashed #b5c7b7;
+    background: var(--rc-background);
+    border: 1px dashed var(--rc-border);
     border-radius: 13px;
     padding: 20px;
     transition: border-color 0.2s ease,
@@ -64,8 +64,8 @@
 
 .st-key-resume_upload
 [data-testid="stFileUploaderDropzone"]:hover {
-    background: #edf4e8;
-    border-color: #557568;
+    background: var(--rc-success-surface);
+    border-color: var(--rc-green);
 }
 
 /* Upload button */
@@ -81,7 +81,7 @@
 
 /* Process information */
 .rc-resume-info {
-    background: #f5f7f4;
+    background: var(--rc-background);
     border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 22px;
@@ -89,7 +89,7 @@
 }
 
 .rc-resume-info h3 {
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 18px;
     font-weight: 700;
     padding: 0;
@@ -114,15 +114,15 @@
     width: 40px;
     height: 40px;
     flex-shrink: 0;
-    background: #e1ebdd;
-    color: #355347;
+    background: var(--rc-surface-soft);
+    color: var(--rc-green);
     border-radius: 11px;
     font-size: 22px;
 }
 
 .rc-process-item strong {
     display: block;
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 13px;
     font-weight: 650;
 }
@@ -156,14 +156,14 @@
 
 .st-key-resume_metrics
 [data-testid="stMetricValue"] {
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-weight: 750;
 }
 
 /* Extracted text */
 .st-key-dashboard_workspace
 [data-testid="stTextArea"] textarea {
-    background: #ffffff;
+    background: var(--rc-surface);
     color: var(--rc-text);
     border-radius: 12px;
     font-size: 14px;
@@ -173,8 +173,8 @@
 
 /* Resume empty state */
 .rc-resume-empty {
-    background: #ffffff;
-    border: 1px dashed #c5d2c6;
+    background: var(--rc-surface);
+    border: 1px dashed var(--rc-border);
     border-radius: 18px;
     padding: 36px 24px;
     margin-top: 12px;
@@ -182,7 +182,7 @@
 }
 
 .rc-resume-empty h3 {
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 20px;
     margin-bottom: 8px;
 }
@@ -295,9 +295,9 @@
 
 /* Improve extracted text readability */
 .st-key-dashboard_workspace textarea:disabled {
-    color: #192c27 !important;
-    -webkit-text-fill-color: #192c27 !important;
-    background: #ffffff !important;
+    color: var(--rc-text) !important;
+    -webkit-text-fill-color: var(--rc-text) !important;
+    background: var(--rc-surface) !important;
     opacity: 1 !important;
     font-size: 14px;
     line-height: 1.8;
@@ -306,7 +306,7 @@
 
 /* NLP intelligence banner */
 .rc-nlp-hero {
-    background: var(--rc-primary);
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 30px;
     margin: 16px 0;
@@ -337,7 +337,7 @@
 .st-key-resume_metrics_nlp
 [data-testid="stMetric"] {
     min-height: 110px;
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 18px;
@@ -350,7 +350,7 @@
 }
 
 .rc-contact-card {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 12px;
     padding: 18px;
@@ -365,7 +365,7 @@
 }
 
 .rc-contact-value {
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 14px;
     font-weight: 600;
     overflow-wrap: anywhere;
@@ -373,7 +373,7 @@
 
 /* Skill categories */
 .st-key-resume_skills {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 18px;
     padding: 22px;
@@ -381,7 +381,7 @@
 
 .rc-skill-category {
     padding: 12px 0 18px;
-    border-bottom: 1px solid #eaf0e8;
+    border-bottom: 1px solid var(--rc-border);
 }
 
 .rc-skill-heading {
@@ -394,7 +394,7 @@
 }
 
 .rc-skill-heading strong {
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 15px;
     font-weight: 700;
 }
@@ -414,9 +414,9 @@
 .rc-skill-chip {
     display: inline-flex;
     align-items: center;
-    background: #edf4e8;
-    color: #355347;
-    border: 1px solid #dce8d6;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
+    border: 1px solid var(--rc-border);
     border-radius: 20px;
     padding: 7px 13px;
     font-size: 12px;
@@ -427,7 +427,7 @@
 
 /* Skill distribution */
 .rc-distribution-card {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 24px;
@@ -446,18 +446,18 @@
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 13px;
     margin-bottom: 8px;
 }
 
 .rc-distribution-label strong {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 13px;
 }
 
 .rc-distribution-track {
-    background: #eaf0e8;
+    background: var(--rc-track);
     height: 8px;
     border-radius: 20px;
     overflow: hidden;
@@ -465,25 +465,16 @@
 
 .rc-distribution-track div {
     height: 100%;
-    background: #557568;
+    background: var(--rc-green);
     border-radius: 20px;
 }
 
 /* Resume analysis tabs */
 .st-key-dashboard_workspace
 [data-testid="stTabs"] [role="tab"] {
+    color: var(--rc-muted);
     font-size: 13px;
     font-weight: 600;
-}
-
-/* Readable extracted text */
-.st-key-dashboard_workspace textarea:disabled {
-    color: #192c27 !important;
-    -webkit-text-fill-color: #192c27 !important;
-    background: #ffffff !important;
-    opacity: 1 !important;
-    font-size: 14px;
-    line-height: 1.8;
 }
 
 /* Tablet layout */
@@ -555,4 +546,33 @@
     .rc-distribution-label {
         font-size: 12px;
     }
+}
+/* Resume upload text and file controls */
+.st-key-resume_upload [data-testid="stFileUploaderDropzone"] p,
+.st-key-resume_upload [data-testid="stFileUploaderDropzone"] small {
+    color: var(--rc-muted);
+}
+
+.st-key-resume_upload [data-testid="stFileUploaderDropzone"] button {
+    background: var(--rc-surface);
+    border-color: var(--rc-border);
+    color: var(--rc-text);
+}
+
+.st-key-resume_upload [data-testid="stFileUploaderDropzone"] button p {
+    color: inherit;
+}
+
+/* Active analysis tab */
+.st-key-dashboard_workspace [data-testid="stTabs"] [role="tab"][aria-selected="true"] {
+    color: var(--rc-green);
+}
+
+.st-key-dashboard_workspace [data-testid="stTabs"] [role="tab"] p {
+    color: inherit;
+}
+
+/* Preserve readable disabled resume text */
+.st-key-dashboard_workspace textarea:disabled {
+    caret-color: transparent;
 }

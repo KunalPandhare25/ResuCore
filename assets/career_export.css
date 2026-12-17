@@ -1,0 +1,323 @@
+/* Career export theme */
+
+.st-key-career_exports {
+    --ce-text: var(--rc-text, #192c27);
+    --ce-muted: var(--rc-muted, #617269);
+    --ce-surface: var(--rc-surface, #ffffff);
+    --ce-soft: var(--rc-surface-soft, #edf3ed);
+    --ce-border: var(--rc-border, #e0e7e2);
+    --ce-green: var(--rc-green, #477460);
+    --ce-shadow: var(--rc-shadow, rgba(25,44,39,0.08));
+
+    min-width: 0;
+}
+
+
+/* Section heading */
+
+.rc-ce-heading {
+    margin: 28px 0 18px;
+}
+
+.rc-ce-heading h2 {
+    color: var(--ce-text);
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin: 0 0 8px;
+}
+
+.rc-ce-heading p {
+    color: var(--ce-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* Export format cards */
+
+.rc-ce-format-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.rc-ce-format {
+    position: relative;
+    background: var(--ce-surface);
+    border: 1px solid var(--ce-border);
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 0;
+    animation: rc-ce-enter 0.45s ease both;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.rc-ce-format:nth-child(2) {
+    animation-delay: 80ms;
+}
+
+.rc-ce-format:nth-child(3) {
+    animation-delay: 160ms;
+}
+
+.rc-ce-format:hover {
+    transform: translateY(-3px);
+    border-color: var(--ce-green);
+    box-shadow: 0 12px 28px var(--ce-shadow);
+}
+
+
+/* File extension icons */
+
+.rc-ce-extension {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ce-soft);
+    border: 1px solid var(--ce-border);
+    color: var(--ce-green);
+    border-radius: 12px;
+    width: 54px;
+    height: 54px;
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 18px;
+}
+
+.rc-ce-format h3 {
+    color: var(--ce-text);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0 0 10px;
+}
+
+.rc-ce-format p {
+    color: var(--ce-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+
+/* Report configuration */
+
+.st-key-career_export_configuration {
+    background: var(--ce-surface);
+    border: 1px solid var(--ce-border);
+    border-radius: 20px;
+    padding: 26px;
+    margin-bottom: 14px;
+}
+
+
+/* Report ready panel */
+
+.rc-ce-ready {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #192c27;
+    border: 1px solid #30483b;
+    border-radius: 18px;
+    padding: 24px;
+    margin: 14px 0;
+    animation: rc-ce-enter 0.4s ease both;
+}
+
+.rc-ce-ready > div {
+    min-width: 0;
+}
+
+.rc-ce-ready h3 {
+    color: #d8ffab;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.rc-ce-ready p {
+    color: #d0dfd5;
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.rc-ce-ready small {
+    color: #a3b8aa;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.rc-ce-ready-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #d8ffab;
+    color: #192c27;
+    font-size: 22px;
+    font-weight: 750;
+    flex-shrink: 0;
+}
+
+
+/* Report preview metrics */
+
+.rc-ce-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.rc-ce-preview-metric {
+    padding: 18px;
+    background: var(--ce-surface);
+    border: 1px solid var(--ce-border);
+    border-radius: 14px;
+    min-width: 0;
+    animation: rc-ce-enter 0.5s ease both;
+}
+
+.rc-ce-preview-metric span {
+    display: block;
+    color: var(--ce-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.rc-ce-preview-metric strong {
+    display: block;
+    color: var(--ce-text);
+    font-size: 28px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin-top: 10px;
+}
+
+
+/* Button interactions */
+
+.st-key-career_exports button {
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.st-key-career_exports button:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
+
+/* Entrance animation */
+
+@keyframes rc-ce-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Tablet responsiveness */
+
+@media screen and (max-width: 1100px) {
+
+    .rc-ce-format-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rc-ce-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* Mobile responsiveness */
+
+@media screen and (max-width: 768px) {
+
+    .rc-ce-format-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .rc-ce-heading h2 {
+        font-size: 22px;
+    }
+
+    .rc-ce-format,
+    .st-key-career_export_configuration {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .rc-ce-ready {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .rc-ce-ready h3 {
+        font-size: 18px;
+    }
+
+    .rc-ce-preview-metric {
+        padding: 14px;
+    }
+
+    .rc-ce-preview-metric strong {
+        font-size: 24px;
+    }
+
+}
+
+
+/* Small mobile screens */
+
+@media screen and (max-width: 480px) {
+
+    .st-key-career_exports
+    [data-testid="stHorizontalBlock"] {
+        flex-direction: column;
+    }
+
+    .st-key-career_exports
+    [data-testid="stColumn"] {
+        width: 100% !important;
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .st-key-career_exports * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .rc-ce-format:hover,
+    .st-key-career_exports button:hover {
+        transform: none;
+    }
+
+}

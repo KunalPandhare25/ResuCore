@@ -1,13 +1,13 @@
 /* AI usage dashboard */
 .rc-ai-usage-hero {
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
     padding: 26px;
     border-radius: 18px;
     margin: 12px 0;
 }
 
 .rc-ai-usage-label {
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 10px;
     letter-spacing: 1.4px;
     font-weight: 700;
@@ -33,7 +33,7 @@
 }
 
 .rc-ai-usage-remaining {
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 28px;
     font-weight: 750;
     white-space: nowrap;
@@ -49,7 +49,7 @@
 
 .rc-ai-usage-track > div {
     height: 100%;
-    background: #d8ffab;
+    background: var(--rc-accent, #d8ffab);
     border-radius: 20px;
 }
 
@@ -62,23 +62,35 @@
 /* Usage metrics */
 .st-key-ai_usage_metrics
 [data-testid="stMetric"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 16px;
 }
 
+.st-key-ai_usage_metrics
+[data-testid="stMetricLabel"] {
+    color: var(--rc-muted);
+}
+
+.st-key-ai_usage_metrics
+[data-testid="stMetricValue"] {
+    color: var(--rc-text);
+}
+
 /* Saved AI history */
 [class*="st-key-ai_history_card_"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 15px;
     padding: 18px;
     margin-bottom: 8px;
 }
 
 .rc-ai-history-label {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 10px;
     letter-spacing: 1px;
     font-weight: 700;
@@ -87,13 +99,13 @@
 }
 
 .rc-ai-history-card strong {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 17px;
     overflow-wrap: anywhere;
 }
 
 .rc-ai-history-card p {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 12px;
     margin: 8px 0 14px;
     overflow-wrap: anywhere;
@@ -101,8 +113,9 @@
 
 /* Save AI result panel */
 [class*="_save_ai_panel"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 15px;
     padding: 20px;
     margin: 12px 0;
@@ -110,10 +123,32 @@
 
 /* Delete confirmation */
 .st-key-ai_delete_actions
-button[kind="primary"] {
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]) {
+    background: var(--rc-surface) !important;
+    border-color: var(--rc-border) !important;
+    color: var(--rc-text) !important;
+}
+
+.st-key-ai_delete_actions
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]):hover {
+    background: var(--rc-surface-soft) !important;
+}
+
+.st-key-ai_delete_actions
+button:is([kind="primary"], [data-testid="stBaseButton-primary"]) {
     background: #b42318 !important;
     border-color: #b42318 !important;
     color: #ffffff !important;
+}
+
+.st-key-ai_delete_actions
+button:is([kind="primary"], [data-testid="stBaseButton-primary"]):hover {
+    background: #912018 !important;
+    border-color: #912018 !important;
+}
+
+.st-key-ai_delete_actions button p {
+    color: inherit !important;
 }
 
 /* Mobile layout */

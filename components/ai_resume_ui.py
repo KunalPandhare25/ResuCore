@@ -1,4 +1,3 @@
-
 import hashlib
 import json
 import time
@@ -297,6 +296,133 @@ def render_summary_results(
     )
 
 
+# Format candidate information without exposing raw Python lists
+def preview_label(field):
+
+    return escape(str(field).replace("_", " ").title())
+
+
+# Render nested values safely
+def preview_value(value, field=""):
+
+    if value is None:
+        return '<span class="rc-ap-muted">Not available (null)</span>'
+
+    if isinstance(value, dict):
+
+        if not value:
+            return '<span class="rc-ap-muted">No information ({})</span>'
+
+        rows = "".join(
+            f'<div class="rc-ap-field">'
+            f'<div class="rc-ap-field-label">{preview_label(name)}</div>'
+            f'{preview_value(detail, str(name))}'
+            f'</div>'
+            for name, detail in value.items()
+        )
+
+        return f'<div class="rc-ap-record">{rows}</div>'
+
+    if isinstance(value, list):
+
+        if not value:
+            return '<span class="rc-ap-muted">Not detected (empty list)</span>'
+
+        # Short skill and section names use wrapping chips.
+        chip_field = any(
+            word in field.lower()
+            for word in ("skill", "technolog", "section")
+        )
+
+        if chip_field and all(
+            isinstance(item, str) and len(item) <= 100
+            for item in value
+        ):
+
+            chips = "".join(
+                f'<span class="rc-ap-chip">{escape(item) if item else "(empty string)"}</span>'
+                for item in value
+            )
+
+            return f'<div class="rc-ap-chips">{chips}</div>'
+
+        if all(isinstance(item, (str, int, float, bool)) for item in value):
+
+            rows = "".join(
+                f'<li>{preview_value(item)}</li>'
+                for item in value
+            )
+
+            return f'<ul class="rc-ap-list">{rows}</ul>'
+
+        records = "".join(
+            f'<div class="rc-ap-entry">{preview_value(item)}</div>'
+            for item in value
+        )
+
+        return f'<div class="rc-ap-records">{records}</div>'
+
+    if isinstance(value, bool):
+        value = "true" if value else "false"
+
+    if value == "":
+        return '<span class="rc-ap-muted">Not provided (empty string)</span>'
+
+    return f'<div class="rc-ap-value">{escape(str(value))}</div>'
+
+
+# Display the actual candidate payload in a structured, read-only preview.
+def render_candidate_preview(candidate_data):
+
+    facts = candidate_data.get("resume_facts")
+
+    if not isinstance(facts, dict):
+        raise ValueError("Invalid candidate resume facts.")
+
+    overview = []
+    details = []
+
+    def add_field(field, value, primary=False):
+
+        label = preview_label(field)
+
+        card = (
+            f'<div class="rc-ap-card">'
+            f'<div class="rc-ap-label">{label}</div>'
+            f'{preview_value(value, str(field))}'
+            f'</div>'
+        )
+
+        if (
+            (primary and not isinstance(value, (dict, list)))
+            or isinstance(value, (int, float, bool))
+        ):
+            overview.append(card)
+        else:
+            details.append(card)
+
+    for field, value in candidate_data.items():
+
+        if field == "resume_facts":
+            continue
+
+        add_field(
+            field,
+            value,
+            primary=field in {"target_role", "writing_style"}
+        )
+
+    for field, value in facts.items():
+        add_field(field, value)
+
+    st.html(
+        '<div class="rc-ap-preview">'
+        '<div class="rc-ap-overview">' + "".join(overview) + '</div>'
+        '<div class="rc-ap-details">' + "".join(details) + '</div>'
+        '</div>'
+    )
+
+
 # Render generation controls
 def render_ai_generation(
     prompt,
@@ -322,65 +448,36 @@ def render_ai_generation(
     )
 
     # Preview information shared with Gemini
-    with st.container(key=f"ai_preview_{request_scope}"):
+    try:
 
-        with st.expander(
-            "Review information shared with Gemini"
-        ):
+        candidate_data = json.loads(
+            prompt.split("Candidate data:", 1)[1]
+        )
 
-            st.caption(
-                "Review your professional information "
-                "before approving the AI request."
-            )
+        if not isinstance(candidate_data, dict):
+            raise ValueError("Invalid candidate information.")
 
-            candidate_data = json.loads(
-                prompt.split("Candidate data:", 1)[1]
-            )
+        with st.container(key=f"ai_preview_{request_scope}"):
 
-            st.markdown("**Target role**")
+            with st.expander(
+                "Review information shared with Gemini"
+            ):
 
-            st.text(candidate_data["target_role"])
+                st.caption(
+                    "Review your professional information "
+                    "before approving the AI request."
+                )
 
-            if candidate_data.get("writing_style"):
+                render_candidate_preview(candidate_data)
 
-                st.markdown("**Writing style**")
+    except (IndexError, ValueError, TypeError):
 
-                st.text(candidate_data["writing_style"])
+        st.error(
+            "Unable to display the information shared with Gemini. "
+            "AI generation is unavailable until the preview can be reviewed."
+        )
 
-            facts = candidate_data["resume_facts"]
-
-            for field, value in facts.items():
-
-                label = field.replace("_", " ").title()
-
-                st.markdown(f"**{label}**")
-
-                if isinstance(value, list):
-
-                    if not value:
-                        st.caption("Not detected")
-
-                    for item in value:
-
-                        if isinstance(item, dict):
-
-                            for name, detail in item.items():
-
-                                st.text(
-                                    f"{name.replace('_', ' ').title()}: {detail}"
-                                )
-
-                        else:
-
-                            st.text(str(item))
-
-                elif value is None:
-
-                    st.caption("Not available")
-
-                else:
-
-                    st.text(str(value))
+        return
 
     st.caption(
         "Gemini is an external cloud AI service. "

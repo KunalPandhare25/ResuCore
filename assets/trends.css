@@ -1,0 +1,186 @@
+/* Career analytics heading */
+
+.rc-trend-heading {
+    margin: 26px 0 14px;
+}
+
+.rc-trend-heading h2 {
+    color: var(--rc-text);
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    margin: 0 0 8px;
+}
+
+.rc-trend-heading p {
+    color: var(--rc-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+
+/* Analytics metric cards */
+
+.rc-trend-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 15px 0 20px;
+}
+
+.rc-trend-metric {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: 16px;
+    padding: 22px;
+    min-width: 0;
+    animation: rc-trend-enter 0.45s ease both;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.rc-trend-metric:nth-child(2) {
+    animation-delay: 70ms;
+}
+
+.rc-trend-metric:nth-child(3) {
+    animation-delay: 140ms;
+}
+
+.rc-trend-metric:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px var(--rc-shadow);
+}
+
+.rc-trend-metric span {
+    display: block;
+    color: var(--rc-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rc-trend-metric strong {
+    display: block;
+    color: var(--rc-text);
+    font-size: 32px;
+    font-weight: 750;
+    letter-spacing: -1.3px;
+    margin-top: 13px;
+}
+
+
+/* Interactive chart panels */
+
+.st-key-career_timeline_panel,
+.st-key-career_distribution_panel,
+.st-key-career_interview_panel {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 16px;
+    min-width: 0;
+    animation: rc-trend-enter 0.5s ease both;
+}
+
+.st-key-career_timeline_panel h3,
+.st-key-career_distribution_panel h3,
+.st-key-career_interview_panel h3 {
+    color: var(--rc-text);
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+
+/* Chart panel interaction */
+
+.st-key-career_trends [data-testid="stPlotlyChart"] {
+    min-width: 0;
+    border-radius: 12px;
+}
+
+
+/* Entrance animation */
+
+@keyframes rc-trend-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* Tablet layout */
+
+@media screen and (max-width: 1024px) {
+
+    .rc-trend-metric {
+        padding: 18px;
+    }
+
+    .rc-trend-metric strong {
+        font-size: 28px;
+    }
+
+}
+
+
+/* Mobile layout */
+
+@media screen and (max-width: 768px) {
+
+    .rc-trend-metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .rc-trend-heading h2 {
+        font-size: 22px;
+    }
+
+    .st-key-career_timeline_panel,
+    .st-key-career_distribution_panel,
+    .st-key-career_interview_panel {
+        padding: 15px;
+        border-radius: 13px;
+    }
+
+}
+
+
+/* Small mobile */
+
+@media screen and (max-width: 380px) {
+
+    .rc-trend-metric-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+    .rc-trend-metric,
+    .st-key-career_timeline_panel,
+    .st-key-career_distribution_panel,
+    .st-key-career_interview_panel {
+        animation: none;
+        transition: none;
+    }
+
+    .rc-trend-metric:hover {
+        transform: none;
+    }
+
+}

@@ -1,14 +1,13 @@
-
 /* Job matcher hero */
 .rc-match-hero {
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 30px;
     margin: 8px 0 12px;
 }
 
 .rc-match-eyebrow {
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.8px;
@@ -33,8 +32,9 @@
 
 /* Job matching form */
 .st-key-job_match_form_panel {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 18px;
     padding: 24px;
     min-width: 0;
@@ -47,9 +47,15 @@
 }
 
 .st-key-job_match_form_panel textarea {
+    background: var(--rc-surface-soft);
+    color: var(--rc-text);
     font-size: 14px;
     line-height: 1.7;
     border-radius: 10px;
+}
+
+.st-key-job_match_form_panel textarea::placeholder {
+    color: var(--rc-muted);
 }
 
 .st-key-job_match_form_panel
@@ -60,7 +66,7 @@
 
 /* Matching result hero */
 .rc-match-result-hero {
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 28px;
     margin: 12px 0;
@@ -81,7 +87,7 @@
     flex-shrink: 0;
     border-radius: 50%;
     background: conic-gradient(
-        #d8ffab var(--match-score),
+        var(--rc-accent, #d8ffab) var(--match-score),
         #42594c 0
     );
 }
@@ -94,7 +100,7 @@
     width: 132px;
     height: 132px;
     border-radius: 50%;
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
 }
 
 .rc-match-ring-inner strong {
@@ -127,7 +133,7 @@
 }
 
 .rc-match-result-job {
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 13px;
     line-height: 1.6;
     margin-top: 12px;
@@ -156,11 +162,20 @@
 }
 
 .st-key-match_metrics [data-testid="stMetric"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 14px;
     min-height: 100px;
     padding: 18px;
+}
+
+.st-key-match_metrics [data-testid="stMetricLabel"] {
+    color: var(--rc-muted);
+}
+
+.st-key-match_metrics [data-testid="stMetricValue"] {
+    color: var(--rc-text);
 }
 
 /* Skill chips */
@@ -183,27 +198,27 @@
 }
 
 .rc-match-chip-matched {
-    background: #edf4e8;
-    color: #356746;
-    border: 1px solid #dce8d6;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
+    border: 1px solid var(--rc-border);
 }
 
 .rc-match-chip-missing {
-    background: #fff3e5;
-    color: #956721;
-    border: 1px solid #f0dfc6;
+    background: var(--rc-warning-surface);
+    color: var(--rc-warning);
+    border: 1px solid var(--rc-border);
 }
 
 .rc-match-chip-neutral {
-    background: #f2f4f1;
-    color: #557568;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface-soft);
+    color: var(--rc-muted);
+    border: 1px solid var(--rc-border);
 }
 
 /* Category breakdown */
 .rc-match-category {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 12px;
     padding: 18px;
     margin-top: 10px;
@@ -214,46 +229,46 @@
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 13px;
     margin-bottom: 12px;
 }
 
 .rc-match-category-top span {
-    color: #557568;
+    color: var(--rc-green);
     font-weight: 700;
 }
 
 .rc-match-progress {
     height: 8px;
-    background: #eaf0e8;
+    background: var(--rc-track);
     border-radius: 20px;
     overflow: hidden;
 }
 
 .rc-match-progress > div {
     height: 100%;
-    background: #557568;
+    background: var(--rc-green);
     border-radius: 20px;
 }
 
 /* Matching recommendations */
 .rc-match-recommendation {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 13px;
     padding: 18px;
     margin-top: 10px;
 }
 
 .rc-match-recommendation-title {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 15px;
     font-weight: 700;
 }
 
 .rc-match-recommendation-text {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 13px;
     line-height: 1.7;
     margin-top: 8px;

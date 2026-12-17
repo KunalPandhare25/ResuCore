@@ -1,5 +1,8 @@
 import streamlit as st
 
+from utils.theme_manager import (
+    render_theme_selector
+)
 
 # Application navigation
 NAVIGATION = [
@@ -93,6 +96,10 @@ def render_navigation():
                 on_click=navigate_to,
                 args=(page,)
             )
+
+        st.divider()
+
+        render_theme_selector()
 
         st.divider()
 

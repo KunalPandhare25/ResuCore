@@ -1,18 +1,29 @@
-
 /* Match history metrics */
 .st-key-match_history_metrics
 [data-testid="stMetric"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 18px;
     min-height: 100px;
 }
 
+.st-key-match_history_metrics
+[data-testid="stMetricLabel"] {
+    color: var(--rc-muted);
+}
+
+.st-key-match_history_metrics
+[data-testid="stMetricValue"] {
+    color: var(--rc-text);
+}
+
 /* Saved comparison container */
 [class*="st-key-saved_match_card_"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 18px;
     margin-bottom: 10px;
@@ -39,7 +50,7 @@
 
 .rc-match-history-info strong {
     display: block;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 17px;
     font-weight: 700;
     line-height: 1.4;
@@ -47,7 +58,7 @@
 
 .rc-match-history-info span {
     display: block;
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 13px;
     margin-top: 6px;
 }
@@ -60,7 +71,7 @@
 
 .rc-match-history-score strong {
     display: block;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 26px;
     font-weight: 750;
     line-height: 1.2;
@@ -68,13 +79,13 @@
 
 .rc-match-history-score small {
     display: block;
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 10px;
     margin-top: 5px;
 }
 
 .rc-match-history-meta {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 11px;
     line-height: 1.6;
     overflow-wrap: anywhere;
@@ -88,28 +99,41 @@
 }
 
 [class*="st-key-saved_match_card_"]
-button[kind="secondary"] {
-    color: #b42318;
-    border-color: #efd5d2;
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]) {
+    background: var(--rc-surface) !important;
+    color: var(--rc-error) !important;
+    border-color: var(--rc-border) !important;
+}
+
+[class*="st-key-saved_match_card_"]
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]):hover {
+    background: var(--rc-error-surface) !important;
+    color: var(--rc-error) !important;
+    border-color: var(--rc-error) !important;
+}
+
+[class*="st-key-saved_match_card_"]
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]) p {
+    color: inherit !important;
 }
 
 /* Empty state */
 .rc-match-history-empty {
-    background: #ffffff;
-    border: 1px dashed #cdd9cd;
+    background: var(--rc-surface);
+    border: 1px dashed var(--rc-border);
     border-radius: 16px;
     text-align: center;
     padding: 38px 22px;
 }
 
 .rc-match-history-title {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 22px;
     font-weight: 700;
 }
 
 .rc-match-history-empty p {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 13px;
     line-height: 1.7;
     margin: 12px 0 0;
@@ -117,15 +141,16 @@ button[kind="secondary"] {
 
 /* Save comparison panel */
 .st-key-save_match_panel {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 22px;
 }
 
 /* Delete confirmation buttons */
 .st-key-job_match_delete_actions {
-    border-top: 1px solid #e4e9e2;
+    border-top: 1px solid var(--rc-border);
     padding-top: 12px;
 }
 
@@ -137,15 +162,32 @@ button[kind="secondary"] {
 }
 
 .st-key-job_match_delete_actions
-button[kind="primary"] {
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]) {
+    background: var(--rc-surface) !important;
+    border-color: var(--rc-border) !important;
+    color: var(--rc-text) !important;
+}
+
+.st-key-job_match_delete_actions
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]):hover {
+    background: var(--rc-surface-soft) !important;
+}
+
+.st-key-job_match_delete_actions
+button:is([kind="primary"], [data-testid="stBaseButton-primary"]) {
     background: #b42318 !important;
     border-color: #b42318 !important;
     color: #ffffff !important;
 }
 
 .st-key-job_match_delete_actions
-button[kind="primary"]:hover {
+button:is([kind="primary"], [data-testid="stBaseButton-primary"]):hover {
     background: #912018 !important;
+    border-color: #912018 !important;
+}
+
+.st-key-job_match_delete_actions button p {
+    color: inherit !important;
 }
 
 /* Mobile layout */

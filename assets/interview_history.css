@@ -1,10 +1,6 @@
 /* Interview history theme */
 
 .st-key-interview_history {
-    --ih-dark: #192c27;
-    --ih-lime: #d8ffab;
-    --ih-muted: #718079;
-    --ih-border: #e0e7e2;
     min-width: 0;
 }
 
@@ -12,7 +8,7 @@
 /* History header */
 
 .rc-ih-hero {
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
     color: white;
     border-radius: 20px;
     padding: 32px;
@@ -45,8 +41,8 @@
 }
 
 .rc-ih-metric {
-    background: white;
-    border: 1px solid #e0e7e2;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 20px;
     min-width: 0;
@@ -54,7 +50,7 @@
 
 .rc-ih-metric span {
     display: block;
-    color: #718079;
+    color: var(--rc-muted);
     font-size: 12px;
     font-weight: 600;
     margin-bottom: 12px;
@@ -62,7 +58,7 @@
 
 .rc-ih-metric strong {
     display: block;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: clamp(23px, 3vw, 32px);
     font-weight: 750;
     letter-spacing: -1px;
@@ -77,14 +73,14 @@
 }
 
 .rc-ih-section-heading h3 {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 21px;
     font-weight: 750;
     margin: 0 0 8px;
 }
 
 .rc-ih-section-heading p {
-    color: #718079;
+    color: var(--rc-muted);
     font-size: 13px;
     margin: 0;
 }
@@ -93,15 +89,15 @@
 /* Progress chart */
 
 .rc-ih-chart-panel {
-    background: white;
+    background: var(--rc-surface);
     padding: 24px;
-    border: 1px solid #e0e7e2;
+    border: 1px solid var(--rc-border);
     border-radius: 18px;
     margin-bottom: 10px;
 }
 
 .rc-ih-chart-panel h3 {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 18px;
     margin: 0 0 22px;
 }
@@ -119,21 +115,21 @@
 }
 
 .rc-ih-chart-label strong {
-    color: #192c27;
+    color: var(--rc-text);
     display: block;
     font-size: 13px;
 }
 
 .rc-ih-chart-label small {
     display: block;
-    color: #718079;
+    color: var(--rc-muted);
     font-size: 10px;
     margin-top: 5px;
 }
 
 .rc-ih-chart-track {
     height: 14px;
-    background: #ebf0eb;
+    background: var(--rc-track);
     border-radius: 20px;
     overflow: hidden;
 }
@@ -142,14 +138,14 @@
     height: 100%;
     background: linear-gradient(
         90deg,
-        #416e57,
+        var(--rc-green),
         #a6d286
     );
     border-radius: 20px;
 }
 
 .rc-ih-chart-score {
-    color: #192c27;
+    color: var(--rc-text);
     text-align: right;
     font-size: 14px;
 }
@@ -158,8 +154,9 @@
 /* Saved interview cards */
 
 [class*="st-key-interview_history_card_"] {
-    background: white;
-    border: 1px solid #e0e7e2;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 20px;
     margin-bottom: 10px;
@@ -190,8 +187,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #e7f3df;
-    color: #315744;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
     width: 48px;
     height: 48px;
     border-radius: 12px;
@@ -200,7 +197,7 @@
 }
 
 .rc-ih-history-main h3 {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 17px;
     font-weight: 700;
     margin: 0 0 6px;
@@ -208,14 +205,14 @@
 }
 
 .rc-ih-history-main p {
-    color: #52685b;
+    color: var(--rc-muted);
     font-size: 13px;
     margin: 0 0 7px;
 }
 
 .rc-ih-history-main small {
     font-size: 11px;
-    color: #718079;
+    color: var(--rc-muted);
 }
 
 .rc-ih-history-details {
@@ -223,7 +220,7 @@
     flex-direction: column;
     gap: 8px;
     font-size: 12px;
-    color: #52685b;
+    color: var(--rc-muted);
 }
 
 .rc-ih-history-score {
@@ -234,36 +231,37 @@
 .rc-ih-history-score strong {
     display: block;
     font-size: 29px;
-    color: #315744;
+    color: var(--rc-green);
     font-weight: 750;
     letter-spacing: -1px;
 }
 
 .rc-ih-history-score small {
     font-size: 11px;
-    color: #718079;
+    color: var(--rc-muted);
 }
 
 
 /* Save interview panel */
 
 .st-key-interview_save_panel {
-    background: white;
-    border: 1px solid #e0e7e2;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 18px;
     padding: 24px;
     margin: 18px 0;
 }
 
 .rc-ih-save-heading h3 {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 21px;
     font-weight: 750;
     margin: 0 0 8px;
 }
 
 .rc-ih-save-heading p {
-    color: #718079;
+    color: var(--rc-muted);
     font-size: 14px;
     line-height: 1.7;
     margin: 0 0 12px;
@@ -273,8 +271,8 @@
 /* Empty history state */
 
 .rc-ih-empty {
-    border: 1px dashed #ccd9cf;
-    background: #f8faf7;
+    border: 1px dashed var(--rc-border);
+    background: var(--rc-surface-soft);
     border-radius: 18px;
     text-align: center;
     padding: 44px 24px;
@@ -284,8 +282,8 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: #e7f3df;
-    color: #315744;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
     border-radius: 14px;
     width: 60px;
     height: 60px;
@@ -294,13 +292,13 @@
 }
 
 .rc-ih-empty h3 {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 21px;
     margin: 8px 0;
 }
 
 .rc-ih-empty p {
-    color: #718079;
+    color: var(--rc-muted);
     font-size: 14px;
     line-height: 1.7;
     max-width: 400px;

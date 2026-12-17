@@ -575,52 +575,79 @@ def render_local_assessment(
     )
 
 
-# Convert nested preview data into readable HTML
-def build_preview_value(value):
+# Format candidate information without exposing raw Python lists
+def assessment_preview_label(field):
+
+    return escape(str(field).replace("_", " ").title())
+
+
+# Render nested values safely
+def build_preview_value(value, field=""):
 
     if value is None:
-        return "Not available"
+        return '<span class="rc-ap-muted">Not available (null)</span>'
 
     if isinstance(value, dict):
 
-        return "".join(
-            f"""
-            <div class="rc-ca-preview-line">
+        if not value:
+            return '<span class="rc-ap-muted">No information ({})</span>'
 
-                <strong>
-                    {escape(str(key).replace("_", " ").title())}
-                </strong>
-
-                <div>
-                    {build_preview_value(item)}
-                </div>
-
-            </div>
-            """
-            for key, item in value.items()
+        rows = "".join(
+            f'<div class="rc-ap-field">'
+            f'<div class="rc-ap-field-label">{assessment_preview_label(name)}</div>'
+            f'{build_preview_value(detail, str(name))}'
+            f'</div>'
+            for name, detail in value.items()
         )
+
+        return f'<div class="rc-ap-record">{rows}</div>'
 
     if isinstance(value, list):
 
         if not value:
-            return "Not provided"
+            return '<span class="rc-ap-muted">Not detected (empty list)</span>'
 
-        if all(
-            not isinstance(item, (dict, list))
+        # Short skill and section names use wrapping chips.
+        chip_field = any(
+            word in field.lower()
+            for word in ("skill", "technolog", "section")
+        )
+
+        if chip_field and all(
+            isinstance(item, str) and len(item) <= 100
             for item in value
         ):
 
-            return escape(
-                ", ".join(str(item) for item in value)
+            chips = "".join(
+                f'<span class="rc-ap-chip">{escape(item) if item else "(empty string)"}</span>'
+                for item in value
             )
 
-        return "".join(
-            f'<div class="rc-ca-preview-line">'
-            f'{build_preview_value(item)}</div>'
+            return f'<div class="rc-ap-chips">{chips}</div>'
+
+        if all(isinstance(item, (str, int, float, bool)) for item in value):
+
+            rows = "".join(
+                f'<li>{build_preview_value(item)}</li>'
+                for item in value
+            )
+
+            return f'<ul class="rc-ap-list">{rows}</ul>'
+
+        records = "".join(
+            f'<div class="rc-ap-entry">{build_preview_value(item)}</div>'
             for item in value
         )
 
-    return escape(str(value))
+        return f'<div class="rc-ap-records">{records}</div>'
+
+    if isinstance(value, bool):
+        value = "true" if value else "false"
+
+    if value == "":
+        return '<span class="rc-ap-muted">Not provided (empty string)</span>'
+
+    return f'<div class="rc-ap-value">{escape(str(value))}</div>'
 
 
 # Render approved information preview
@@ -635,25 +662,44 @@ def render_assessment_preview(payload):
             "and assessment details before approving."
         )
 
+        overview = []
+        details = []
+
         for field, value in payload.items():
 
-            label = field.replace(
-                "_", " "
-            ).title()
+            card = (
+                f'<div class="rc-ap-card">'
+                f'<div class="rc-ap-label">{assessment_preview_label(field)}</div>'
+                f'{build_preview_value(value, str(field))}'
+                f'</div>'
+            )
 
-            st.html(f"""
-                <div class="rc-ca-preview">
+            if (
+                isinstance(value, (int, float, bool))
+                or (
+                    isinstance(value, str)
+                    and field in {
+                        "job_title",
+                        "target_role",
+                        "company",
+                        "company_name",
+                        "assessment_type",
+                        "career_goal",
+                        "goal",
+                        "target_timeline"
+                    }
+                )
+            ):
+                overview.append(card)
+            else:
+                details.append(card)
 
-                    <div class="rc-ca-label">
-                        {escape(label)}
-                    </div>
-
-                    <div class="rc-ca-preview-value">
-                        {build_preview_value(value)}
-                    </div>
-
-                </div>
-            """)
+        st.html(
+            '<div class="rc-ap-preview">'
+            '<div class="rc-ap-overview">' + "".join(overview) + '</div>'
+            '<div class="rc-ap-details">' + "".join(details) + '</div>'
+            '</div>'
+        )
 
     st.caption(
         "The displayed information and internal "

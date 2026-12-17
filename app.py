@@ -6,6 +6,7 @@ from config import Config
 from components.auth_ui import render_auth_page
 from components.dashboard_ui import render_dashboard
 
+from utils.theme_manager import apply_theme
 
 # Application configuration
 st.set_page_config(
@@ -113,6 +114,13 @@ def main():
         load_css("interview.css")
         load_css("interview_performance.css")
         load_css("interview_history.css")
+        load_css("analytics.css")
+        load_css("trends.css")
+        load_css("theme.css")
+        load_css("career_actions.css")
+        load_css("career_export.css")
+        
+        apply_theme()
 
         render_dashboard()
 

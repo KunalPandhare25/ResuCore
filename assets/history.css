@@ -1,7 +1,6 @@
-
 /* Resume history banner */
 .rc-history-hero {
-    background: var(--rc-primary);
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 28px;
     margin: 12px 0;
@@ -48,7 +47,7 @@
 
 .st-key-history_metrics
 [data-testid="stMetric"] {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 18px;
@@ -57,7 +56,7 @@
 
 /* Save resume panel */
 .st-key-save_resume_panel {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 20px;
@@ -65,7 +64,7 @@
 
 /* Resume history cards */
 [class*="st-key-history_card_"] {
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 20px;
@@ -77,9 +76,8 @@
 }
 
 [class*="st-key-history_card_"]:hover {
-    border-color: #9aac9f;
-    box-shadow:
-        0 6px 20px rgba(25, 44, 39, 0.05);
+    border-color: var(--rc-green);
+    box-shadow: 0 6px 20px var(--rc-shadow);
 }
 
 /* Card header */
@@ -97,8 +95,8 @@
     width: 48px;
     height: 48px;
     flex-shrink: 0;
-    background: #edf4e8;
-    color: #355347;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
     border-radius: 12px;
     font-size: 25px;
 }
@@ -109,7 +107,7 @@
 }
 
 .rc-history-filename {
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 15px;
     font-weight: 700;
     line-height: 1.5;
@@ -136,7 +134,7 @@
 
 .rc-history-coverage strong {
     display: block;
-    color: #355347;
+    color: var(--rc-green);
     font-size: 23px;
     font-weight: 750;
 }
@@ -156,17 +154,21 @@
 
 /* Delete button */
 [class*="st-key-history_card_"]
-button[kind="secondary"] {
-    background: #ffffff;
-    border: 1px solid #e5cccc;
-    color: #a34d4d;
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]) {
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-error, var(--rc-border));
+    color: var(--rc-error, var(--rc-text));
 }
 
 [class*="st-key-history_card_"]
-button[kind="secondary"]:hover {
-    background: #fdf0f0;
-    border-color: #c98a8a;
-    color: #943b3b;
+button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]):hover:not(:disabled) {
+    background: var(--rc-error-surface);
+    border-color: var(--rc-error, var(--rc-border));
+    color: var(--rc-error, var(--rc-text));
+}
+
+[class*="st-key-history_card_"] button p {
+    color: inherit;
 }
 
 /* Recent dashboard activity */
@@ -174,7 +176,7 @@ button[kind="secondary"]:hover {
     display: flex;
     align-items: center;
     gap: 14px;
-    background: #ffffff;
+    background: var(--rc-surface);
     border: 1px solid var(--rc-border);
     padding: 16px;
     border-radius: 13px;
@@ -187,7 +189,7 @@ button[kind="secondary"]:hover {
 }
 
 .rc-recent-resume-name {
-    color: var(--rc-primary);
+    color: var(--rc-text);
     font-size: 14px;
     font-weight: 650;
     overflow-wrap: anywhere;
@@ -275,7 +277,7 @@ button[kind="secondary"]:hover {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: #edf4e8;
+        background: var(--rc-success-surface);
         padding: 8px 12px;
         border-radius: 8px;
     }
@@ -297,14 +299,22 @@ button[kind="secondary"]:hover {
     }
 }
 
-
 /* Delete confirmation popup */
 [data-testid="stDialog"] [role="dialog"] {
-    background: #ffffff;
-    border: 1px solid #e4e9e2;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 18px;
     max-width: 420px;
-    box-shadow: 0 20px 60px rgba(25, 44, 39, 0.15);
+    box-shadow: 0 20px 60px var(--rc-shadow);
+}
+
+[data-testid="stDialog"] [role="dialog"] :is(h1, h2, h3, h4) {
+    color: var(--rc-text);
+}
+
+[data-testid="stDialog"] [role="dialog"] [data-testid="stMarkdownContainer"] p {
+    color: inherit;
 }
 
 /* Popup content */
@@ -316,7 +326,7 @@ button[kind="secondary"]:hover {
 
 /* Description */
 .rc-delete-description {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 14px;
     line-height: 1.6;
 }
@@ -326,8 +336,8 @@ button[kind="secondary"]:hover {
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #f5f7f4;
-    border: 1px solid #e4e9e2;
+    background: var(--rc-surface-soft);
+    border: 1px solid var(--rc-border);
     border-radius: 10px;
     padding: 14px;
 }
@@ -338,7 +348,7 @@ button[kind="secondary"]:hover {
     width: 34px;
     height: 38px;
     flex-shrink: 0;
-    color: #557568;
+    color: var(--rc-green);
     font-size: 24px;
 }
 
@@ -348,28 +358,28 @@ button[kind="secondary"]:hover {
 }
 
 .rc-delete-file-name {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 13px;
     font-weight: 650;
     overflow-wrap: anywhere;
 }
 
 .rc-delete-file-caption {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 11px;
     margin-top: 4px;
 }
 
 /* Warning message */
 .rc-delete-warning {
-    color: #b42318;
+    color: var(--rc-error, var(--rc-text));
     font-size: 12px;
     line-height: 1.5;
 }
 
 /* Action buttons */
 .st-key-delete_modal_actions {
-    border-top: 1px solid #e4e9e2;
+    border-top: 1px solid var(--rc-border);
     padding-top: 12px;
 }
 
@@ -380,25 +390,29 @@ button[kind="secondary"]:hover {
     font-weight: 600;
 }
 
-/* Cancel button */
-.st-key-delete_modal_actions button[kind="secondary"] {
-    background: #ffffff !important;
-    border: 1px solid #dce5dc !important;
-    color: #192c27 !important;
+.st-key-delete_modal_actions button p {
+    color: inherit !important;
 }
 
-.st-key-delete_modal_actions button[kind="secondary"]:hover {
-    background: #f5f7f4 !important;
+/* Cancel button */
+.st-key-delete_modal_actions button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]) {
+    background: var(--rc-surface) !important;
+    border: 1px solid var(--rc-border) !important;
+    color: var(--rc-text) !important;
+}
+
+.st-key-delete_modal_actions button:is([kind="secondary"], [data-testid="stBaseButton-secondary"]):hover:not(:disabled) {
+    background: var(--rc-surface-soft) !important;
 }
 
 /* Delete button */
-.st-key-delete_modal_actions button[kind="primary"] {
+.st-key-delete_modal_actions button:is([kind="primary"], [data-testid="stBaseButton-primary"]) {
     background: #b42318 !important;
     border-color: #b42318 !important;
     color: #ffffff !important;
 }
 
-.st-key-delete_modal_actions button[kind="primary"]:hover {
+.st-key-delete_modal_actions button:is([kind="primary"], [data-testid="stBaseButton-primary"]):hover:not(:disabled) {
     background: #912018 !important;
     border-color: #912018 !important;
 }

@@ -1,7 +1,6 @@
-
 /* AI intelligence hero */
 .rc-ai-hero {
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 28px;
     margin: 14px 0 20px;
@@ -22,7 +21,7 @@
 }
 
 .rc-ai-eyebrow {
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 10px;
     letter-spacing: 1.4px;
     font-weight: 700;
@@ -51,16 +50,16 @@
 
 /* Overall AI assessment */
 .rc-ai-assessment {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
-    border-left: 4px solid #557568;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
+    border-left: 4px solid var(--rc-green);
     border-radius: 15px;
     padding: 24px;
     margin: 12px 0 20px;
 }
 
 .rc-ai-section-label {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 10px;
     letter-spacing: 1px;
     font-weight: 700;
@@ -68,7 +67,7 @@
 }
 
 .rc-ai-assessment p {
-    color: #344940;
+    color: var(--rc-text);
     font-size: 14px;
     line-height: 1.8;
     margin: 0;
@@ -80,9 +79,9 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    color: #344940;
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    color: var(--rc-text);
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 10px;
     padding: 13px 15px;
     font-size: 13px;
@@ -94,7 +93,7 @@
 .rc-ai-list-dot {
     width: 7px;
     height: 7px;
-    background: #557568;
+    background: var(--rc-green);
     border-radius: 50%;
     margin-top: 7px;
     flex-shrink: 0;
@@ -102,21 +101,21 @@
 
 /* Improvement card */
 .rc-ai-improvement {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 20px;
     margin-bottom: 10px;
 }
 
 .rc-ai-improvement strong {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 16px;
     font-weight: 650;
 }
 
 .rc-ai-improvement p {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 13px;
     line-height: 1.7;
     margin: 10px 0;
@@ -134,24 +133,24 @@
 }
 
 .rc-ai-priority-high {
-    background: #fff0ed;
-    color: #b42318;
+    background: var(--rc-error-surface);
+    color: var(--rc-error);
 }
 
 .rc-ai-priority-medium {
-    background: #fff3e5;
-    color: #956721;
+    background: var(--rc-warning-surface);
+    color: var(--rc-warning);
 }
 
 .rc-ai-priority-low {
-    background: #edf4e8;
-    color: #557568;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
 }
 
 /* Recommendation block */
 .rc-ai-recommendation {
-    background: #f5f7f4;
-    color: #344940;
+    background: var(--rc-surface-soft);
+    color: var(--rc-text);
     padding: 14px;
     border-radius: 9px;
     font-size: 13px;
@@ -162,26 +161,26 @@
 
 /* Professional summary */
 .rc-ai-summary {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 18px;
     padding: 26px;
     margin: 12px 0 20px;
 }
 
 .rc-ai-headline {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 22px;
     font-weight: 700;
     line-height: 1.4;
     margin-bottom: 24px;
     padding-bottom: 20px;
-    border-bottom: 1px solid #e0e7df;
+    border-bottom: 1px solid var(--rc-border);
     overflow-wrap: anywhere;
 }
 
 .rc-ai-summary p {
-    color: #344940;
+    color: var(--rc-text);
     font-size: 15px;
     line-height: 1.9;
     margin: 0;
@@ -191,7 +190,7 @@
 
 .rc-ai-word-count {
     font-size: 11px;
-    color: #68776f;
+    color: var(--rc-muted);
     margin-top: 18px;
 }
 
@@ -237,30 +236,36 @@
 /* Preview container */
 [class*="st-key-ai_preview_"]
 [data-testid="stExpander"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 14px;
     overflow: hidden;
 }
 
 /* Preview heading */
 [class*="st-key-ai_preview_"] summary {
-    background: #f5f7f4;
-    color: #192c27;
+    background: var(--rc-surface-soft);
+    color: var(--rc-text);
     padding: 16px 20px;
     font-weight: 600;
     font-size: 14px;
 }
 
+[class*="st-key-ai_preview_"] summary p {
+    color: inherit;
+}
+
 /* Preview content */
 [class*="st-key-ai_preview_"]
 [data-testid="stExpanderDetails"] {
+    background: var(--rc-surface);
+    color: var(--rc-text);
     padding: 20px;
 }
 
 /* Information labels */
 [class*="st-key-ai_preview_"] strong {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
@@ -270,9 +275,9 @@
 /* Information values */
 [class*="st-key-ai_preview_"]
 [data-testid="stText"] {
-    color: #192c27;
-    background: #f5f7f4;
-    border: 1px solid #e0e7df;
+    color: var(--rc-text);
+    background: var(--rc-surface-soft);
+    border: 1px solid var(--rc-border);
     border-radius: 8px;
     padding: 10px 14px;
     font-size: 13px;

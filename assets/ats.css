@@ -1,14 +1,13 @@
-
 /* ATS hero */
 .rc-ats-hero {
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 30px;
     margin: 12px 0;
 }
 
 .rc-ats-label {
-    color: #d8ffab;
+    color: var(--rc-accent);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.8px;
@@ -30,7 +29,7 @@
     height: 158px;
     border-radius: 50%;
     background: conic-gradient(
-        #d8ffab var(--ats-score),
+        var(--rc-accent) var(--ats-score),
         #42594c 0
     );
 }
@@ -43,7 +42,7 @@
     width: 138px;
     height: 138px;
     border-radius: 50%;
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
 }
 
 .rc-ats-score {
@@ -84,7 +83,7 @@
 }
 
 .rc-ats-version {
-    color: #d8ffab;
+    color: var(--rc-accent);
     font-size: 10px;
     letter-spacing: 1px;
     margin-top: 20px;
@@ -104,8 +103,8 @@
 }
 
 .st-key-ats_metrics [data-testid="stMetric"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 14px;
     padding: 18px;
     min-height: 100px;
@@ -113,8 +112,8 @@
 
 /* Score breakdown */
 .rc-ats-breakdown-card {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 24px;
 }
@@ -133,26 +132,26 @@
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 10px;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 13px;
 }
 
 .rc-ats-breakdown-label strong {
-    color: #557568;
+    color: var(--rc-green);
     font-weight: 700;
 }
 
 .rc-ats-progress-track {
     width: 100%;
     height: 8px;
-    background: #eaf0e8;
+    background: var(--rc-track);
     border-radius: 20px;
     overflow: hidden;
 }
 
 .rc-ats-progress-track > div {
     height: 100%;
-    background: #557568;
+    background: var(--rc-green);
     border-radius: 20px;
 }
 
@@ -162,7 +161,7 @@
     align-items: flex-start;
     gap: 12px;
     padding: 12px 4px;
-    border-bottom: 1px solid #edf0eb;
+    border-bottom: 1px solid var(--rc-border);
 }
 
 .rc-ats-check-passed,
@@ -178,13 +177,13 @@
 }
 
 .rc-ats-check-passed {
-    color: #356746;
-    background: #e8f2e3;
+    color: var(--rc-green);
+    background: var(--rc-success-surface);
 }
 
 .rc-ats-check-improve {
-    color: #956721;
-    background: #fff3da;
+    color: var(--rc-warning, var(--rc-text));
+    background: var(--rc-warning-surface);
 }
 
 .rc-ats-check-info {
@@ -194,20 +193,20 @@
 
 .rc-ats-check-info strong {
     display: block;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 13px;
 }
 
 .rc-ats-check-info small {
     display: block;
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 12px;
     line-height: 1.6;
     margin-top: 5px;
 }
 
 .rc-ats-check-points {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 12px;
     font-weight: 700;
     white-space: nowrap;
@@ -215,8 +214,8 @@
 
 /* Recommendations */
 .rc-ats-recommendation {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 13px;
     padding: 18px;
     margin-bottom: 8px;
@@ -232,7 +231,7 @@
 }
 
 .rc-ats-recommendation-top small {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 11px;
 }
 
@@ -247,35 +246,35 @@
 }
 
 .rc-ats-priority-high {
-    background: #fceeee;
-    color: #a34d4d;
+    background: var(--rc-error-surface);
+    color: var(--rc-error, var(--rc-text));
 }
 
 .rc-ats-priority-medium {
-    background: #fff3da;
-    color: #956721;
+    background: var(--rc-warning-surface);
+    color: var(--rc-warning, var(--rc-text));
 }
 
 .rc-ats-priority-low {
-    background: #edf4e8;
-    color: #557568;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
 }
 
 .rc-ats-recommendation-title {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 15px;
     font-weight: 700;
 }
 
 .rc-ats-recommendation-message {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 13px;
     line-height: 1.7;
     margin-top: 8px;
 }
 
 .rc-ats-recommendation-category {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 11px;
     font-weight: 600;
     margin-top: 12px;

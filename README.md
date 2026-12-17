@@ -717,3 +717,24 @@ in subsequent development milestones.
 - User-specific interview data access.
 - Interview performance progress tracking.
 - Responsive performance and interview history dashboards.
+
+### Phase 7 — Advanced Career Analytics and Reporting
+
+- Unified career analytics dashboard.
+- Aggregated statistics from multiple MySQL tables.
+- Interactive career activity charts.
+- Seven-day, thirty-day and ninety-day analytics filters.
+- Comparable interview performance tracking.
+- Rule-based personalized career recommendations.
+- AI-powered Career Action Center.
+- Centralized professional PDF generation.
+- Unified career intelligence PDF reports.
+- CSV analytics exports.
+- Structured JSON reports.
+- Optional inclusion of current AI career insights.
+- Spreadsheet formula injection protection.
+- In-memory document generation.
+- Privacy-conscious reporting.
+- Animated and responsive dashboard components.
+- Custom Light and Dark theme support.
+- Automated analytics, export and PDF validation tests.

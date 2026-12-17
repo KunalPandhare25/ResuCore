@@ -1,10 +1,17 @@
-import json
+
 from html import escape
 
 import streamlit as st
 
 from components.profile_results_ui import (
     render_professional_profile
+)
+from services.resume_report_service import (
+    build_resume_report_sections
+)
+
+from components.report_export_ui import (
+    render_report_downloads
 )
 
 from services.ats_service import analyze_ats
@@ -407,15 +414,11 @@ def render_intelligence_results(result):
             key="processed_resume_text"
         )
 
-    st.download_button(
-        "Download complete intelligence report",
-        data=json.dumps(
-            report,
-            indent=4,
-            ensure_ascii=False
-        ),
-        file_name="resucore_analysis.json",
-        mime="application/json",
-        use_container_width=True,
-        key="download_nlp_report"
-    )
+    render_report_downloads(
+        title="Resume Intelligence Report",
+        subtitle="Professional profile and ATS compatibility analysis",
+        sections=build_resume_report_sections(report),
+        scope="download_nlp_report",
+        file_stem="resucore_analysis",
+        json_data=report
+    )   

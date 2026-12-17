@@ -1,7 +1,7 @@
 /* Career history hero */
 .rc-ch-hero,
 .rc-ch-progress-hero {
-    background: #192c27;
+    background: var(--rc-brand, #192c27);
     border-radius: 20px;
     padding: 30px;
     margin: 14px 0 22px;
@@ -23,7 +23,7 @@
 }
 
 .rc-ch-eyebrow {
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 1.4px;
@@ -64,15 +64,15 @@
 }
 
 .rc-ch-metric {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 15px;
     padding: 20px;
     min-width: 0;
 }
 
 .rc-ch-label {
-    color: #557568;
+    color: var(--rc-green);
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 0.8px;
@@ -82,7 +82,7 @@
 
 .rc-ch-metric strong {
     display: block;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 28px;
     font-weight: 750;
     line-height: 1.3;
@@ -91,7 +91,7 @@
 
 .rc-ch-metric small {
     display: block;
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 11px;
     line-height: 1.6;
     margin-top: 8px;
@@ -107,7 +107,7 @@
 }
 
 .rc-ch-progress-top strong {
-    color: #d8ffab;
+    color: var(--rc-accent, #d8ffab);
     font-size: 34px;
     font-weight: 750;
 }
@@ -127,37 +127,38 @@
 
 .rc-ch-progress-track > div {
     height: 100%;
-    background: #d8ffab;
+    background: var(--rc-accent, #d8ffab);
     border-radius: 20px;
 }
 
 /* Next milestone */
 .rc-ch-next {
-    background: #edf4e8;
-    border: 1px solid #dce8d7;
-    border-left: 4px solid #557568;
+    background: var(--rc-success-surface);
+    border: 1px solid var(--rc-border);
+    border-left: 4px solid var(--rc-green);
     border-radius: 13px;
     padding: 20px;
     margin: 16px 0 22px;
 }
 
 .rc-ch-next strong {
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 18px;
     font-weight: 700;
     overflow-wrap: anywhere;
 }
 
 .rc-ch-next p {
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 12px;
     margin: 10px 0 0;
 }
 
 /* Saved career report cards */
 [class*="st-key-career_history_card_"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 15px;
     padding: 18px;
     margin-bottom: 8px;
@@ -178,7 +179,7 @@
 
 .rc-ch-report-info strong {
     display: block;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 18px;
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -186,16 +187,16 @@
 
 .rc-ch-report-info small {
     display: block;
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 11px;
     line-height: 1.6;
     margin-top: 8px;
 }
 
 .rc-ch-report-score {
-    color: #557568;
-    background: #edf4e8;
-    border: 1px solid #dce8d7;
+    color: var(--rc-green);
+    background: var(--rc-success-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 17px;
@@ -205,8 +206,9 @@
 
 /* Save career report panel */
 [class*="_career_save_panel"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 15px;
     padding: 20px;
     margin: 14px 0;
@@ -214,8 +216,9 @@
 
 /* Learning milestone cards */
 [class*="st-key-roadmap_"][class*="_milestone"] {
-    background: #ffffff;
-    border: 1px solid #e0e7df;
+    background: var(--rc-surface);
+    color: var(--rc-text);
+    border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 20px;
     margin: 10px 0;
@@ -230,8 +233,8 @@
 .rc-ch-week-number {
     display: grid;
     place-items: center;
-    background: #192c27;
-    color: #d8ffab;
+    background: var(--rc-brand, #192c27);
+    color: var(--rc-accent, #d8ffab);
     width: 46px;
     height: 46px;
     border-radius: 12px;
@@ -247,7 +250,7 @@
 
 .rc-ch-week-info strong {
     display: block;
-    color: #192c27;
+    color: var(--rc-text);
     font-size: 16px;
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -255,7 +258,7 @@
 
 .rc-ch-week-info small {
     display: block;
-    color: #68776f;
+    color: var(--rc-muted);
     font-size: 11px;
     margin-top: 6px;
 }
@@ -269,13 +272,13 @@
 }
 
 .rc-ch-complete {
-    background: #e5efdf;
-    color: #355846;
+    background: var(--rc-success-surface);
+    color: var(--rc-green);
 }
 
 .rc-ch-pending {
-    background: #fff0dc;
-    color: #956721;
+    background: var(--rc-warning-surface);
+    color: var(--rc-warning);
 }
 
 /* Topic chips */
@@ -287,9 +290,9 @@
 }
 
 .rc-ch-chip {
-    background: #edf4e8;
-    border: 1px solid #dce8d7;
-    color: #355846;
+    background: var(--rc-success-surface);
+    border: 1px solid var(--rc-border);
+    color: var(--rc-green);
     border-radius: 20px;
     padding: 7px 12px;
     font-size: 12px;

@@ -1,13 +1,6 @@
 /* Performance theme */
 
 .st-key-interview_performance {
-    --ip-dark: #192c27;
-    --ip-lime: #d8ffab;
-    --ip-green: #477460;
-    --ip-muted: #718079;
-    --ip-border: #e0e7e2;
-    --ip-white: #ffffff;
-
     font-family: inherit;
     min-width: 0;
 }
@@ -26,14 +19,14 @@
 
 .rc-ip-section-heading h2 {
     margin: 0;
-    color: var(--ip-dark);
+    color: var(--rc-text);
     font-size: 28px;
     font-weight: 750;
     letter-spacing: -1px;
 }
 
 .rc-ip-section-heading p {
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     margin: 8px 0 0;
     font-size: 14px;
 }
@@ -46,7 +39,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 28px;
-    background: var(--ip-dark);
+    background: var(--rc-brand, #192c27);
     border-radius: 22px;
     padding: 34px;
     color: white;
@@ -94,7 +87,7 @@
 }
 
 .rc-ip-hero-score strong {
-    color: var(--ip-lime);
+    color: var(--rc-accent);
     font-size: 44px;
     font-weight: 750;
     letter-spacing: -2px;
@@ -119,21 +112,21 @@
 }
 
 .rc-ip-metric {
-    background: var(--ip-white);
-    border: 1px solid var(--ip-border);
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 16px;
     padding: 20px;
     min-width: 0;
 }
 
 .rc-ip-metric-label {
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     font-size: 13px;
     font-weight: 600;
 }
 
 .rc-ip-metric-value {
-    color: var(--ip-dark);
+    color: var(--rc-text);
     font-size: clamp(25px, 3vw, 34px);
     font-weight: 750;
     letter-spacing: -1.5px;
@@ -141,7 +134,7 @@
 }
 
 .rc-ip-metric-caption {
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     font-size: 11px;
     line-height: 1.5;
 }
@@ -151,8 +144,8 @@
 
 .rc-ip-coverage {
     padding: 18px 22px;
-    background: #edf3ed;
-    border: 1px solid var(--ip-border);
+    background: var(--rc-surface-soft);
+    border: 1px solid var(--rc-border);
     border-radius: 14px;
 }
 
@@ -162,7 +155,7 @@
     align-items: center;
     gap: 12px;
     margin-bottom: 12px;
-    color: var(--ip-dark);
+    color: var(--rc-text);
     font-size: 14px;
 }
 
@@ -172,7 +165,7 @@
 
 .rc-ip-track {
     height: 8px;
-    background: #e3ebe5;
+    background: var(--rc-track);
     border-radius: 20px;
     overflow: hidden;
 }
@@ -181,7 +174,7 @@
     height: 100%;
     background: linear-gradient(
         90deg,
-        #416e57,
+        var(--rc-green),
         #9fcf7b
     );
     border-radius: 20px;
@@ -192,18 +185,18 @@
 /* General panels */
 
 .rc-ip-panel {
-    background: var(--ip-white);
-    border: 1px solid var(--ip-border);
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     padding: 25px;
     border-radius: 18px;
     margin: 8px 0;
-    color: var(--ip-dark);
+    color: var(--rc-text);
 }
 
 .rc-ip-panel h3,
 .rc-ip-insight h3,
 .rc-ip-plan-card h3 {
-    color: var(--ip-dark);
+    color: var(--rc-text);
     font-size: 18px;
     font-weight: 700;
     letter-spacing: -0.4px;
@@ -211,7 +204,7 @@
 }
 
 .rc-ip-muted {
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     font-size: 13px;
     line-height: 1.7;
     margin: 0 0 16px;
@@ -235,15 +228,15 @@
 }
 
 .rc-ip-category {
-    background: #f6f9f6;
-    border: 1px solid var(--ip-border);
+    background: var(--rc-surface-soft);
+    border: 1px solid var(--rc-border);
     border-radius: 13px;
     padding: 18px;
 }
 
 .rc-ip-category-caption {
     font-size: 12px;
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     margin-top: 12px;
 }
 
@@ -263,13 +256,13 @@
 }
 
 .rc-ip-strength {
-    background: #eff7eb;
-    border: 1px solid #dcebd7;
+    background: var(--rc-success-surface);
+    border: 1px solid var(--rc-border);
 }
 
 .rc-ip-development {
-    background: #faf6eb;
-    border: 1px solid #ece3ce;
+    background: var(--rc-warning-surface);
+    border: 1px solid var(--rc-border);
 }
 
 .rc-ip-insight-icon {
@@ -285,13 +278,13 @@
 }
 
 .rc-ip-strength .rc-ip-insight-icon {
-    background: #d8ebd0;
-    color: #316641;
+    background: var(--rc-surface-soft);
+    color: var(--rc-green);
 }
 
 .rc-ip-development .rc-ip-insight-icon {
-    background: #f1e6cc;
-    color: #96712d;
+    background: var(--rc-warning-surface);
+    color: var(--rc-warning);
 }
 
 .rc-ip-insight-item {
@@ -299,9 +292,9 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px;
-    color: var(--ip-dark);
+    color: var(--rc-text);
     padding: 12px 0;
-    border-bottom: 1px solid rgba(25, 44, 39, 0.08);
+    border-bottom: 1px solid var(--rc-border);
     font-size: 14px;
 }
 
@@ -313,7 +306,7 @@
 /* Learning priority cards */
 
 .rc-ip-priority {
-    border: 1px solid var(--ip-border);
+    border: 1px solid var(--rc-border);
     border-radius: 12px;
     margin-top: 12px;
     overflow: hidden;
@@ -324,7 +317,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    background: #f7f9f7;
+    background: var(--rc-surface-soft);
     cursor: pointer;
     padding: 18px;
     list-style: none;
@@ -336,19 +329,19 @@
 
 .rc-ip-priority summary small {
     display: block;
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     font-size: 11px;
     margin-bottom: 5px;
 }
 
 .rc-ip-priority summary strong {
-    color: var(--ip-dark);
+    color: var(--rc-text);
     font-size: 15px;
 }
 
 .rc-ip-priority-score {
-    color: #96712d;
-    background: #f3ead5;
+    color: var(--rc-warning);
+    background: var(--rc-warning-surface);
     border-radius: 8px;
     padding: 8px 12px;
     font-weight: 700;
@@ -357,12 +350,12 @@
 
 .rc-ip-priority-body {
     padding: 20px;
-    border-top: 1px solid var(--ip-border);
+    border-top: 1px solid var(--rc-border);
 }
 
 .rc-ip-priority-body h4,
 .rc-ip-day-body h4 {
-    color: var(--ip-dark);
+    color: var(--rc-text);
     font-size: 14px;
     font-weight: 700;
     margin: 0 0 8px;
@@ -378,7 +371,7 @@
 .rc-ip-priority-body li,
 .rc-ip-recommendations li,
 .rc-ip-plan-card li {
-    color: #47574e;
+    color: var(--rc-text);
     font-size: 14px;
     line-height: 1.7;
     margin-bottom: 8px;
@@ -389,15 +382,15 @@
 /* AI generation panel */
 
 .st-key-interview_improvement_panel {
-    background: #ffffff;
-    border: 1px solid var(--ip-border);
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 18px;
     padding: 26px;
     margin-top: 12px;
 }
 
 .rc-ip-generation-heading h2 {
-    color: var(--ip-dark);
+    color: var(--rc-text);
     font-size: 23px;
     font-weight: 750;
     letter-spacing: -0.6px;
@@ -406,7 +399,7 @@
 
 .rc-ip-generation-heading p {
     font-size: 14px;
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     margin: 8px 0 14px;
 }
 
@@ -414,15 +407,15 @@
 /* Readable privacy preview */
 
 .rc-ip-preview {
-    background: #f7f9f7;
+    background: var(--rc-surface-soft);
     padding: 18px;
     border-radius: 12px;
-    border: 1px solid var(--ip-border);
+    border: 1px solid var(--rc-border);
 }
 
 .rc-ip-preview-field {
     padding: 10px 0;
-    border-bottom: 1px solid #e2e8e3;
+    border-bottom: 1px solid var(--rc-border);
 }
 
 .rc-ip-preview-field:last-child {
@@ -431,7 +424,7 @@
 
 .rc-ip-preview-label {
     display: block;
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     font-weight: 600;
     font-size: 12px;
     margin-bottom: 6px;
@@ -440,7 +433,7 @@
 .rc-ip-preview-value {
     font-size: 14px;
     line-height: 1.6;
-    color: var(--ip-dark);
+    color: var(--rc-text);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
@@ -457,7 +450,7 @@
 /* Improvement plan heading */
 
 .rc-ip-plan-intro {
-    background: var(--ip-dark);
+    background: var(--rc-brand, #192c27);
     color: white;
     padding: 28px;
     border-radius: 18px;
@@ -473,7 +466,7 @@
 }
 
 .rc-ip-plan-duration {
-    color: var(--ip-lime);
+    color: var(--rc-accent);
     font-size: 13px;
     font-weight: 600;
     margin-bottom: 14px;
@@ -497,8 +490,8 @@
 }
 
 .rc-ip-day {
-    background: white;
-    border: 1px solid var(--ip-border);
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     border-radius: 15px;
     overflow: hidden;
 }
@@ -519,7 +512,7 @@
 .rc-ip-day summary::after {
     content: "+";
     margin-left: auto;
-    color: var(--ip-green);
+    color: var(--rc-green);
     font-size: 23px;
     flex-shrink: 0;
 }
@@ -534,8 +527,8 @@
     justify-content: center;
     width: 44px;
     height: 44px;
-    background: var(--ip-dark);
-    color: var(--ip-lime);
+    background: var(--rc-brand, #192c27);
+    color: var(--rc-accent);
     border-radius: 12px;
     font-size: 16px;
     font-weight: 700;
@@ -550,32 +543,32 @@
 .rc-ip-day-title small {
     display: block;
     font-size: 11px;
-    color: var(--ip-muted);
+    color: var(--rc-muted);
     margin-bottom: 4px;
 }
 
 .rc-ip-day-title strong {
-    color: var(--ip-dark);
+    color: var(--rc-text);
     font-size: 16px;
 }
 
 .rc-ip-day-body {
-    border-top: 1px solid var(--ip-border);
+    border-top: 1px solid var(--rc-border);
     padding: 22px;
 }
 
 .rc-ip-day-body p {
     font-size: 14px;
     line-height: 1.8;
-    color: #47574e;
+    color: var(--rc-text);
     margin: 0 0 18px;
     overflow-wrap: anywhere;
 }
 
 .rc-ip-checkpoint {
-    background: #eff6e9;
+    background: var(--rc-success-surface);
     padding: 15px;
-    border-left: 3px solid #79a567;
+    border-left: 3px solid var(--rc-green);
     border-radius: 8px;
 }
 
@@ -593,8 +586,8 @@
 }
 
 .rc-ip-plan-card {
-    background: white;
-    border: 1px solid var(--ip-border);
+    background: var(--rc-surface);
+    border: 1px solid var(--rc-border);
     padding: 22px;
     border-radius: 15px;
 }
@@ -604,7 +597,7 @@
 
 .rc-ip-priority summary:focus-visible,
 .rc-ip-day summary:focus-visible {
-    outline: 2px solid var(--ip-green);
+    outline: 2px solid var(--rc-green);
     outline-offset: -3px;
 }
 

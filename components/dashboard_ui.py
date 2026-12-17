@@ -49,6 +49,22 @@ from modules.mock_interview import (
     render_mock_interview
 )
 
+from components.analytics_ui import (
+    render_analytics_dashboard
+)
+
+from components.trends_ui import (
+    render_career_trends
+)
+
+from components.career_action_ui import (
+    render_career_action_center
+)
+
+from components.career_export_ui import (
+    render_career_exports
+)
+
 # Dashboard header
 def render_dashboard_header(user):
 
@@ -570,6 +586,23 @@ def render_dashboard_career_progress(user):
 def render_overview(user):
 
     render_dashboard_header(user)
+    
+    render_analytics_dashboard(
+        user["user_id"]
+    )
+    
+    render_career_action_center(
+        user["user_id"]
+    )   
+    render_career_trends(
+        user["user_id"]
+    )
+    
+    render_career_exports(
+        user["user_id"]
+    )
+        
+
 
     render_career_intelligence_metrics(user)
     
