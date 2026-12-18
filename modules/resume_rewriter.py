@@ -57,18 +57,13 @@ def render_rewriter_header():
     st.html("""
         <div class="rc-rw-hero">
 
-            <div class="rc-rw-eyebrow">
-                05 / AI WRITING INTELLIGENCE
-            </div>
-
             <div class="rc-rw-title">
                 Make every word count.
             </div>
 
             <div class="rc-rw-description">
-                Transform your professional experience
-                into clear, compelling and
-                opportunity-focused content.
+                Refine your resume content and tailor your
+                experience to your target role.
             </div>
 
         </div>

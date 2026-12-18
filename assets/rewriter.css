@@ -286,3 +286,11 @@
         font-size: 12px;
     }
 }
+
+/* Preserve resume content formatting */
+.rc-rw-content,
+.rc-rw-preview-value {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}

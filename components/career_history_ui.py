@@ -480,7 +480,7 @@ def render_saved_career_report(
 
     st.download_button(
 
-        "Download saved career report",
+        "Download saved career report (JSON)",
 
         data=json.dumps(
             report,
@@ -495,7 +495,7 @@ def render_saved_career_report(
 
         mime="application/json",
 
-        key=f"{scope}_download",
+        key=f"{scope}_full_report_download",
 
         use_container_width=True
     )
@@ -767,6 +767,8 @@ def render_career_history():
 
         horizontal=True,
 
+        label_visibility="collapsed",
+
         key="career_history_view"
     )
 
@@ -852,6 +854,10 @@ def render_career_history():
     st.caption(
         f"{len(filtered)} career report(s)"
     )
+
+    if not filtered:
+
+        st.info("No reports match your search or filters.")
 
     for record in filtered:
 

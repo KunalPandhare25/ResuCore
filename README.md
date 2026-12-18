@@ -1,740 +1,469 @@
-
 # ResuCore
 
-### AI-Powered Career Intelligence Platform
+**AI-powered career intelligence platform**
 
-ResuCore is a career intelligence platform designed to help job seekers understand their resumes, identify skill gaps, evaluate job compatibility and prepare for career opportunities.
+ResuCore is a Python-based application that helps job seekers understand their resumes, evaluate their alignment with job opportunities, identify learning priorities and prepare for interviews. It combines rule-based natural language processing, local semantic similarity, optional Google Gemini integration and persistent career development history in a single workspace.
 
-The application combines Python, Streamlit, MySQL, Natural Language Processing and planned Generative AI capabilities into a centralized career development workspace.
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-UI-FF4B4B?logo=streamlit&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Authentication-009688?logo=fastapi&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?logo=mysql&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-668%20passed-2E7D32)
+
+ResuCore is a portfolio project designed for local use. Core resume analysis and career assessment features work without a Gemini API key; generative AI features require a configured Gemini account and an internet connection.
+
+## Contents
+
+- [Features](#features)
+- [Application screenshots](#application-screenshots)
+- [How the intelligence engines work](#how-the-intelligence-engines-work)
+- [Technology stack](#technology-stack)
+- [Architecture](#architecture)
+- [Getting started](#getting-started)
+- [Using the application](#using-the-application)
+- [Testing](#testing)
+- [Security and privacy](#security-and-privacy)
+- [Performance](#performance)
+- [Limitations and future improvements](#limitations-and-future-improvements)
 
 ## Features
 
-### Implemented
+| Module | Capabilities |
+| --- | --- |
+| **Resume Analyzer** | PDF and DOCX parsing, contact and section extraction, skill recognition, structured professional profiles, heuristic ATS assessment, optional AI feedback and professional summary generation |
+| **Job Matcher** | Resume-to-job comparison, keyword matching, lexical similarity, semantic similarity, compatibility breakdown and skill recommendations |
+| **Career Gap Analyzer** | Skill gap analysis, development priorities and optional AI-generated learning roadmaps with weekly milestone tracking |
+| **Mock Interview** | AI-generated technical, HR, behavioral, project-based and mixed interviews; answer evaluation, performance analysis, interview history and improvement plans |
+| **Resume Rewriter** | AI-assisted professional summaries, bullet points, projects and job-specific tailoring, with editable results and TXT/JSON downloads |
+| **Career Paths** | Ranked recommendations using technical skills, professional skills, interests and work preferences; optional personalized AI guidance |
+| **Reality Check** | Self-assessment of career expectations, technical preparation, practical experience, interview preparation and realistic study timelines |
+| **Job Readiness** | Job-specific preparation indicators, explainable dimension scores and development recommendations |
 
-- User registration and login
-- Secure password hashing using bcrypt
-- MySQL database integration
-- Automatic login after registration
-- Session-based authentication
-- Protected application workspace
-- Personalized dashboard
-- Module navigation
-- User profile
-- Responsive desktop, tablet and mobile interface
-- Custom forest-green and lime design system
+### Dashboard and career management
 
-### Planned Intelligence Modules
+- Personalized overview with career activity, aggregate statistics and recent resume analysis.
+- Persistent resume, job match, AI generation, career report and interview history.
+- User-specific search, filters, report retrieval and deletion.
+- Career development trends, roadmap completion tracking and comparable assessment history.
+- Career Action Center with rule-based recommendations and optional AI insights.
+- Career snapshot exports in PDF, CSV and JSON, plus module-specific downloads.
+- Forest-green and lime interface with light and dark themes.
 
-- Resume Analyzer
-- Job Matcher
-- Career Gap Analyzer
-- AI Mock Interview
-- Resume Rewriter
-- Career Path Predictor
-- Resume Reality Check
-- Job Readiness Assessment
+### Authentication
 
-## Technology Stack
+- Registration and login with bcrypt password hashing.
+- Dedicated FastAPI authentication gateway.
+- Cookie-based persistent sessions, server-side session records and expiration checks.
+- Browser refresh authentication and restoration of the selected workspace page.
+- Persistent failed-login protection, CSRF validation and logout/session revocation.
+- Password-reset and password-change service components; the email recovery workflow is not available as an end-to-end feature.
 
-| Technology | Purpose |
-|---|---|
-| Python | Application logic |
-| Streamlit | User interface |
-| MySQL | Database |
-| bcrypt | Password hashing |
-| python-dotenv | Environment configuration |
-| HTML and CSS | Custom interface styling |
-| Gemini AI | Planned AI integration |
-| NLP | Planned resume intelligence |
+## Application screenshots
 
-## Application Architecture
+ResuCore includes light and dark workspaces. These screenshots show the local application interface.
 
-User Interface
-    |
-Application Components
-    |
-Service Layer
-    |
-Repository Layer
-    |
-MySQL Database
+### Authentication
 
-The application follows a modular architecture to separate user interface, application logic and database operations.
+| Login | Registration |
+| --- | --- |
+| ![Login page](screenshots/login.png) | ![Registration page](screenshots/registration.png) |
 
-## Installation
+### Overview dashboard
 
-Clone the repository after it has been published.
+| Light theme | Dark theme |
+| --- | --- |
+| [![Light dashboard](screenshots/dashboard-light.png)](screenshots/dashboard-light.png) | [![Dark dashboard](screenshots/dashboard-dark.png)](screenshots/dashboard-dark.png) |
 
-Create a Python virtual environment:
+### Career intelligence modules
 
-    python -m venv venv
+<details>
+<summary><strong>Resume Analyzer and Job Matcher</strong></summary>
 
-Activate the environment on Windows:
+#### Resume Analyzer
 
-    .\venv\Scripts\Activate.ps1
+![Resume Analyzer](screenshots/resume-analyzer.png)
 
-Install dependencies:
+#### Job Matcher
 
-    python -m pip install -r requirements.txt
+![Job Matcher](screenshots/job-matcher.png)
 
-Create a MySQL database named resucore_db.
+</details>
 
-Configure environment variables using .env.example as a reference.
+<details>
+<summary><strong>Career Gap Analyzer and Mock Interview</strong></summary>
 
-Initialize the required database tables using the project's database setup scripts.
+#### Career Gap Analyzer
 
-Run the application:
+![Career Gap Analyzer](screenshots/career-gap-analyzer.png)
 
-    python -m streamlit run app.py
+#### Mock Interview configuration
 
-## Development Roadmap
+![Mock Interview](screenshots/mock-interview.png)
 
-- Phase 1: Application Foundation
-- Phase 2: Resume Parsing and NLP
-- Phase 3: ATS Analysis and Job Matching
-- Phase 4: Gemini AI Integration
-- Phase 5: Career Intelligence
-- Phase 6: AI Mock Interview
-- Phase 7: Testing and Deployment
+</details>
 
-## Security
+<details>
+<summary><strong>Resume Rewriter and Career Paths</strong></summary>
 
-- Password hashing using bcrypt
-- Environment-based credential management
-- Session-based authentication
-- Protected application navigation
-- Sensitive files excluded from version control
+#### Resume Rewriter
 
-## Project Status
+![Resume Rewriter](screenshots/resume-rewriter.png)
 
-Under active development.
+#### Career Paths
 
-The application foundation and navigation are implemented. Resume analysis and AI-powered modules are currently under development.
+![Career Paths](screenshots/career-paths.png)
 
-## Developer
+</details>
 
-Kunal Pandhare
+<details>
+<summary><strong>Reality Check and Job Readiness</strong></summary>
 
-## Project Purpose
+#### Reality Check
 
-ResuCore is being developed as a practical career intelligence project focused on real-world problem solving, modular software architecture, AI integration and modern application development.
+![Reality Check](screenshots/reality-check.png)
 
+#### Job Readiness
 
+![Job Readiness](screenshots/job-readiness.png)
 
-## Phase 2 — Resume Parsing and NLP
+</details>
 
-ResuCore includes a modular resume processing engine
-that converts unstructured resume documents into
-structured professional profiles.
+<details>
+<summary><strong>Profile and History</strong></summary>
 
-### Resume Processing Features
+![Profile and History](screenshots/profile-history.png)
 
-- PDF and DOCX resume uploads
-- File type and size validation
-- PDF text extraction using PyMuPDF
-- DOCX paragraph and table extraction
-- Unicode text normalization
-- Contact information extraction using regex
-- Resume section identification
-- spaCy-based NLP processing
-- Categorized skill recognition
-- Technical and soft skill identification
-- Candidate name and headline identification
-- Education and qualification extraction
-- Experience and internship grouping
-- Project and technology identification
-- Certification and language extraction
-- Profile information coverage
-- Structured JSON report export
+</details>
 
-### Resume History and Persistence
+## How the intelligence engines work
 
-- MySQL-based analysis storage
-- User-specific resume history
-- SHA-256-based duplicate prevention
-- Previously saved analysis retrieval
-- Resume history search
-- Saved analysis deletion with confirmation
-- Dynamic dashboard statistics
-- Recent resume activity
+### Resume processing and NLP
 
-### Additional Technologies
+1. Validate and extract text from PDF or DOCX documents.
+2. Normalize extracted text and identify common resume sections and contact information.
+3. Recognize technical and soft skills using spaCy and a curated skill knowledge base.
+4. Build structured profile information, text statistics and ATS-related observations.
+5. Present results and let the user choose whether to save the analysis.
 
-| Technology | Purpose |
-|---|---|
-| PyMuPDF | PDF document parsing |
-| python-docx | Word document parsing |
-| spaCy | Natural language processing |
-| Regular Expressions | Pattern extraction |
-| SHA-256 | Document fingerprinting |
-| JSON | Structured analysis storage |
-| pytest | Automated testing |
+A SHA-256 document fingerprint helps prevent duplicate saved analyses. The ATS assessment is a heuristic review of resume characteristics, not a score produced by a commercial applicant tracking system.
 
-### Privacy
+### Multi-engine job matching
 
-Resume analysis is saved only when the authenticated
-user explicitly chooses to save it. Saved analysis
-records are associated with their owner's account.
+| Engine | Technique | Default weight |
+| --- | --- | ---: |
+| Keyword matching | Python set operations over recognized skills | 50% |
+| Lexical similarity | TF-IDF vectorization and cosine similarity | 20% |
+| Semantic similarity | Sentence Transformers embeddings and cosine similarity | 30% |
 
-### Current Limitations
+The semantic engine uses `all-MiniLM-L6-v2` to generate 384-dimensional embeddings. Inference runs locally on the application host using CPU resources. The pretrained model may need to be downloaded on first use.
 
-The resume intelligence engine uses rule-based NLP
-and heuristic information extraction. Extracted
-information may require manual verification.
+The overall compatibility engine normalizes available weights when an optional engine is unavailable and identifies partial evaluations. At least two available engines are required for an overall estimate. A missing skill means it was not detected, not that the candidate definitively lacks it.
 
-Profile information coverage is not an ATS score.
-ATS evaluation and semantic job matching will be
-implemented in the next development phase.
+### Career path alignment
 
-
-
-## Job Compatibility Intelligence
-
-ResuCore provides a multi-engine resume-to-job
-comparison system that evaluates recognized skills,
-lexical similarity and contextual meaning.
-
-### Key Features
-
-- Job description processing using NLP
-- Technical and soft skill extraction
-- Keyword matching using Python set operations
-- TF-IDF vectorization and cosine similarity
-- Semantic matching using Sentence Transformers
-- Weighted job compatibility scoring
-- Technical and professional skill gap detection
-- Personalized improvement recommendations
-- Downloadable JSON matching reports
-- Persistent MySQL job comparison history
-- User-specific data isolation
-- Duplicate comparison prevention
-- Dynamic career intelligence dashboard
-
-### Matching Engines
-
-| Engine | Weight |
-|---|---:|
-| Keyword matching | 50% |
-| Lexical similarity | 20% |
-| Semantic similarity | 30% |
-
-When an optional engine is unavailable, its weight
-is redistributed among the available engines.
-Partial evaluations are explicitly identified.
-
-At least two available engines are required for
-an overall compatibility estimate.
-
-### Semantic Model
-
-The application integrates the pretrained
-all-MiniLM-L6-v2 Sentence Transformer model.
-
-The model generates 384-dimensional embeddings
-for contextual text comparison.
-
-Semantic inference runs locally on the application
-server. Internet access is initially required
-to download model files.
-
-### Database Integration
-
-Job comparisons are stored in the job_matches
-table and associated with saved resume analyses.
-
-Parameterized SQL queries and ownership checks
-restrict access to authenticated user records.
-
-SHA-256 fingerprints prevent duplicate job
-comparisons for the same saved resume.
-
-Deleting a resume analysis also deletes its
-associated job comparisons.
-
-### Limitations
-
-ResuCore provides heuristic resume evaluation
-and job compatibility estimates.
-
-Scores are not official ATS scores, hiring
-probabilities or verified eligibility assessments.
-
-Skills not detected in a resume do not necessarily
-indicate that the candidate lacks those skills.
-
-
-## Generative AI Resume Intelligence
-
-ResuCore integrates Google Gemini through the
-official Google Gen AI Python SDK.
-
-The generative AI service complements the existing
-NLP, ATS scoring and semantic matching engines.
-
-### AI Resume Feedback
-
-- Personalized resume assessment
-- Professional strength identification
-- Prioritized improvement recommendations
-- ATS improvement explanations
-- Actionable career development suggestions
-- Downloadable JSON feedback reports
-
-### Professional Summary Generator
-
-- Target role customization
-- Professional writing style
-- Concise writing style
-- Fresher-friendly writing style
-- Technical writing style
-- Fact-preserving prompt instructions
-- Downloadable professional summaries
-
-### Privacy and Security
-
-- API keys stored in environment variables
-- User approval required before AI submission
-- Selected professional information instead of
-  complete raw resumes
-- User-visible AI request preview
-- JSON response validation
-- User-specific session state
-- Session-level request cooldown
-
-### Limitations
-
-AI-generated content may contain incorrect or
-unsupported statements.
-
-Users must verify all generated claims before
-using them in resumes or job applications.
-
-Automatic contact information redaction is not
-a complete anonymization solution.
-
-Gemini processes approved requests externally.
-Users should review applicable provider data
-processing terms before submitting personal data.
-
-
-## AI Resume Rewriter
-
-ResuCore includes a dedicated generative AI workspace
-for professional resume content improvement.
-
-### Smart Rewrite
-
-- Professional summary rewriting
-- Technical project description improvement
-- Work experience rewriting
-- Achievement and bullet point improvement
-- Five configurable writing styles
-- Paragraph and bullet point output formats
-- Manual and saved resume content selection
-
-### Job-Specific Resume Tailoring
-
-- Integration with saved job matching reports
-- Automatic loading of associated resume analyses
-- Job-specific terminology recommendations
-- Recognized skill awareness
-- Potential skill gap identification
-- Fact-preserving rewriting instructions
-
-### Writing Intelligence
-
-- Original and improved content comparison
-- Professional action verb suggestions
-- Writing improvement explanations
-- Editable AI-generated content
-- Downloadable TXT and JSON reports
-
-### Privacy and Security
-
-- User-visible professional information preview
-- Explicit approval before external AI requests
-- Contact information redaction
-- User-specific saved record access
-- Session-scoped generated results
-- Shared AI request cooldown
-- Structured AI response validation
-
-### Limitations
-
-Generated content must be manually reviewed.
-
-AI may introduce inaccurate or unsupported claims
-despite fact-preserving prompt instructions.
-
-Potential skill gaps represent skills not detected
-in the resume, rather than verified lack of ability.
-
-Generated rewriting results are session-based and
-are not currently stored in MySQL.
-
-## Structured AI Intelligence
-
-ResuCore integrates Gemini structured output
-using centralized JSON response schemas.
-
-### AI Architecture
-
-- Centralized AI configuration
-- Reusable prompt management
-- Provider-enforced structured responses
-- Application-level JSON validation
-- Fact-preserving generation instructions
-- User-approved professional data submission
-
-### AI Usage Management
-
-- Persistent per-user daily request limits
-- Atomic MySQL quota reservation
-- Shared quota across generative AI features
-- Request success and failure tracking
-- Reported input and output token statistics
-- Session-level generation cooldown
-
-### AI Generation History
-
-- Explicit user approval before permanent saving
-- Resume feedback history
-- Professional summary history
-- Smart rewriting history
-- Job-specific tailoring history
-- Editable resume content persistence
-- Search, view, download and delete functionality
-
-### Database Tables
-
-- ai_daily_usage
-- ai_requests
-- ai_generations
-
-### Security and Privacy
-
-- API credentials stored in environment variables
-- Parameterized SQL queries
-- User-specific data ownership checks
-- Common contact information redaction
-- Professional information preview
-- Raw prompts excluded from AI request history
-
-### Limitations
-
-AI responses require human review.
-
-Structured output validates response structure,
-not factual accuracy.
-
-Reported token statistics do not represent a
-complete billing statement.
-
-The daily request allowance is an application-level
-limit and does not replace provider-wide quotas.
-
-## Career Gap Analyzer
-
-ResuCore provides career development intelligence
-using existing resume-to-job comparison reports.
-
-### Features
-
-- Recognized skill coverage analysis
-- Technical and professional skill gap detection
-- Suggested learning priorities
-- User-confirmed learning requirements
-- Integration with saved job comparisons
-- Downloadable career gap analysis
-
-## Personalized Learning Roadmap
-
-- AI-generated personalized learning plans
-- Four, eight and twelve-week learning durations
-- Configurable weekly study hours
-- Project-based learning
-- Theory and practice
-- Interview-focused learning
-- Weekly practical tasks and checkpoints
-- Portfolio project suggestions
-- Learning success indicators
-
-### AI Integration
-
-Learning roadmap generation uses the existing
-centralized Gemini AI service, structured JSON
-schemas, persistent request quotas and token
-usage tracking.
-
-### Limitations
-
-Detected skill gaps do not establish an actual
-lack of professional proficiency.
-
-Learning recommendations are estimates and
-require user review.
-
-Roadmap completion does not guarantee mastery,
-job eligibility or employment.
-
-Generated career roadmaps are currently stored
-in session state and can be downloaded as JSON.
-
-## Career Path Intelligence
-
-ResuCore provides skill and preference-based
-career exploration through a structured
-career role knowledge base.
-
-### Career Path Predictor
-
-- Twelve curated career role profiles
-- Technical skill alignment
-- Professional skill alignment
-- Career interest matching
-- Work preference matching
-- Weighted career alignment scoring
-- Ranked career recommendations
-- Detailed alignment breakdowns
-- Potential development areas
-- Portfolio project suggestions
-
-### Career Alignment Weights
-
-| Dimension | Weight |
-|---|---:|
+| Dimension | Default weight |
+| --- | ---: |
 | Technical skills | 45% |
 | Professional skills | 15% |
 | Career interests | 30% |
 | Work preferences | 10% |
 
-Unavailable dimensions are excluded through
-proportional weight normalization.
+The curated career role knowledge base supplies example role profiles. Unavailable dimensions are handled through proportional weight normalization. The results are explainable recommendation estimates rather than predictions of hiring success.
 
-### Intelligent Career Recommendations
+### Generative AI
 
-- Personalized Gemini-powered career guidance
-- Career advantages and tradeoffs
-- Development opportunities
-- Career transition strategies
-- Thirty-day action plans
-- User-approved information sharing
-- Structured AI response validation
-- Persistent AI request usage tracking
-- Downloadable JSON reports
+Google Gemini is an optional complement to the local evaluation engines. The shared AI service provides:
 
-### Limitations
+- Centralized prompt construction, task-specific schemas and structured response validation.
+- Candidate information previews and explicit user approval before external requests.
+- Per-user persistent daily quotas, usage tracking and request cooldowns.
+- Configured request timeouts and retries for supported temporary failures.
+- Explicit saving of generated results and career reports.
 
-Career alignment scores are heuristic indicators.
+Generated content should be reviewed for accuracy before use. Structured output validation does not guarantee factual correctness.
 
-They are not scientifically validated aptitude
-tests or predictions of employment success.
+## Technology stack
 
-Career role profiles are curated examples
-rather than live labor market requirements.
+| Area | Technologies |
+| --- | --- |
+| Application | Python, Streamlit |
+| Authentication gateway | FastAPI, Uvicorn |
+| Database | MySQL, MySQL Connector/Python |
+| Authentication | bcrypt, persistent server-side sessions |
+| NLP | spaCy, regular expressions, JSON knowledge bases |
+| Similarity | scikit-learn, NumPy, Sentence Transformers, PyTorch CPU |
+| Generative AI | Google Gen AI SDK (Gemini) |
+| Document processing | PyMuPDF, python-docx |
+| Visualization | Streamlit charts, Plotly, custom HTML/CSS |
+| Reporting | ReportLab, JSON, CSV |
+| Configuration | python-dotenv |
+| Testing | pytest, unittest.mock |
 
-Generated recommendations require independent
-review before making career decisions.
+## Architecture
 
-Career reports are currently session-based.
+```mermaid
+flowchart TD
+    U[Browser] --> G[FastAPI authentication gateway]
+    U --> S[Streamlit workspace]
+    G --> A[Authentication and session services]
+    S --> A
+    S --> C[UI components and career modules]
+    C --> B[Business logic and analysis services]
+    B --> N[Local NLP and matching engines]
+    B --> R[Repository layer]
+    A --> R
+    R --> D[(MySQL)]
+    B -->|Optional, user-approved requests| AI[Google Gemini]
+    B --> E[PDF, CSV and JSON reports]
+```
 
-## Career Reality Check
+UI components focus on presentation. Service functions handle business rules, analysis and validation. Repository modules isolate SQL operations from application logic.
 
-ResuCore provides career expectation and preparation
-assessment through an explainable evaluation engine.
+### Project structure
 
-### Features
+```text
+ResuCore/
+├── app.py                     # Streamlit entry point
+├── auth_gateway.py            # FastAPI browser authentication gateway
+├── run.py                     # Single-command local launcher
+├── config.py                  # Application and database settings
+├── assets/                    # Theme, module stylesheets and favicon
+├── screenshots/               # Application previews for GitHub
+├── components/                # Reusable UI components
+├── modules/                   # Career intelligence workspaces
+├── services/                  # Business logic, analysis and AI services
+├── database/                  # Connections, repositories and SQL schema
+│   └── schema.sql
+├── data/                      # Skill and career role knowledge bases
+│   ├── skills.json
+│   └── career_roles.json
+├── utils/                     # Validation, security and shared configuration
+├── tests/                     # Automated tests and environment checks
+├── .streamlit/config.toml     # Streamlit settings
+├── .env.example               # Environment configuration template
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
 
-- Career goal selection
-- Target development timeline
-- Weekly learning commitment
-- Estimated learning budget
-- Technical foundation assessment
-- Practical project preparation
-- Interview preparation assessment
-- Learning consistency evaluation
-- Prioritized development observations
-- Personalized AI improvement strategies
+### Database design
 
-## Job Readiness Intelligence
+The MySQL schema contains 14 application tables:
 
-ResuCore evaluates preparation indicators for
-specific saved job opportunities.
+| Domain | Tables |
+| --- | --- |
+| Accounts and authentication | `users`, `auth_sessions`, `auth_login_attempts`, `password_reset_tokens` |
+| Resume intelligence | `resumes`, `resume_analyses` |
+| Job comparisons | `job_descriptions`, `job_matches` |
+| AI usage and history | `ai_daily_usage`, `ai_requests`, `ai_generations` |
+| Career development | `career_reports`, `career_roadmap_progress` |
+| Interview preparation | `interview_sessions` |
 
-### Features
+The data layer uses parameterized queries, account ownership checks, indexes, foreign key relationships and transaction handling where applicable.
 
-- Recognized job skill alignment
-- Technical understanding assessment
-- Practical project evidence assessment
-- Interview preparation
-- Application preparation
-- Weighted readiness scoring
-- Explainable dimension breakdown
-- Prioritized improvement recommendations
-- Structured AI-generated guidance
-- Downloadable assessment reports
+## Getting started
 
-### AI Integration
+### Prerequisites
 
-Both modules reuse the centralized Gemini service,
-structured response schemas, user consent controls,
-persistent AI request quotas and token tracking.
+- Python 3.14 (development and test environment: Python **3.14.7** on Windows).
+- A running MySQL server and a database user authorized to access the application database.
+- Git (if cloning the repository).
+- Internet access to install packages and initially download the semantic model.
+- A Gemini API key only if using generative AI features.
 
-### Limitations
+The pinned dependency set was verified in the existing Windows environment. Other Python versions and operating systems have not been verified.
 
-Assessment scores combine recognized resume skills
-and subjective user-reported preparation.
+### 1. Obtain the project
 
-They are not verified technical examinations,
-professional aptitude tests, hiring probabilities
-or guarantees of career success.
+Use the GitHub **Code** button to clone or download this repository. Open a PowerShell terminal inside the project root (`ResuCore`).
 
-Learning budgets do not guarantee proficiency.
+### 2. Create the environment and install dependencies
 
-Career assessment reports are currently session-based.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-## Career Development History
+The requirements include a CPU-specific PyTorch build. Install it from the official PyTorch CPU package index before installing the remaining dependencies:
 
-ResuCore supports persistent career intelligence
-reports and personalized development tracking.
+```powershell
+python -m pip install torch==2.15.0+cpu --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+python -m pip check
+```
 
-### Career Reports
+The installed CPU build was confirmed in the development environment; a completely fresh install is still recommended to validate wheel availability for your platform. See [PyTorch installation guidance](https://pytorch.org/get-started/locally/) if the pinned CPU wheel is unavailable.
 
-- Career gap analysis
-- Personalized learning roadmaps
-- Career path exploration
-- AI career recommendations
-- Career reality assessments
-- Job readiness assessments
-- Personalized improvement strategies
+### 3. Initialize MySQL
 
-### Learning Progress
+Open MySQL Workbench or your preferred MySQL client and create the database if it does not exist:
 
-- Interactive weekly milestone tracking
-- Persistent MySQL progress storage
-- Milestone completion percentages
-- Completed planned learning hours
-- Remaining learning milestones
-- Next milestone identification
-- Reversible completion status
+```sql
+CREATE DATABASE IF NOT EXISTS resucore_db
+    CHARACTER SET utf8mb4;
+USE resucore_db;
+```
 
-### Career Development Dashboard
+Open and execute `database/schema.sql` against the intended database. Use a fresh database for a new installation; do not blindly reinitialize an existing database containing valuable records. Configure a dedicated application database user with the necessary privileges rather than using an administrative account for routine application access.
 
-- Total saved career reports
-- Saved learning roadmaps
-- Career assessment statistics
-- Completed learning milestones
-- Preparation assessment history
-- Career report search and filtering
+### 4. Configure the environment
 
-### Database Tables
+Copy the example file into a local `.env`:
 
-- career_reports
-- career_roadmap_progress
+```powershell
+Copy-Item .env.example .env
+```
 
-### Security
+Edit `.env` with your own database settings. The template is:
 
-- Explicit approval before saving career reports
-- Parameterized SQL queries
-- Authenticated user ownership validation
-- Composite foreign key relationships
-- Cascade deletion of associated roadmap progress
-- Session isolation between user accounts
+```dotenv
+APP_NAME=ResuCore
+APP_ENV=development
 
-### Limitations
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+DB_NAME=resucore_db
+DB_POOL_SIZE=3
 
-Learning progress is self-reported.
+GEMINI_API_KEY=your_gemini_api_key
+GEMINI_MODEL=gemini-3.8-flash
+GEMINI_ENABLED=false
 
-Completed milestone hours represent planned
-study hours, not independently measured activity.
+RC_APP_URL=http://127.0.0.1:8501
+RC_AUTH_URL=http://127.0.0.1:8001
+```
 
-Career assessment scores are heuristic preparation
-indicators rather than verified aptitude measurements
-or hiring probabilities.
+Keep `GEMINI_ENABLED=false` if you only want to use features that do not need generative AI. For AI features, supply your own valid Gemini API key, set `GEMINI_ENABLED=true` and use a model available to your account. The model shown is the project's configuration example, not a guarantee of provider availability or free usage.
 
-Historical assessment comparisons require comparable
-target requirements and evaluation conditions.
+Never commit the real `.env` file. Keep the application and gateway URLs consistent and use the same browser hostname (for example, `127.0.0.1`, not a mixture of `localhost` and `127.0.0.1`).
 
-## AI Mock Interview Intelligence
+### 5. Verify the database
 
-ResuCore provides personalized interview preparation
-using structured question generation.
+```powershell
+python -m tests.check_database
+```
 
-### Interview Types
+Expected: a successful connection to `resucore_db` and the application tables listed above.
 
-- Technical interviews
-- HR interviews
-- Behavioral interviews
-- Project-based interviews
-- Mixed interviews
+### 6. Launch ResuCore
 
-### Configuration
+From the project root, with the virtual environment activated, run:
 
-- Personalized target roles
-- Beginner, intermediate and advanced difficulty
-- Configurable question counts
-- Manual professional context
-- Saved resume-based interviews
-- Saved job-specific interviews
+```powershell
+python run.py
+```
 
-### AI Integration
+The launcher starts the FastAPI authentication gateway and Streamlit workspace, waits for both servers to respond, then opens the gateway in the default browser. A new visitor is directed to the login page; an existing valid session is restored automatically. Press `Ctrl+C` in the launcher terminal to stop both services.
 
-Interview question generation uses the centralized
-Gemini service with structured response schemas,
-user consent, response validation, daily request
-limits and token tracking.
+Default local addresses:
 
-### Question Validation
+| Service | URL |
+| --- | --- |
+| Authentication gateway (entry point) | http://127.0.0.1:8001/ |
+| Streamlit workspace | http://127.0.0.1:8501/ |
 
-- Exact question count
-- Sequential question numbering
-- Interview category validation
-- Difficulty validation
-- Duplicate question detection
-- Structured evaluation topics
+If the browser does not open automatically, visit the gateway URL manually. Use the gateway as the entry point, not the Streamlit workspace URL.
 
-### Limitations
+<details>
+<summary><strong>Alternative: start the services manually</strong></summary>
 
-Generated interview questions are practice materials
-and do not represent confirmed employer questions.
+First PowerShell terminal:
 
-Interactive interview sessions, answer evaluation
-and persistent interview history are introduced
-in subsequent development milestones.
+```powershell
+python -m uvicorn auth_gateway:app --host 127.0.0.1 --port 8001
+```
 
-### Phase 6 — AI Mock Interview and Interview Intelligence
+Second PowerShell terminal, from the same project root:
 
-- Gemini-powered personalized interview question generation.
-- Technical, HR, behavioral, project-based and mixed interviews.
-- Configurable interview difficulty and question count.
-- Interactive sequential interview sessions.
-- Structured AI answer evaluation.
-- Weighted scoring and performance analytics.
-- Category-wise and dimension-wise performance analysis.
-- Personalized seven-day improvement plans.
-- Consent-based AI integration and managed usage limits.
-- Persistent MySQL interview history.
-- User-specific interview data access.
-- Interview performance progress tracking.
-- Responsive performance and interview history dashboards.
+```powershell
+.\.venv\Scripts\Activate.ps1
+python -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501 --server.headless=true
+```
 
-### Phase 7 — Advanced Career Analytics and Reporting
+Open http://127.0.0.1:8001/ and keep both terminals running. Press `Ctrl+C` in each terminal to stop the services.
 
-- Unified career analytics dashboard.
-- Aggregated statistics from multiple MySQL tables.
-- Interactive career activity charts.
-- Seven-day, thirty-day and ninety-day analytics filters.
-- Comparable interview performance tracking.
-- Rule-based personalized career recommendations.
-- AI-powered Career Action Center.
-- Centralized professional PDF generation.
-- Unified career intelligence PDF reports.
-- CSV analytics exports.
-- Structured JSON reports.
-- Optional inclusion of current AI career insights.
-- Spreadsheet formula injection protection.
-- In-memory document generation.
-- Privacy-conscious reporting.
-- Animated and responsive dashboard components.
-- Custom Light and Dark theme support.
-- Automated analytics, export and PDF validation tests.
+</details>
+
+## Using the application
+
+1. Register or sign in and open the Resume Analyzer.
+2. Upload a supported resume and review the professional profile and ATS assessment.
+3. Save the analysis if you want to use it for later comparisons.
+4. Open Job Matcher, select the saved resume and provide a target job description.
+5. Analyze compatibility and save the comparison to unlock opportunity-specific career gap, reality check and readiness workflows.
+6. Explore career paths and track learning milestones in saved career reports.
+7. If Gemini is enabled, review the information-sharing preview and approve individual AI requests for writing assistance, mock interviews or personalized guidance.
+8. Review saved records in **Profile & History** or generate a career report from the Overview dashboard.
+
+## Testing
+
+Run the automated test suite from the project root in the activated environment:
+
+```powershell
+python -m pytest tests/ -q --durations=10
+```
+
+Recorded full-suite result before the final launcher, favicon and screenshot changes (18 December 2026):
+
+```text
+668 passed in 9.48s
+```
+
+Tests cover authentication, credential handling, sessions, login protection, database connection management, parsing, NLP, ATS evaluation, matching, AI validation, histories, career assessments, interviews, analytics, report exports and error handling. Passing automated tests does not establish complete real-world security or coverage of every browser workflow. Rerun the suite after the latest changes before release.
+
+Optional environment checks:
+
+```powershell
+python -m tests.check_database
+python -m pip check
+```
+
+With Gemini correctly configured, its connection can also be checked using:
+
+```powershell
+python -m tests.check_gemini
+```
+
+The development dependency audit reported no known vulnerabilities for the packages it could inspect. The CPU-specific PyTorch build was skipped by the audit and is not covered by that result.
+
+## Security and privacy
+
+- Registration uses bcrypt password hashing and validated input.
+- Authentication includes persistent session tokens, expiration, logout revocation, login attempt controls and CSRF checks.
+- Saved record access is scoped to authenticated account ownership, with parameterized SQL queries.
+- Credentials and local private files are excluded from ordinary version-controlled project files.
+- Resume, career and AI results are saved through explicit user actions.
+- Local NLP and semantic matching do not need Gemini. Approved generative AI requests are processed externally by Google; users should review the preview and provider terms before sending personal information.
+- Common contact information redaction reduces exposure but is not complete anonymization.
+- The local HTTP configuration is for development. A public deployment requires additional security review, HTTPS, correctly configured production cookies, secret management and operational controls.
+
+## Performance
+
+- MySQL connection pooling reduces repeated connection setup (default pool size in the example: three).
+- Query indexes support common lookups, filtering and history retrieval.
+- NLP resources, knowledge bases and semantic models are loaded on demand and cached.
+- Shared stylesheet caching reduces repeated file reads.
+- Centralized logging and error handling support troubleshooting without exposing unnecessary technical details in the UI.
+- External AI calls use managed quotas, timeouts and retry configuration.
+
+## Limitations and future improvements
+
+- Resume extraction is heuristic. Complex layouts, unusual headings and scanned/image-only documents may need manual review.
+- ATS, compatibility, career alignment and readiness scores are estimates, not official employer assessments or hiring probabilities.
+- Career profiles use a curated knowledge base, not a real-time labor market feed.
+- Self-assessment and learning progress depend on user-provided information.
+- Generative AI can be inaccurate, unavailable or subject to provider quotas and charges. Generated resume claims must reflect genuine experience.
+- Complete forgot-password email delivery, a user-facing password recovery workflow and broader account management remain future work. Related backend components are not a finished end-to-end recovery feature.
+- Public hosting, HTTPS deployment, cross-platform fresh-install verification and broader integration/security testing remain future improvements.
+
+## Development status
+
+The eight career intelligence modules, analytics, report exports, persistent authentication and local application workflows are implemented. ResuCore is prepared as a locally runnable portfolio project, not a production-hosted service.
+
+## Developer
+
+**Kunal Pandhare**
+
+ResuCore demonstrates modular Python application development, relational database design, authentication, NLP and machine learning integration, structured generative AI, reusable UI components and automated testing.

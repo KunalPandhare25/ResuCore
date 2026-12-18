@@ -2,6 +2,10 @@ import time
 
 import streamlit as st
 
+from html import escape
+
+from math import ceil
+
 from services.interview_session_service import (
     MAX_ANSWER_LENGTH,
     create_interview_session,
@@ -30,6 +34,17 @@ from components.interview_performance_ui import (
 from components.interview_history_ui import (
     render_save_interview
 )
+
+
+# Display readable interview text
+def render_interview_text(value):
+
+    st.html(
+        '<div class="rc-interview-readable-text">'
+        f'{escape(str(value))}'
+        '</div>'
+    )
+
 
 # Display interview duration
 def format_duration(seconds):
@@ -313,10 +328,10 @@ def render_answer_evaluation(
         st.divider()
 
         st.markdown("**Interview question**")
-        st.text(payload["question"])
+        render_interview_text(payload["question"])
 
         st.markdown("**Your submitted answer**")
-        st.text(payload["candidate_answer"])
+        render_interview_text(payload["candidate_answer"])
 
         st.divider()
 
@@ -370,8 +385,13 @@ def render_answer_evaluation(
 
         if now - last_request < AIConfig.REQUEST_COOLDOWN:
 
+            remaining = ceil(
+                AIConfig.REQUEST_COOLDOWN - (now - last_request)
+            )
+
             st.warning(
-                "Please wait before making another AI request."
+                f"Please wait {remaining} more second(s) "
+                "before evaluating another answer."
             )
 
             return
@@ -449,13 +469,18 @@ def render_completed_interview(
 
         question = questions[number]
 
-        label = f"Question {number} · {record['status'].title()}"
+        status = record["status"].title()
+
+        if record.get("evaluation") is not None:
+            status = "Evaluated"
+
+        label = f"Question {number} · {status}"
 
         with st.expander(label):
 
             st.markdown("#### Interview question")
 
-            st.text(question["question"])
+            render_interview_text(question["question"])
 
             if record["status"] == "skipped":
 
@@ -465,7 +490,7 @@ def render_completed_interview(
 
             st.markdown("#### Your answer")
 
-            st.text(record["answer"])
+            render_interview_text(record["answer"])
 
             st.divider()
 

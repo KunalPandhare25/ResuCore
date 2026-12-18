@@ -33,7 +33,9 @@ from utils.error_handler import handle_application_error
 # Application configuration
 st.set_page_config(
     page_title=Config.APP_NAME,
-    page_icon="📄",
+    page_icon=str(
+        Path(__file__).resolve().parent / "assets" / "favicon.png"
+    ),
     layout="wide",
     initial_sidebar_state="auto"
 )

@@ -73,7 +73,7 @@ def render_content_comparison(
         "rewritten_content"
     ]
 
-    st.subheader("Your content, refined.")
+    st.subheader("Compare original and improved content")
 
     left, right = st.columns(2)
 
@@ -86,9 +86,7 @@ def render_content_comparison(
                     ORIGINAL CONTENT
                 </div>
 
-                <div class="rc-rw-content">
-                    {escape(original)}
-                </div>
+                <div class="rc-rw-content">{escape(original)}</div>
 
                 <div class="rc-rw-word-count">
                     {len(original.split())} words
@@ -107,9 +105,7 @@ def render_content_comparison(
                     ✦ AI-IMPROVED CONTENT
                 </div>
 
-                <div class="rc-rw-content">
-                    {escape(improved)}
-                </div>
+                <div class="rc-rw-content">{escape(improved)}</div>
 
                 <div class="rc-rw-word-count">
                     {len(improved.split())} words
@@ -150,11 +146,11 @@ def render_content_editor(
     scope
 ):
 
-    st.subheader("Make it your own")
+    st.subheader("Edit your resume content")
 
     st.caption(
-        "Review and edit the generated content "
-        "before downloading it."
+        "Review and edit the generated content before downloading. "
+        "AI history retains the original generated response."
     )
 
     edited_content = st.text_area(
@@ -233,7 +229,7 @@ def render_rewriter_downloads(
     with left:
 
         st.download_button(
-            "Download final content",
+            "Download final content (TXT)",
             data=edited_content,
             file_name="resucore_rewritten_resume.txt",
             mime="text/plain",
@@ -245,7 +241,7 @@ def render_rewriter_downloads(
     with right:
 
         st.download_button(
-            "Download AI writing report",
+            "Download writing report (JSON)",
             data=json.dumps(
                 report,
                 indent=4,
@@ -272,7 +268,7 @@ def render_rewriter_results(
 
     editor_tab, insights_tab = st.tabs([
         "Edit final content",
-        "Writing intelligence"
+        "Writing insights"
     ])
 
     with editor_tab:

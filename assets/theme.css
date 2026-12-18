@@ -425,3 +425,94 @@ body:has(.st-key-dashboard_workspace)
     border-color: var(--rc-green) !important;
     box-shadow: 0 0 0 1px var(--rc-green) !important;
 }
+
+/* Native dialog theme consistency */
+
+body:has(.st-key-dashboard_workspace)
+[role="dialog"] {
+    background: var(--rc-surface) !important;
+    color: var(--rc-text) !important;
+    border-color: var(--rc-border) !important;
+}
+
+/* Dialog headings and descriptions */
+
+body:has(.st-key-dashboard_workspace)
+[role="dialog"]
+:is(h1, h2, h3, h4, p, label) {
+    color: var(--rc-text) !important;
+}
+
+/* Inline code inside dialogs */
+
+body:has(.st-key-dashboard_workspace)
+[role="dialog"] code {
+    background: var(--rc-surface-soft) !important;
+    color: var(--rc-green) !important;
+    border-radius: 5px;
+}
+
+/* Dialog secondary buttons */
+
+body:has(.st-key-dashboard_workspace)
+[role="dialog"] button {
+    background: var(--rc-surface-soft) !important;
+    color: var(--rc-text) !important;
+    border-color: var(--rc-border) !important;
+}
+
+/* Dialog primary buttons */
+
+body:has(.st-key-dashboard_workspace)
+[role="dialog"]
+button:is(
+    [kind="primary"],
+    [data-kind="primary"],
+    [data-testid*="primary"]
+) {
+    background: var(--rc-action) !important;
+    color: var(--rc-action-text) !important;
+    border-color: var(--rc-action) !important;
+}
+
+/* Inherit button text colour */
+
+body:has(.st-key-dashboard_workspace)
+[role="dialog"] button
+:is(p, span, svg) {
+    color: inherit !important;
+}
+
+/* Disabled dialog buttons */
+
+body:has(.st-key-dashboard_workspace)
+[role="dialog"] button:disabled {
+    background: var(--rc-track) !important;
+    color: var(--rc-muted) !important;
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+
+/* Dialog keyboard accessibility */
+
+body:has(.st-key-dashboard_workspace)
+[role="dialog"] button:focus-visible {
+    outline: 2px solid var(--rc-green);
+    outline-offset: 3px;
+}
+
+/* File uploader text contrast */
+
+[data-testid="stFileUploaderDropzone"] {
+    color: var(--rc-text) !important;
+}
+
+[data-testid="stFileUploaderDropzoneInstructions"],
+[data-testid="stFileUploaderDropzoneInstructions"] span,
+[data-testid="stFileUploaderDropzoneInstructions"] small {
+    color: var(--rc-muted) !important;
+}
+
+[data-testid="stFileUploaderFileName"] {
+    color: var(--rc-text) !important;
+}

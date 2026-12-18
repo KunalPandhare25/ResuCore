@@ -110,15 +110,15 @@ MODULES = {
     "reality_check": {
         "number": "07",
         "icon": "◇",
-        "title": "Resume Reality Check",
+        "title": "Reality Check",
         "description": (
-            "Identify unclear statements and "
-            "possible resume inconsistencies."
+            "Evaluate your career expectations "
+            "against your current preparation."
         ),
         "features": [
-            "Vague statement detection",
-            "Project description review",
-            "Content consistency checks"
+            "Career preparation assessment",
+            "Realistic timeline evaluation",
+            "Personalized improvement guidance"
         ]
     },
     "job_readiness": {
@@ -255,6 +255,7 @@ def render_profile():
             "Account information"
         ],
         horizontal=True,
+        label_visibility="collapsed",
         key="profile_workspace_section"
     )
 
@@ -295,6 +296,5 @@ def render_profile():
         )
 
         st.caption(
-            "Account editing will be available "
-            "in a future update."
+            "Your account information is currently read-only."
         )

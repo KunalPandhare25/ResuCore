@@ -214,7 +214,7 @@ def render_match_breakdown(result):
             )
         )
 
-    st.subheader("Category-wise comparison")
+    st.subheader("Skills by category")
 
     categories = result["categories"]
 
@@ -392,10 +392,10 @@ def render_match_results(result, key_prefix="match"):
 
     ) = st.tabs([
         "Compatibility",
-        "Skill comparison",
-        "Match breakdown",
-        "Text intelligence",
-        "Job information",
+        "Skills",
+        "Breakdown",
+        "Similarity",
+        "Job details",
         "Recommendations"
     ])
 
@@ -427,7 +427,7 @@ def render_match_results(result, key_prefix="match"):
         render_match_recommendations(result)
 
     st.download_button(
-        "Download complete compatibility report",
+        "Download compatibility report (JSON)",
         data=json.dumps(
             result,
             indent=4,

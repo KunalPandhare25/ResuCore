@@ -31,19 +31,13 @@ def render_resume_header():
     st.html("""
         <div class="rc-resume-hero">
 
-            <div class="rc-resume-eyebrow">
-                01 / RESUME INTELLIGENCE
-            </div>
-
             <div class="rc-resume-title">
-                Every opportunity starts
-                with your resume.
+                Analyze your resume.
             </div>
 
             <div class="rc-resume-description">
-                Upload your resume and discover
-                the information behind your
-                professional profile.
+                Discover your skills, evaluate ATS compatibility
+                and identify opportunities to improve.
             </div>
 
         </div>

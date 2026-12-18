@@ -111,7 +111,7 @@ def render_dashboard_header(user):
         on_click=navigate_to,
         args=("resume_analyzer",),
     )
-                
+
 # Career toolkit
 def render_toolkit():
 
@@ -150,10 +150,6 @@ def render_toolkit():
                                         {module['icon']}
                                     </div>
 
-                                    <div class="rc-tool-number">
-                                        {module['number']}
-                                    </div>
-
                                 </div>
 
                                 <div class="rc-tool-title">
@@ -182,7 +178,7 @@ def render_activity():
     st.html("""
         <div class="rc-section-heading">
 
-            <h2>Recent activity</h2>
+            <h2>Recent resume activity</h2>
 
             <p>
                 Keep track of your career progress.
@@ -499,7 +495,7 @@ def render_dashboard_ai_usage(user):
             on_click=navigate_to,
             args=("profile",)
         )
-        
+
 # Open career history from dashboard
 def open_career_history():
 
@@ -581,46 +577,37 @@ def render_dashboard_career_progress(user):
 
         use_container_width=True
     )
-        
+
 # Main dashboard content
 def render_overview(user):
 
-    render_dashboard_header(user)
-    
-    render_analytics_dashboard(
-        user["user_id"]
-    )
-    
-    render_career_action_center(
-        user["user_id"]
-    )   
-    render_career_trends(
-        user["user_id"]
-    )
-    
-    render_career_exports(
-        user["user_id"]
-    )
-        
+    user_id = user["user_id"]
 
+    render_dashboard_header(user)
 
     render_career_intelligence_metrics(user)
-    
-    render_dashboard_ai_usage(user)
-    
-    render_dashboard_career_progress(user)
 
     render_toolkit()
 
     render_activity()
 
+    render_analytics_dashboard(user_id)
+
+    render_dashboard_ai_usage(user)
+
+    render_dashboard_career_progress(user)
+
+    render_career_trends(user_id)
+
+    render_career_action_center(user_id)
+
+    render_career_exports(user_id)
+
     st.html("""
         <div class="rc-dashboard-footer">
-            ResuCore © 2026 · Analyze. Improve. Advance.
+            ResuCore © 2026
         </div>
     """)
-
-
 
 # Protected application workspace
 def render_dashboard():
@@ -655,27 +642,27 @@ def render_dashboard():
         elif current_page == "resume_rewriter":
 
             render_resume_rewriter()
-        
+
         elif current_page == "career_gap":
-            
+
             render_career_gap()
-            
+
         elif current_page == "career_predictor":
 
-            render_career_paths() 
-            
+            render_career_paths()
+
         elif current_page == "reality_check":
-            
+
             render_reality_check()
 
         elif current_page == "job_readiness":
 
             render_job_readiness()
-            
+
         elif current_page == "mock_interview":
-            
+
             render_mock_interview()
-        
+
         else:
 
             render_module_page(

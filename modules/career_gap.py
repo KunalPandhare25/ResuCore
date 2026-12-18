@@ -47,25 +47,18 @@ from components.career_history_ui import (
 # Render workspace heading
 def render_career_gap_header():
 
-    st.caption(
-        "WORKSPACE / CAREER GAP ANALYZER"
-    )
+    st.caption("WORKSPACE / CAREER GAP ANALYZER")
 
     st.html("""
         <div class="rc-cg-hero">
-
-            <div class="rc-cg-eyebrow">
-                03 / DEVELOPMENT INTELLIGENCE
-            </div>
 
             <div class="rc-cg-title">
                 Bridge the gap. Build your future.
             </div>
 
             <div class="rc-cg-description">
-                Understand what stands between
-                your current profile and your
-                next career opportunity.
+                Identify skill gaps and create a personalized
+                learning roadmap for your target role.
             </div>
 
         </div>

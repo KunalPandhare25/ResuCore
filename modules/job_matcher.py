@@ -24,17 +24,13 @@ def render_job_matcher_header():
     st.html("""
         <div class="rc-match-hero">
 
-            <div class="rc-match-eyebrow">
-                02 / OPPORTUNITY INTELLIGENCE
-            </div>
-
             <div class="rc-match-title">
                 Find where you fit.
             </div>
 
             <div class="rc-match-description">
-                Discover how your professional profile
-                aligns with your next opportunity.
+                Compare your resume with a target job,
+                understand your compatibility and identify skill gaps.
             </div>
 
         </div>
@@ -152,12 +148,11 @@ def render_matching_form(user_id, records):
             )
 
             include_semantic = st.checkbox(
-                "Enable AI-powered semantic matching",
+                "Enable advanced semantic matching",
                 value=True,
                 help=(
-                    "Compare the contextual meaning of your "
-                    "resume and job description using a "
-                    "locally running AI model."
+                    "Uses a locally running AI model to compare "
+                    "contextual meaning. No Gemini API request is required."
                 ),
             )
 

@@ -51,10 +51,6 @@ def render_career_paths_header():
     st.html("""
         <div class="rc-cp-hero">
 
-            <div class="rc-cp-hero-eyebrow">
-                06 / CAREER EXPLORATION
-            </div>
-
             <div class="rc-cp-hero-title">
                 Your potential has many directions.
             </div>

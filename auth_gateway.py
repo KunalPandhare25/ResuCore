@@ -1,4 +1,5 @@
 import secrets
+from pathlib import Path
 
 import mysql.connector
 
@@ -10,7 +11,8 @@ from fastapi import (
 
 from fastapi.responses import (
     HTMLResponse,
-    RedirectResponse
+    RedirectResponse,
+    FileResponse
 )
 
 from services.auth_service import (
@@ -64,6 +66,7 @@ async def security_headers(request, call_next):
     response.headers["Content-Security-Policy"] = (
         "default-src 'none'; "
         "style-src 'unsafe-inline'; "
+        "img-src 'self'; "
         f"form-action 'self' {BrowserAuthConfig.APP_URL}; "
         "base-uri 'none'; "
         "frame-ancestors 'none'"
@@ -136,8 +139,8 @@ def valid_form_request(request, csrf_token):
             csrf_token
         )
     )
-    
-    
+
+
 # Render authentication page
 def render_auth_form(
     mode="login",
@@ -212,6 +215,15 @@ def authenticated_response(request, user):
 
     return response
 
+# Serve application favicon
+@app.get("/favicon.png")
+def favicon():
+
+    return FileResponse(
+        Path(__file__).resolve().parent / "assets" / "favicon.png",
+        media_type="image/png"
+    )
+
 # Application entry point
 @app.get("/")
 def index(request: Request):
@@ -241,8 +253,8 @@ def index(request: Request):
         url="/auth/login",
         status_code=303
     )
-    
-    
+
+
 # Open login page
 @app.get("/auth/login")
 def login_page(signed_out: bool = False):

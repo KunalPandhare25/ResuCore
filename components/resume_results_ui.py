@@ -25,19 +25,16 @@ from components.ats_results_ui import (
 def render_intelligence_header():
 
     st.html("""
+
         <div class="rc-nlp-hero">
 
-            <div class="rc-resume-eyebrow">
-                RESUME INTELLIGENCE
-            </div>
-
             <div class="rc-nlp-title">
-                Your professional profile.
+                Your resume insights.
             </div>
 
             <div class="rc-resume-description">
-                Discover the skills and information
-                identified in your resume.
+                Review your ATS assessment, professional
+                profile and detected skills.
             </div>
 
         </div>
@@ -212,6 +209,11 @@ def render_skill_distribution(result):
 
     st.subheader("Skill distribution")
 
+    st.caption(
+        "Bar lengths are relative to the category "
+        "with the most detected skills."
+    )
+
     maximum = max(
         len(values)
         for values in skills.values()
@@ -350,12 +352,12 @@ def render_intelligence_results(result):
 
     ats_tab, profile_tab, overview, skills, sections, text = (
         st.tabs([
-            "ATS Analysis",
-            "Professional profile",
+            "ATS analysis",
+            "Profile",
             "Overview",
             "Skills",
             "Sections",
-            "Processed text"
+            "Resume text"
         ])
     )
 
@@ -421,4 +423,4 @@ def render_intelligence_results(result):
         scope="download_nlp_report",
         file_stem="resucore_analysis",
         json_data=report
-    )   
+    )
