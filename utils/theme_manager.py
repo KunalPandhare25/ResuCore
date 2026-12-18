@@ -60,9 +60,16 @@ def get_active_theme():
 # Update theme preference
 def update_theme():
 
-    st.session_state["rc_theme_mode"] = (
-        st.session_state["rc_theme_selector"]
-    )
+    mode = st.session_state[
+        "rc_theme_selector"
+    ]
+
+    if mode not in {"light", "dark"}:
+        return
+
+    st.session_state["rc_theme_mode"] = mode
+
+    st.query_params["theme"] = mode
 
 
 # Display theme selector

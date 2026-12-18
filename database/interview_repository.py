@@ -136,10 +136,14 @@ def save_interview_session(user_id, data):
 
     finally:
 
-        if cursor is not None:
-            cursor.close()
+        try:
 
-        connection.close()
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Retrieve interview history
@@ -193,10 +197,14 @@ def get_interview_history(user_id):
 
     finally:
 
-        if cursor is not None:
-            cursor.close()
+        try:
 
-        connection.close()
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Retrieve a specific interview
@@ -247,10 +255,14 @@ def get_saved_interview(user_id, history_id):
 
     finally:
 
-        if cursor is not None:
-            cursor.close()
+        try:
 
-        connection.close()
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Delete a user-owned interview
@@ -296,7 +308,11 @@ def delete_interview_session(
 
     finally:
 
-        if cursor is not None:
-            cursor.close()
+        try:
 
-        connection.close()
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()

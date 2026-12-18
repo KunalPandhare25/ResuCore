@@ -2,6 +2,7 @@ import streamlit as st
 
 from services.auth_service import register_user, login_user
 
+from services.session_service import start_session
 
 # Navigation header
 def render_header():
@@ -148,61 +149,104 @@ def render_form_heading(register=False):
 # Create authenticated session
 def start_user_session(user):
 
-    st.session_state["user"] = user
-    st.session_state["current_page"] = "dashboard"
-    st.session_state["auth_mode"] = "login"
+    start_session(
+        st.session_state,
+        user
+    )
 
     st.rerun()
 
+# Process login form submission
+def submit_login():
 
+    email = st.session_state.get(
+        "login_email",
+        ""
+    )
+
+    password = st.session_state.get(
+        "login_password",
+        ""
+    )
+
+    success, message, user = login_user(
+        email,
+        password
+    )
+
+    if success:
+
+        start_session(
+            st.session_state,
+            user
+        )
+
+    else:
+
+        st.session_state["login_error"] = message
+
+        st.session_state["login_password"] = ""
+        
+        
 # Login form
 def render_login():
 
     render_form_heading()
 
+    notice = st.session_state.pop(
+        "auth_notice",
+        None
+    )
+
+    if notice:
+
+        if notice == "You have been signed out.":
+            st.success(notice)
+
+        else:
+            st.warning(notice)
+            
     if st.session_state.pop(
-        "registration_success", False
+        "registration_success",
+        False
     ):
+
         st.success(
             "Account created! Sign in to continue."
         )
 
     with st.form(
         "login_form",
-        clear_on_submit=True
+        clear_on_submit=False
     ):
 
-        email = st.text_input(
+        st.text_input(
             "Email address",
-            placeholder="name@example.com"
+            placeholder="name@example.com",
+            key="login_email"
         )
 
-        password = st.text_input(
+        st.text_input(
             "Password",
             type="password",
-            placeholder="Enter your password"
+            placeholder="Enter your password",
+            key="login_password"
         )
 
-        submitted = st.form_submit_button(
+        st.form_submit_button(
             "Sign in ↗",
             type="primary",
-            use_container_width=True
+            use_container_width=True,
+            on_click=submit_login
         )
 
-    if submitted:
+    error = st.session_state.pop(
+        "login_error",
+        None
+    )
 
-        with st.spinner("Signing in..."):
-
-            success, message, user = login_user(
-                email,
-                password
-            )
-
-        if success:
-            start_user_session(user)
-
-        else:
-            st.error(message)
+    if error:
+        st.error(error)
 
     st.html("""
         <div class="rc-switch-label">
@@ -215,7 +259,9 @@ def render_login():
         key="open_register",
         use_container_width=True
     ):
+
         st.session_state["auth_mode"] = "register"
+
         st.rerun()
 
 

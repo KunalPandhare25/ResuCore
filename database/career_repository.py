@@ -15,6 +15,7 @@ def insert_career_report(
 ):
 
     connection = get_connection()
+    cursor = None
 
     try:
 
@@ -65,13 +66,21 @@ def insert_career_report(
 
     finally:
 
-        connection.close()
+        try:
+
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Retrieve owned career reports
 def get_career_reports(user_id):
 
     connection = get_connection()
+    cursor = None
 
     try:
 
@@ -105,16 +114,21 @@ def get_career_reports(user_id):
 
     finally:
 
-        connection.close()
+        try:
+
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Retrieve one owned career report
-def get_career_report(
-    user_id,
-    report_id
-):
+def get_career_report(user_id, report_id):
 
     connection = get_connection()
+    cursor = None
 
     try:
 
@@ -123,7 +137,18 @@ def get_career_report(
         )
 
         cursor.execute("""
-            SELECT *
+            SELECT
+
+                report_id,
+                user_id,
+                report_type,
+                title,
+                target_role,
+                score,
+                evaluation_type,
+                report_json,
+                created_at,
+                updated_at
 
             FROM career_reports
 
@@ -150,7 +175,14 @@ def get_career_report(
 
     finally:
 
-        connection.close()
+        try:
+
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Delete an owned career report
@@ -160,6 +192,7 @@ def delete_career_report(
 ):
 
     connection = get_connection()
+    cursor = None
 
     try:
 
@@ -190,7 +223,14 @@ def delete_career_report(
 
     finally:
 
-        connection.close()
+        try:
+
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Retrieve roadmap progress
@@ -200,6 +240,7 @@ def get_roadmap_progress(
 ):
 
     connection = get_connection()
+    cursor = None
 
     try:
 
@@ -237,7 +278,14 @@ def get_roadmap_progress(
 
     finally:
 
-        connection.close()
+        try:
+
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Update one weekly milestone
@@ -249,6 +297,7 @@ def update_roadmap_week(
 ):
 
     connection = get_connection()
+    cursor = None
 
     try:
 
@@ -357,13 +406,21 @@ def update_roadmap_week(
 
     finally:
 
-        connection.close()
+        try:
+
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Retrieve career development statistics
 def get_career_statistics(user_id):
 
     connection = get_connection()
+    cursor = None
 
     try:
 
@@ -426,13 +483,21 @@ def get_career_statistics(user_id):
 
     finally:
 
-        connection.close()
+        try:
+
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()
 
 
 # Retrieve preparation score history
 def get_career_score_history(user_id):
 
     connection = get_connection()
+    cursor = None
 
     try:
 
@@ -471,4 +536,11 @@ def get_career_score_history(user_id):
 
     finally:
 
-        connection.close()
+        try:
+
+            if cursor is not None:
+                cursor.close()
+
+        finally:
+
+            connection.close()

@@ -420,3 +420,57 @@ CREATE TABLE IF NOT EXISTS interview_sessions (
 
 ) ENGINE=InnoDB
   DEFAULT CHARSET=utf8mb4;  
+
+  CREATE TABLE IF NOT EXISTS auth_sessions (
+
+    session_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    user_id BIGINT NOT NULL,
+
+    token_hash CHAR(64)
+        CHARACTER SET ascii
+        COLLATE ascii_bin
+        NOT NULL,
+
+    created_at DATETIME(6) NOT NULL,
+
+    last_activity_at DATETIME(6) NOT NULL,
+
+    expires_at DATETIME(6) NOT NULL,
+
+    revoked_at DATETIME(6) DEFAULT NULL,
+
+    CONSTRAINT uq_auth_session_token
+        UNIQUE (token_hash),
+
+    CONSTRAINT fk_auth_session_user
+        FOREIGN KEY (user_id)
+        REFERENCES users(user_id)
+        ON DELETE CASCADE,
+
+    INDEX idx_auth_session_user (user_id),
+
+    INDEX idx_auth_session_expiry (expires_at)
+
+) ENGINE=InnoDB;
+
+USE resucore_db;
+
+CREATE TABLE IF NOT EXISTS auth_login_attempts (
+
+    login_key CHAR(64)
+        CHARACTER SET ascii
+        COLLATE ascii_bin
+        PRIMARY KEY,
+
+    failed_attempts INT UNSIGNED NOT NULL DEFAULT 0,
+
+    window_started_at DATETIME(6) NOT NULL,
+
+    locked_until DATETIME(6) DEFAULT NULL,
+
+    updated_at DATETIME(6) NOT NULL,
+
+    INDEX idx_auth_attempt_updated (updated_at)
+
+) ENGINE=InnoDB;

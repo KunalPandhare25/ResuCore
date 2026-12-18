@@ -8,7 +8,12 @@ def get_user_by_email(email):
 
         try:
             query = """
-                SELECT user_id, full_name, email, password_hash
+                SELECT
+                    user_id,
+                    full_name,
+                    email,
+                    password_hash,
+                    auth_version
                 FROM users
                 WHERE email = %s
             """

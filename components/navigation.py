@@ -4,6 +4,16 @@ from utils.theme_manager import (
     render_theme_selector
 )
 
+from html import escape
+
+from services.browser_session_service import (
+    refresh_browser_session
+)
+
+from utils.browser_auth_config import (
+    BrowserAuthConfig
+)
+
 # Application navigation
 NAVIGATION = [
     ("dashboard", "Overview", "▦"),
@@ -22,22 +32,18 @@ NAVIGATION = [
 # Change active page
 def navigate_to(page):
 
+    if not refresh_browser_session():
+        return
+
     valid_pages = {
         item[0] for item in NAVIGATION
     }
 
     if page in valid_pages:
+
         st.session_state["current_page"] = page
 
-
-# Sign out
-def logout():
-
-    st.session_state.clear()
-
-    st.session_state["user"] = None
-    st.session_state["auth_mode"] = "login"
-    st.session_state["current_page"] = "dashboard"
+        st.query_params["page"] = page
 
 
 # Render navigation
@@ -106,11 +112,61 @@ def render_navigation():
         st.write(user["full_name"])
         st.caption(user["email"])
 
-        st.button(
-            "Sign out ↗",
-            key="logout_button",
-            use_container_width=True,
-            on_click=logout
+        logout_url = escape(
+            BrowserAuthConfig.AUTH_URL + "/auth/logout"
         )
 
+        st.html(f"""
+            <a
+                href="{logout_url}"
+                target="_self"
+                style="
+                    display: block;
+                    text-align: center;
+                    padding: 12px;
+                    color: #E6EFEA;
+                    font-weight: 600;
+                    text-decoration: none;
+                "
+            >
+                Sign out ↗
+            </a>
+        """)
+
     return current_page
+
+# Restore active page after browser refresh
+def restore_current_page():
+
+    valid_pages = {
+        item[0] for item in NAVIGATION
+    }
+
+    page = st.query_params.get(
+        "page",
+        "dashboard"
+    )
+
+    if page not in valid_pages:
+
+        page = "dashboard"
+
+    st.session_state["current_page"] = page
+
+    theme = st.query_params.get(
+        "theme",
+        "light"
+    )
+
+    if theme not in {"light", "dark"}:
+
+        theme = "light"
+
+    st.session_state["rc_theme_mode"] = theme
+
+    if (
+        st.session_state.get("rc_theme_selector")
+        != theme
+    ):
+
+        st.session_state["rc_theme_selector"] = theme

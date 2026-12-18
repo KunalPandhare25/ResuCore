@@ -50,3 +50,8 @@ tmp/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+
+# Generated reports
+exports/
+
